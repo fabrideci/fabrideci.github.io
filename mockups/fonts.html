@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type pairings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Chivo+Mono:wght@400;500&family=Chivo:wght@300..800&family=Familjen+Grotesk:wght@400..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Geist:wght@300..700&family=Gloock&family=Hanken+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300..700&family=Martian+Mono:wdth,wght@75..112,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Public+Sans:wght@300..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f3f0e7; --ink: #1b2a4a; --ink2: #3b4560; --muted: #6b7388; --line: rgba(27,42,74,.14); --acc: #d2452e; }
+  body.dark { --bg: #0d1412; --ink: #ece6d8; --ink2: #c2bdb0; --muted: #8b928c; --line: rgba(236,230,216,.14); --acc: #8fe3cf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Geist", system-ui, sans-serif; transition: background .3s, color .3s; }
+  .top { max-width: 1240px; margin: 0 auto; padding: 48px 16px 8px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: end; }
+  .top h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(34px, 5vw, 56px); margin: 0; }
+  .top p { color: var(--muted); max-width: 640px; line-height: 1.5; margin: 8px 0 0; }
+  .toggle { display: flex; gap: 6px; }
+  .toggle button { font: 500 13px "Geist", sans-serif; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .spec { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  article { border-top: 1px solid var(--line); padding: 44px 0 52px; display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
+  @media (max-width: 860px) { article { grid-template-columns: 1fr; gap: 18px; } }
+  .meta .n { font: 500 12px "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--acc); }
+  .meta h2 { font: 600 24px "Geist", sans-serif; letter-spacing: -.02em; margin: 6px 0 8px; }
+  .meta p { margin: 0 0 10px; color: var(--ink2); line-height: 1.5; font-size: 14px; }
+  .meta .fam { font: 12px "JetBrains Mono", monospace; color: var(--muted); line-height: 1.6; }
+  .h { font-size: clamp(38px, 1.4rem + 3.6vw, 76px); line-height: 1; margin: 0; }
+  .hit { font-size: clamp(24px, 1rem + 1.8vw, 40px); line-height: 1.1; margin: 16px 0 0; color: var(--ink2); }
+  .b { font-size: 18px; line-height: 1.6; color: var(--ink2); max-width: 62ch; margin: 22px 0 0; }
+  .m { margin-top: 18px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); display: flex; gap: 18px; flex-wrap: wrap; }
+  .num { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+  /* pairings */
+  #p1 .h, #p1 .hit { font-family: "Bodoni Moda", serif; font-weight: 600; letter-spacing: -.015em; }
+  #p1 .h em, #p1 .hit em { font-weight: 500; }
+  #p1 .b, #p1 .num { font-family: "Hanken Grotesk", sans-serif; } #p1 .m { font-family: "IBM Plex Mono", monospace; }
+
+  #p2 .h, #p2 .hit { font-family: "Archivo", sans-serif; font-weight: 750; font-stretch: 112%; letter-spacing: -.03em; text-transform: none; }
+  #p2 .h em, #p2 .hit em { font-style: normal; font-weight: 300; font-stretch: 62%; }
+  #p2 .b, #p2 .num { font-family: "Archivo", sans-serif; font-stretch: 100%; } #p2 .m { font-family: "Martian Mono", monospace; font-stretch: 87%; }
+
+  #p3 .h, #p3 .hit { font-family: "Chivo", sans-serif; font-weight: 700; letter-spacing: -.035em; }
+  #p3 .h em, #p3 .hit em { font-family: "Chivo Mono", monospace; font-style: normal; font-weight: 400; letter-spacing: -.06em; }
+  #p3 .b, #p3 .num { font-family: "Chivo", sans-serif; font-weight: 300; } #p3 .m { font-family: "Chivo Mono", monospace; }
+
+  #p4 .h, #p4 .hit { font-family: "Newsreader", serif; font-weight: 500; font-variation-settings: "opsz" 72; letter-spacing: -.02em; }
+  #p4 .h em, #p4 .hit em { font-style: italic; font-weight: 400; }
+  #p4 .b, #p4 .num { font-family: "Public Sans", sans-serif; } #p4 .m { font-family: "Spline Sans Mono", monospace; }
+
+  #p5 .h, #p5 .hit { font-family: "Fraunces", serif; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; letter-spacing: -.02em; }
+  #p5 .h em, #p5 .hit em { font-weight: 300; }
+  #p5 .b, #p5 .num { font-family: "Manrope", sans-serif; } #p5 .m { font-family: "JetBrains Mono", monospace; }
+
+  #p6 .h, #p6 .hit { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+  #p6 .h em, #p6 .hit em { font-style: normal; font-weight: 300; }
+  #p6 .b, #p6 .num { font-family: "Instrument Sans", sans-serif; } #p6 .m { font-family: "JetBrains Mono", monospace; }
+
+  #p7 .h, #p7 .hit { font-family: "Gloock", serif; font-weight: 400; letter-spacing: -.01em; }
+  #p7 .h em, #p7 .hit em { font-style: normal; }
+  #p7 .b, #p7 .num { font-family: "Familjen Grotesk", sans-serif; } #p7 .m { font-family: "IBM Plex Mono", monospace; }
+
+  #p8 .h, #p8 .hit { font-family: "Geist", sans-serif; font-weight: 600; letter-spacing: -.035em; }
+  #p8 .h em, #p8 .hit em { font-family: "Instrument Serif", serif; font-weight: 400; }
+  #p8 .b, #p8 .num { font-family: "Geist", sans-serif; } #p8 .m { font-family: "JetBrains Mono", monospace; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Eight type pairings.</h1>
+    <p>Each one is set with the real headline and copy, in English and Italian. Several have a Piedmont connection. Switch the background to see them on a light or a dark world.</p>
+  </div>
+  <div class="toggle" role="group" aria-label="Background">
+    <button type="button" aria-pressed="true" data-bg="light">Light paper</button>
+    <button type="button" aria-pressed="false" data-bg="dark">Dark mineral</button>
+  </div>
+</div>
+<div class="spec" id="spec"></div>
+
+<template id="tpl">
+  <div class="sample">
+    <p class="h">I build the systems behind <em>the last metre.</em></p>
+    <p class="hit">Costruisco i sistemi che stanno dietro <em>all'ultimo metro.</em></p>
+    <p class="b">A live match on a screen. A container on the quay. Clean water at home and at work. For ten years I've engineered the invisible streams that get them there. Then I built the source.</p>
+    <p class="b" lang="it">Una partita in diretta su uno schermo. Un container in banchina. Acqua pulita a casa e al lavoro. Da dieci anni progetto i flussi invisibili che li portano lì. Poi ho costruito la fonte.</p>
+    <div class="m"><span>Act II · MSC · 2022–2023</span><span>Fonte · built at Culligan</span></div>
+    <div class="num">0123456789 · 2015–2022 · Azure, Terraform &amp; AKS · àèéìòù</div>
+  </div>
+</template>
+
+<script>
+const PAIRS = [
+  { id: "p1", n: "01", t: "Saluzzo", p: "Bodoni Moda. Giambattista Bodoni was born in Saluzzo, an hour from Turin, and his letters became the model of Italian elegance. High contrast, editorial, unmistakably Italian.", f: "Bodoni Moda · Hanken Grotesk · IBM Plex Mono" },
+  { id: "p2", n: "02", t: "Ivrea", p: "Archivo at very different widths: wide and heavy for statements, narrow and light for the turn. It recalls the industrial modernism of Piedmont's technical catalogues, in the spirit of Olivetti's Ivrea.", f: "Archivo (variable width) · Martian Mono" },
+  { id: "p3", n: "03", t: "Tecnigrafo", p: "Chivo with its monospaced twin. Engineering-drawing lettering: even strokes, honest shapes. The natural partner for the Blueprint world.", f: "Chivo · Chivo Mono" },
+  { id: "p4", n: "04", t: "Editoriale", p: "Newsreader, made for long reading on screens, with a sober sans for detail. A long-form magazine voice: calm and authoritative.", f: "Newsreader · Public Sans · Spline Sans Mono" },
+  { id: "p5", n: "05", t: "Morbido", p: "Fraunces with its soft, slightly wonky settings switched on. Warm and human; the most approachable of the eight.", f: "Fraunces (soft) · Manrope · JetBrains Mono" },
+  { id: "p6", n: "06", t: "Carattere", p: "Bricolage Grotesque: a grotesk with quirks in its details. Contemporary and confident without looking like every tech site.", f: "Bricolage Grotesque · Instrument Sans · JetBrains Mono" },
+  { id: "p7", n: "07", t: "Incisione", p: "Gloock, a high-contrast serif with an engraved feel, over a plain grotesk. Like a stamped plate on a machine.", f: "Gloock · Familjen Grotesk · IBM Plex Mono" },
+  { id: "p8", n: "08", t: "Current mockup", p: "What the mockups use today. Clean and safe, and also the most common pairing on recent sites. Shown for comparison.", f: "Geist · Instrument Serif · JetBrains Mono" }
+];
+const spec = document.getElementById("spec"), tpl = document.getElementById("tpl");
+PAIRS.forEach(x => {
+  const a = document.createElement("article"); a.id = x.id;
+  a.innerHTML = `<div class="meta"><div class="n">${x.n}</div><h2>${x.t}</h2><p>${x.p}</p><div class="fam">${x.f}</div></div>`;
+  a.appendChild(tpl.content.cloneNode(true)); spec.appendChild(a);
+});
+document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".toggle button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  document.body.classList.toggle("dark", b.dataset.bg === "dark");
+}));
+</script>
+</body>
+</html>

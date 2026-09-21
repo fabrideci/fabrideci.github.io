@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career objects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f3f0e7; --ink: #1b2a4a; --red: #d2452e; --aqua: #1f8a8a; --muted: #5d6680; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e6df; color: var(--ink); font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(34px, 5vw, 60px); margin: 0 0 10px; }
+  .lede { max-width: 760px; color: var(--muted); line-height: 1.55; margin: 0 0 8px; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { margin: 48px 0 6px; font-size: 26px; letter-spacing: -.02em; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  h2 .mono { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { background: var(--paper); border-radius: 18px; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.07); }
+  .card .art { aspect-ratio: 300 / 230; background-image: linear-gradient(rgba(27,42,74,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(27,42,74,.06) 1px, transparent 1px); background-size: 20px 20px; }
+  .card svg { width: 100%; height: 100%; display: block; }
+  .card .txt { padding: 14px 18px 18px; }
+  .card .id { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+  .card h3 { margin: 4px 0 6px; font-size: 18px; letter-spacing: -.01em; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.5; color: #3b4560; }
+  .pick { position: absolute; top: 12px; right: 12px; background: var(--ink); color: var(--paper); font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .08em; padding: 5px 9px; border-radius: 999px; text-transform: uppercase; }
+  svg .s { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  svg .f { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+  svg .fd { fill: #dfe3ec; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+  svg .fk { fill: #2a3350; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+  svg .r { stroke: var(--red); }
+  svg .a { stroke: var(--aqua); }
+  svg .thin { stroke-width: .8; opacity: .6; }
+  svg .hid { stroke-dasharray: 4 4; opacity: .45; }
+  svg text { font-family: "JetBrains Mono", monospace; font-size: 9px; fill: var(--ink); }
+  svg text.r { fill: var(--red); }
+  svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.65,0,.35,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { svg .draw { animation: none; stroke-dashoffset: 0; } }
+
+  .set { margin-top: 16px; background: var(--paper); border-radius: 22px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.07); }
+  .set svg { width: 100%; height: auto; display: block; }
+  .note { margin-top: 40px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 760px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mono" style="color:var(--muted)">Career objects · round 2</div>
+  <h1>Which object stands for each chapter?</h1>
+  <p class="lede">Every option is drawn in the same plain line style so you compare <b>shapes</b>, not rendering. The chosen set will then be rendered in whichever world you pick (liquid, blueprint or currents). Fable's picks are tagged.</p>
+
+  <h2>Deltatre <span class="mono">2015–2022 · live sports media</span></h2>
+  <div class="grid" id="deltatre"></div>
+
+  <h2>MSC <span class="mono">2022–2023 · shipping · DevOps</span></h2>
+  <div class="grid" id="msc"></div>
+
+  <h2>Culligan <span class="mono">2023–now · connected water</span></h2>
+  <div class="grid" id="culligan"></div>
+
+  <h2>Fonte <span class="mono">the source</span></h2>
+  <div class="grid" id="fonte"></div>
+
+  <h2>Fable's recommended set <span class="mono">"the last metre of a stream"</span></h2>
+  <p class="lede">Each object is where something flowing invisibly reaches a person: a video stream reaches a screen, cargo and deploys reach the quay, mains water reaches a glass. Then you build the source. All three are rectangular (wide, then stepped, then tall), so Fonte is the only round, organic shape and lands as the surprise. One flow line runs through all of them.</p>
+  <div class="set"><svg id="set" viewBox="0 0 1200 300" aria-hidden="true"></svg></div>
+
+  <p class="note">Mockup only. No logos or trade dress on the real site: the Purity tower would be a generic silhouette, with no Culligan branding.</p>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const C30 = Math.cos(Math.PI / 6);
+const isoAt = (ox, oy, k = 1) => (x, y, z) => [ox + (x - z) * C30 * k, oy + (x + z) * .5 * k - y * k];
+const P = a => a.map(v => v.map(n => (+n).toFixed(1)).join(",")).join(" ");
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const path = (g, pts, cls = "s", close = false) => el("path", { d: "M" + pts.map(p => p.map(n => (+n).toFixed(1)).join(",")).join(" L") + (close ? " Z" : ""), class: cls }, g);
+const poly = (g, pts, cls = "f") => el("polygon", { points: P(pts), class: cls }, g);
+const text = (g, x, y, s, cls = "", anchor = "start") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, g); t.textContent = s; return t; };
+const circle = (g, cx, cy, r, cls = "s") => el("circle", { cx, cy, r, class: cls }, g);
+
+// solid iso box (visible faces only, painter-friendly)
+function box(g, v, x, y, z, L, H, D, cls = { top: "f", front: "f", side: "f" }) {
+  const p = (a, b, c) => v(x + a, y + b, z + c);
+  poly(g, [p(0, H, 0), p(L, H, 0), p(L, H, D), p(0, H, D)], cls.top);
+  poly(g, [p(0, 0, D), p(L, 0, D), p(L, H, D), p(0, H, D)], cls.front);
+  poly(g, [p(L, 0, 0), p(L, 0, D), p(L, H, D), p(L, H, 0)], cls.side);
+  return p;
+}
+
+/* ---------------- object drawers (viewBox 300x230) ---------------- */
+const D = {
+  football(g) {
+    const cx = 150, cy = 112, R = 78;
+    const id = "bc" + Math.random().toString(36).slice(2, 7);
+    const cp = el("clipPath", { id }, g); el("circle", { cx, cy, r: R }, cp);
+    circle(g, cx, cy, R);
+    const pent = (x, y, r, rot) => { const p = []; for (let i = 0; i <= 5; i++) { const a = rot + i * Math.PI * 2 / 5; p.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } return p; };
+    path(g, pent(cx, cy, 22, -Math.PI / 2), "s r");
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+      path(g, [[cx + Math.cos(a) * 22, cy + Math.sin(a) * 22], [cx + Math.cos(a) * 46, cy + Math.sin(a) * 46]]);
+      const pc = [cx + Math.cos(a + Math.PI / 5) * 68, cy + Math.sin(a + Math.PI / 5) * 68];
+      el("polyline", { points: P(pent(pc[0], pc[1], 22, a + Math.PI / 5 + Math.PI)), class: "s", "clip-path": `url(#${id})` }, g);
+    }
+    text(g, cx, 214, "Ø 22 cm", "r", "middle");
+  },
+  broadcast(g) {
+    const x = 30, y = 30, w = 240, h = 135;
+    el("rect", { x: x - 6, y: y - 6, width: w + 12, height: h + 12, rx: 8, class: "s" }, g);
+    el("rect", { x, y, width: w, height: h, class: "s" }, g);
+    // pitch inside
+    path(g, [[x + w / 2, y + 18], [x + w / 2, y + h - 22]], "s thin");
+    circle(g, x + w / 2, y + h / 2 - 2, 16, "s thin");
+    el("rect", { x: x + 8, y: y + 40, width: 22, height: 50, class: "s thin" }, g);
+    el("rect", { x: x + w - 30, y: y + 40, width: 22, height: 50, class: "s thin" }, g);
+    // tracking trail + ball
+    path(g, [[x + 60, y + 95], [x + 92, y + 70], [x + 128, y + 78], [x + 158, y + 52]], "s r");
+    circle(g, x + 158, y + 52, 4, "s r");
+    // score bug
+    el("rect", { x: x + 8, y: y + 8, width: 82, height: 16, class: "fk" }, g);
+    const t = text(g, x + 14, y + 19, "TUR 2–1 MIL  67'"); t.setAttribute("fill", "#f3f0e7"); t.style.fill = "#f3f0e7";
+    circle(g, x + w - 34, y + 16, 3.5, "s r"); text(g, x + w - 27, y + 19, "LIVE", "r");
+    // timeline
+    path(g, [[x + 10, y + h - 10], [x + w - 10, y + h - 10]], "s thin");
+    path(g, [[x + 10, y + h - 10], [x + 160, y + h - 10]], "s r");
+    circle(g, x + 160, y + h - 10, 3.5, "s r");
+    text(g, 150, 214, "16:9 · real-time overlays", "r", "middle");
+  },
+  pitch(g) {
+    const v = isoAt(150, 90, .9);
+    const L = 160, W = 104;
+    path(g, [v(-L / 2, 0, -W / 2), v(L / 2, 0, -W / 2), v(L / 2, 0, W / 2), v(-L / 2, 0, W / 2)], "s", true);
+    path(g, [v(0, 0, -W / 2), v(0, 0, W / 2)], "s thin");
+    const ring = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; ring.push(v(Math.cos(a) * 16, 0, Math.sin(a) * 16)); } path(g, ring, "s thin");
+    [[-1], [1]].forEach(([s]) => path(g, [v(s * L / 2, 0, -22), v(s * (L / 2 - 26), 0, -22), v(s * (L / 2 - 26), 0, 22), v(s * L / 2, 0, 22)], "s thin"));
+    const players = [[-50, -20], [-30, 25], [-10, -5], [20, 30], [40, -28], [55, 10], [-62, 5], [10, -36]];
+    players.forEach(([px, pz], i) => { const [sx, sy] = v(px, 0, pz); path(g, [[sx, sy], [sx, sy - 16]], i % 2 ? "s" : "s r"); circle(g, sx, sy - 18, 2.5, i % 2 ? "s" : "s r"); });
+    path(g, [v(-40, 0, 10), v(-10, 0, -5), v(15, 0, 8), v(36, 0, -12)], "s r thin");
+    text(g, 150, 214, "25 Hz player tracking", "r", "middle");
+  },
+  container(g) {
+    const v = isoAt(118, 150, .78);
+    const L = 190, H = 76, Dp = 74;
+    const p = box(g, v, 0, 0, 0, L, H, Dp);
+    for (let x = 9; x < L; x += 9) path(g, [p(x, 3, Dp), p(x, H - 3, Dp)], "s thin");
+    [.2, .4, .6, .8].forEach(z => path(g, [p(L, 4, Dp * z), p(L, H - 4, Dp * z)], "s r"));
+    text(g, 150, 214, "40' HC · 12.19 m", "r", "middle");
+  },
+  stack(g) {
+    const v = isoAt(70, 176, .62);
+    const cols = [2, 4, 3, 5, 6];
+    const L = 46, H = 26, Dp = 74;
+    cols.forEach((n, c) => { for (let k = 0; k < n; k++) { const p = box(g, v, c * L, k * H, 0, L, H, Dp, { top: "f", front: k === n - 1 && c === 4 ? "fd" : "f", side: "f" }); for (let x = 6; x < L; x += 6) path(g, [p(x, 3, Dp), p(x, H - 3, Dp)], "s thin"); } });
+    const tops = cols.map((n, c) => v(c * L + L / 2, n * H + 6, Dp / 2));
+    path(g, tops, "s r");
+    tops.forEach(t => circle(g, t[0], t[1], 2.5, "s r"));
+    text(g, 150, 214, "build · test · deploy · observe", "r", "middle");
+  },
+  ship(g) {
+    const y0 = 140;
+    path(g, [[18, y0 - 30], [252, y0 - 30], [282, y0 - 42], [268, y0 + 4], [40, y0 + 4], [18, y0 - 30]], "s", true);
+    path(g, [[40, y0 - 8], [270, y0 - 8]], "s r thin");
+    // containers on deck
+    let x = 60; [3, 4, 4, 3, 4, 4, 3].forEach(n => { for (let k = 0; k < n; k++) el("rect", { x, y: y0 - 30 - (k + 1) * 11, width: 22, height: 11, class: "f" }, g); x += 24; });
+    // bridge
+    el("rect", { x: 26, y: y0 - 86, width: 28, height: 56, class: "f" }, g);
+    el("rect", { x: 22, y: y0 - 92, width: 36, height: 10, class: "f" }, g);
+    for (let i = 0; i < 4; i++) el("rect", { x: 30 + i * 6, y: y0 - 80, width: 4, height: 5, class: "s thin" }, g);
+    // water
+    const w = []; for (let i = 0; i <= 60; i++) w.push([10 + i * 4.7, y0 + 10 + Math.sin(i * .9) * 2.5]); path(g, w, "s a");
+    text(g, 150, 214, "ULCV · 24,000 TEU", "r", "middle");
+  },
+  crane(g) {
+    // legs
+    path(g, [[90, 190], [110, 70], [150, 70], [170, 190]], "s");
+    path(g, [[100, 130], [160, 130]], "s");
+    path(g, [[110, 70], [160, 130]], "s thin"); path(g, [[150, 70], [100, 130]], "s thin");
+    // boom
+    el("rect", { x: 40, y: 58, width: 240, height: 12, class: "f" }, g);
+    for (let x = 52; x < 280; x += 14) path(g, [[x, 58], [x + 7, 70]], "s thin");
+    path(g, [[130, 58], [130, 30], [60, 58]], "s"); path(g, [[130, 30], [270, 58]], "s");
+    // trolley + spreader + container
+    el("rect", { x: 228, y: 70, width: 20, height: 8, class: "fk" }, g);
+    path(g, [[232, 78], [232, 128]], "s thin"); path(g, [[244, 78], [244, 128]], "s thin");
+    el("rect", { x: 212, y: 128, width: 52, height: 22, class: "fd" }, g);
+    for (let x = 216; x < 262; x += 5) path(g, [[x, 130], [x, 148]], "s thin");
+    path(g, [[238, 152], [238, 186]], "s r hid");
+    // quay
+    path(g, [[20, 190], [200, 190]], "s"); const w = []; for (let i = 0; i <= 22; i++) w.push([200 + i * 4.5, 196 + Math.sin(i * .9) * 2.5]); path(g, w, "s a");
+    text(g, 150, 214, "ship-to-shore · automated", "r", "middle");
+  },
+  purity(g) {
+    // generic slim freestanding point-of-use tower (reference: Purity Advanced); no branding
+    const v = isoAt(150, 196, .82);
+    const W = 46, H = 190, Dp = 54, x0 = -W / 2, z0 = -Dp / 2;
+    const p = box(g, v, x0, 6, z0, W, H, Dp, { top: "f", front: "fk", side: "fd" });
+    // feet
+    [[x0 + 4, z0 + Dp - 4], [x0 + W - 4, z0 + Dp - 4], [x0 + W - 4, z0 + 4]].forEach(([fx, fz]) => path(g, [v(fx, 6, fz), v(fx, 0, fz)], "s"));
+    // dispensing alcove (lighter recess on the front)
+    const top = 6 + H - 14, bot = 6 + H * .62;
+    poly(g, [v(x0 + 5, bot, z0 + Dp), v(x0 + W - 5, bot, z0 + Dp), v(x0 + W - 5, top, z0 + Dp), v(x0 + 5, top, z0 + Dp)], "s");
+    // display dial (circle on the front plane)
+    const dial = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * Math.PI * 2; dial.push(v(Math.cos(a) * 9, top - 14 + Math.sin(a) * 9, z0 + Dp + .5)); }
+    el("polyline", { points: P(dial), class: "s a" }, g).style.strokeWidth = 2.4;
+    const inner = dial.map(q => q); // nozzle
+    path(g, [v(0, top - 24, z0 + Dp + 2), v(0, top - 30, z0 + Dp + 2)], "s");
+    // water drop line
+    path(g, [v(0, top - 33, z0 + Dp + 4), v(0, bot + 12, z0 + Dp + 4)], "s a hid");
+    // tray (protruding angled shelf)
+    poly(g, [v(x0 - 2, bot, z0 + Dp), v(x0 + W + 2, bot, z0 + Dp), v(x0 + W + 2, bot + 4, z0 + Dp + 16), v(x0 - 2, bot + 4, z0 + Dp + 16)], "fd");
+    poly(g, [v(x0 - 2, bot - 8, z0 + Dp + 16), v(x0 + W + 2, bot - 8, z0 + Dp + 16), v(x0 + W + 2, bot + 4, z0 + Dp + 16), v(x0 - 2, bot + 4, z0 + Dp + 16)], "fk");
+    // side emboss circle
+    const sc = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * Math.PI * 2; sc.push(v(x0 + W, top - 26 + Math.sin(a) * 8, z0 + Dp * .45 + Math.cos(a) * 8)); }
+    el("polyline", { points: P(sc), class: "s thin" }, g);
+    text(g, 232, 70, "mains-fed", "r"); path(g, [[230, 66], [190, 80]], "s thin");
+    text(g, 232, 100, "4 modes", "r"); path(g, [[230, 96], [175, 98]], "s thin");
+    text(g, 150, 222, "~140 cm · point-of-use", "r", "middle");
+  },
+  bottle(g) {
+    const v = isoAt(150, 190, .82);
+    const W = 60, H = 120, Dp = 54;
+    box(g, v, -W / 2, 0, -Dp / 2, W, H, Dp);
+    const r = 28, yb = H + 18, yt = H + 92;
+    const ell = (y, rr, cls) => { const e = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; e.push(v(Math.cos(a) * rr, y, Math.sin(a) * rr)); } el("polyline", { points: P(e), class: cls }, g); };
+    ell(H + 4, 9, "s"); ell(yb, r, "s a"); ell(yt, r, "s a");
+    [Math.PI * .75, -Math.PI * .25].forEach(a => path(g, [v(Math.cos(a) * r, yb, Math.sin(a) * r), v(Math.cos(a) * r, yt, Math.sin(a) * r)], "s a"));
+    text(g, 150, 222, "v1 shape · bottle cooler", "", "middle");
+  },
+  spring(g) {
+    const cx = 150, base = 172;
+    for (let k = 0; k < 4; k++) el("ellipse", { cx, cy: base, rx: 26 + k * 26, ry: (26 + k * 26) * .32, class: k ? "s thin a" : "s a" }, g);
+    path(g, [[cx, base], [cx, 52]], "s a");
+    for (let i = 0; i < 6; i++) { const s = i < 3 ? -1 : 1, spread = 30 + (i % 3) * 26; const pts = []; for (let t = 0; t <= 1.001; t += .05) pts.push([cx + s * spread * t, 52 + (base - 52) * t * t - 30 * t * (1 - t) * 0]); path(g, pts, "s a thin"); }
+    text(g, 150, 214, "the spring · organic, round", "r", "middle");
+  },
+  rings(g) {
+    const cx = 150, cy = 110;
+    [92, 62, 32].forEach((r, i) => circle(g, cx, cy, r, i === 2 ? "s r" : "s"));
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + .3, r = [92, 62][i % 2]; const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; path(g, [[cx, cy], [x, y]], "s thin"); circle(g, x, y, 5, "f"); }
+    text(g, cx, cy + 3, "FONTE", "r", "middle");
+    text(g, 150, 222, "trust rings · autonomy earned", "r", "middle");
+  }
+};
+
+const CARDS = {
+  deltatre: [
+    { k: "broadcast", id: "D1", t: "Live broadcast frame", p: "A 16:9 screen with score bug, LIVE dot and timeline: exactly what Deltatre ships. The football survives as the tracked ball on screen.", pick: true },
+    { k: "football", id: "D2", t: "Football", p: "Instantly recognisable, but it says sport rather than engineering, and a sphere is the closest thing to dwarfstar's star." },
+    { k: "pitch", id: "D3", t: "Pitch with live tracking", p: "Real-time match data, seen from above. Strong for the data side, weaker for streaming and video." }
+  ],
+  msc: [
+    { k: "stack", id: "M1", t: "Stacked container block", p: "Uneven columns read as a bar chart and as pipeline stages: containers in both senses (Docker, Kubernetes). Says what you did there.", pick: true },
+    { k: "container", id: "M2", t: "Single container (v1)", p: "Clear and iconic, but generic. It is the shape from the first prototype." },
+    { k: "ship", id: "M3", t: "Container ship", p: "Says MSC instantly, but says shipping rather than DevOps. A long, low shape makes a big jump to a tall tower." },
+    { k: "crane", id: "M4", t: "Gantry crane", p: "Automation and deploys as loading cargo. Great as a line drawing, but spindly as a solid or liquid form." }
+  ],
+  culligan: [
+    { k: "purity", id: "C1", t: "Point-of-use tower (Purity Advanced)", p: "Slim mains-fed tower with dial, alcove and tray, modelled on the Purity Advanced freestanding. Generic silhouette, no branding.", pick: true },
+    { k: "bottle", id: "C2", t: "Bottle cooler (v1)", p: "The first prototype's shape, for comparison. Not the product line you work on." }
+  ],
+  fonte: [
+    { k: "spring", id: "F1", t: "The spring", p: "The only round, organic form in the set, so it lands as the payoff. Literal meaning of Fonte.", pick: true },
+    { k: "rings", id: "F2", t: "Trust rings", p: "Fonte's core idea (autonomy is earned) as a diagram. Better as the interactive section below the hero than as the hero shape." }
+  ]
+};
+
+for (const [sec, cards] of Object.entries(CARDS)) {
+  const host = document.getElementById(sec);
+  cards.forEach(c => {
+    const card = document.createElement("article"); card.className = "card";
+    card.innerHTML = `${c.pick ? '<span class="pick">Fable pick</span>' : ""}<div class="art"></div><div class="txt"><div class="id">${c.id}</div><h3>${c.t}</h3><p>${c.p}</p></div>`;
+    const svg = el("svg", { viewBox: "0 0 300 230", "aria-hidden": "true" }, card.querySelector(".art"));
+    D[c.k](el("g", {}, svg));
+    host.appendChild(card);
+  });
+}
+
+// recommended set strip with a single flow line
+(() => {
+  const s = document.getElementById("set");
+  const slots = [["broadcast", 0], ["stack", 300], ["purity", 600], ["spring", 900]];
+  slots.forEach(([k, x]) => { const g = el("g", { transform: `translate(${x},20) scale(1)` }, s); D[k](g); });
+  const flow = [[30, 230], [150, 230], [190, 175], [300, 255], [450, 255], [480, 150], [600, 255], [750, 255], [760, 175], [900, 255], [1050, 255], [1050, 70]];
+  const d = "M" + flow.map(p => p.join(",")).join(" L");
+  el("path", { d, class: "s a", "stroke-dasharray": "2 6", opacity: .9 }, s);
+})();
+
+// draw-in animation on all strokes
+document.querySelectorAll("svg .s").forEach((p, i) => { if (p.classList.contains("hid")) return; p.setAttribute("pathLength", 1); p.classList.add("draw"); p.style.animationDelay = (i % 40) * 25 + "ms"; });
+</script>
+</body>
+</html>

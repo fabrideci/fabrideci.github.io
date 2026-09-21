@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity options, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f4f1ea; --ink: #16213a; --ink2: #3b4560; --muted: #7b8192; --line: rgba(22,33,58,.14); --acc: #d2452e; --water: #1f8a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e6df; color: var(--ink); font-family: "Instrument Sans", sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 16px 120px; }
+  h1 { font: 700 clamp(36px, 5vw, 60px)/1 "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; letter-spacing: -.04em; margin: 0 0 10px; }
+  h1 span { font-weight: 300; }
+  h2 { font: 700 28px "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin: 56px 0 6px; }
+  .lede { color: var(--ink2); max-width: 760px; line-height: 1.55; margin: 0; }
+  .mono { font: 500 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { background: var(--paper); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.06); position: relative; }
+  .card h3 { margin: 12px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+  .pick { position: absolute; top: 14px; right: 14px; background: var(--ink); color: var(--paper); font: 500 10px "JetBrains Mono", monospace; letter-spacing: .08em; padding: 5px 9px; border-radius: 999px; text-transform: uppercase; z-index: 2; }
+  .seen { position: absolute; top: 14px; right: 14px; border: 1px solid var(--line); color: var(--muted); font: 500 10px "JetBrains Mono", monospace; letter-spacing: .08em; padding: 4px 8px; border-radius: 999px; text-transform: uppercase; }
+  .mark { height: 160px; display: flex; gap: 22px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; background-image: linear-gradient(rgba(22,33,58,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(22,33,58,.05) 1px, transparent 1px); background-size: 16px 16px; }
+  .mark.dark { background-color: #16213a; }
+  .mark svg.big { width: 96px; height: 96px; } .mark svg.small { width: 22px; height: 22px; }
+  .box { position: relative; height: 160px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf6; }
+  .box canvas, .box svg { width: 100%; height: 100%; display: block; }
+  .box .hint { position: absolute; left: 10px; bottom: 8px; }
+  .meniscus { display: grid; place-items: center; height: 160px; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf6; }
+  .meniscus a { font: 600 22px "Bricolage Grotesque", sans-serif; color: var(--ink); text-decoration: none; position: relative; padding-bottom: 8px; }
+  .meniscus svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 12px; overflow: visible; }
+  .cons { height: 160px; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf6; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .cons .target { padding: 14px 18px; border: 1px solid var(--ink); background: var(--paper); font: 600 15px "Bricolage Grotesque", sans-serif; position: relative; z-index: 1; }
+  .cons svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cons svg line { stroke: var(--acc); stroke-width: .6; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .25s ease-out, opacity .4s; opacity: 0; }
+  .cons:hover svg line, .cons:focus-within svg line { stroke-dashoffset: 0; opacity: 1; }
+  .detail { min-height: 160px; border-radius: 10px; border: 1px solid var(--line); background: #fbfaf6; padding: 14px; font: 12px/1.6 "JetBrains Mono", monospace; color: var(--ink2); }
+  .detail.term { background: #0f1720; color: #d6e6e3; white-space: pre-wrap; }
+  .bracket { display: inline-block; padding: 10px 16px; position: relative; font: 500 14px "Instrument Sans", sans-serif; margin-top: 40px; }
+  .bracket::before, .bracket::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--acc); }
+  .bracket::before { left: -4px; top: -4px; border-right: 0; border-bottom: 0; } .bracket::after { right: -4px; bottom: -4px; border-left: 0; border-top: 0; }
+  .note { margin-top: 28px; background: var(--paper); border-radius: 14px; padding: 18px 20px; color: var(--ink2); line-height: 1.55; max-width: 900px; }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mono">Identity · round 2 · with Fable's picks</div>
+  <h1>More options, <span>sharper picks.</span></h1>
+  <p class="lede">Six new monograms, four more interactions next to the two you liked, and five more small details. Fable's picks are tagged. Accent colours will be switchable on every final mockup, as you asked.</p>
+
+  <h2>Monogram</h2>
+  <p class="lede">Each one large, at favicon size (22px), and on dark.</p>
+  <div class="grid" id="marks"></div>
+
+  <h2>Signature interaction</h2>
+  <p class="lede">You liked Magnet and Ripple. Fable's advice: combine them only as one system (a single displacement field with one spring), and add <b>Current</b> so touch screens get a signature too. Try each preview; Current reacts to page scrolling.</p>
+  <div class="grid">
+    <div class="card"><span class="seen">You liked</span><div class="box" data-mode="magnet"><canvas></canvas><span class="mono hint">Move here</span></div><h3>I1 · Magnet</h3><p>Strokes lean toward the pointer and relax when it leaves.</p></div>
+    <div class="card"><span class="seen">You liked</span><div class="box" data-mode="ripple"><canvas></canvas><span class="mono hint">Click here</span></div><h3>I3 · Ripple</h3><p>A click drops a ripple through the page's lines.</p></div>
+    <div class="card"><span class="pick">Fable pick</span><div class="box" data-mode="current"><canvas></canvas><span class="mono hint">Scroll the page</span></div><h3>I5 · Current</h3><p>Dashed lines stand still at rest and flow while the page scrolls, faster with faster scrolling. Works on phones.</p></div>
+    <div class="card"><div class="box" data-mode="wake"><canvas></canvas><span class="mono hint">Swipe across quickly</span></div><h3>I6 · Wake</h3><p>A fast pointer leaves a wake in the strokes it crosses; a slow pointer does nothing.</p></div>
+    <div class="card"><div class="meniscus"><a href="#" onclick="return false" id="men">Read the Fonte story<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path id="menpath" d="M0 6 H200" fill="none" stroke="#16213a" stroke-width="1.2"/></svg></a></div><h3>I7 · Meniscus</h3><p>Underlines and rules sag gently under the pointer, like a water surface, and spring back with one overshoot.</p></div>
+    <div class="card"><div class="cons" tabindex="0"><svg aria-hidden="true"><line x1="0" y1="58" x2="100%" y2="58"/><line x1="0" y1="102" x2="100%" y2="102"/><line x1="36%" y1="0" x2="36%" y2="100%"/><line x1="64%" y1="0" x2="64%" y2="100%"/></svg><span class="target">Hover this card</span></div><h3>I8 · Construction lines</h3><p>Hovering or focusing a heading or card draws hairlines from its edges to the margins, as if it were being laid out.</p></div>
+  </div>
+  <div class="note"><b>Fable's recommended set:</b> Magnet and Ripple on desktop as one combined system, plus Current everywhere.</div>
+
+  <h2>Small details</h2>
+  <p class="lede">You chose the console note. Five more ideas below; Fable's top two are tagged.</p>
+  <div class="grid">
+    <div class="card"><span class="seen">Chosen</span><div class="detail term" id="console"></div><h3>D1 · Console note</h3><p>Written in your voice by Fable. The repo is already public; the email is the one on your current site.</p></div>
+    <div class="card"><span class="pick">Fable top 2</span><div class="detail"><b>About this site</b><br>2026-12 · Static, no framework: it loads instantly and lasts.<br>2026-12 · Water appears only at Fonte: it is the source.<br>2026-12 · Bricolage Grotesque: confident, not generic.<br>…</div><h3>D5 · Colophon as decisions</h3><p>A short "About this site" written as dated decision records: why static, why this type, why water only at Fonte.</p></div>
+    <div class="card"><span class="pick">Fable top 2</span><div class="detail" style="display:grid;place-items:center;font-size:20px"><span><span style="color:var(--muted);font-size:12px">TURIN · LOCAL TIME</span><br><b id="clock">--:--</b> <span style="font-size:12px" id="tz">CET</span></span></div><h3>D6 · Turin local time</h3><p>A small live clock in the contact section. Useful to recruiters scheduling a call across time zones.</p></div>
+    <div class="card"><div class="detail"><b>404 · Sheet not found</b><br><svg viewBox="0 0 200 50" style="width:100%;height:50px"><path d="M10 25 H140" stroke="#16213a" stroke-width="2" fill="none"/><rect x="140" y="15" width="10" height="20" fill="#16213a"/><text x="160" y="29" font-family="JetBrains Mono" font-size="9" fill="#d2452e">CAPPED</text></svg>This line isn't connected to anything.<br>→ Back to the source</div><h3>D7 · 404 as a drawing</h3><p>A capped pipe, one plain line, and one link home.</p></div>
+    <div class="card"><div class="detail" style="display:grid;place-items:center"><span class="bracket">Keyboard focus</span></div><h3>D8 · Drafting focus marks</h3><p>Keyboard focus shown as corner brackets instead of a glow: accessibility that is visibly designed.</p></div>
+    <div class="card"><div class="mark" style="height:160px"><svg class="big" viewBox="0 0 100 100" style="width:44px;height:44px"><rect width="100" height="100" rx="18" fill="#f4f1ea" stroke="#16213a" stroke-width="3"/><path d="M32 88 V42 Q32 14 60 14 H80 M32 70 Q32 50 52 50 H68" fill="none" stroke="#16213a" stroke-width="11" stroke-linecap="round"/></svg><svg class="big" viewBox="0 0 100 100" style="width:44px;height:44px"><rect width="100" height="100" rx="18" fill="#16213a"/><path d="M32 88 V42 Q32 14 60 14 H80 M32 70 Q32 50 52 50 H68" fill="none" stroke="#f4f1ea" stroke-width="11" stroke-linecap="round"/></svg><svg class="big" viewBox="0 0 100 100" style="width:44px;height:44px"><rect width="100" height="100" rx="18" fill="#1f8a8a"/><path d="M32 88 V42 Q32 14 60 14 H80 M32 70 Q32 50 52 50 H68" fill="none" stroke="#f4f1ea" stroke-width="11" stroke-linecap="round"/></svg></div><h3>D9 · Favicon follows context</h3><p>Light or dark with the system theme, and teal while the Fonte section is on screen.</p></div>
+  </div>
+</div>
+
+<script>
+const MARKS = [
+  { id: "M7", t: "Tributary F", pick: true, p: "Two streams joining one stem make the F. The most distinctive at 22px.",
+    svg: c => `<path d="M32 88 V42 Q32 14 60 14 H80" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M32 70 Q32 50 52 50 H68" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/>` },
+  { id: "M8", t: "Refraction F", runner: true, p: "An F standing in water: the stem shifts below the waterline, as light does.",
+    svg: c => `<path d="M36 62 V14 H76 M36 44 H64" fill="none" stroke="${c}" stroke-width="10"/><path d="M43 62 V88" fill="none" stroke="${c}" stroke-width="10"/><path d="M14 62 H86" stroke="#1f8a8a" stroke-width="3"/>` },
+  { id: "M9", t: "Metre rule", p: "The F is a ruler, with graduations: the last metre, measured.",
+    svg: c => `<path d="M28 12 V88 M28 16 H78 M28 46 H62" fill="none" stroke="${c}" stroke-width="8"/><path d="M28 60 H42 M28 72 H42 M28 84 H42" stroke="#d2452e" stroke-width="4"/>` },
+  { id: "M10", t: "Section mark", p: "The drafting symbol for a section cut, with an F inside.",
+    svg: c => `<circle cx="50" cy="56" r="32" fill="none" stroke="${c}" stroke-width="6"/><path d="M50 4 L64 24 H36 Z" fill="#d2452e"/><path d="M42 74 V40 H60 M42 56 H56" fill="none" stroke="${c}" stroke-width="7"/>` },
+  { id: "M11", t: "Drop counter", p: "A solid D (De Cicco) whose inner space is a drop: Fonte inside the name.",
+    svg: c => `<path fill="${c}" fill-rule="evenodd" d="M24 12 H50 A38 38 0 0 1 50 88 H24 Z M50 30 C58 42 66 50 66 58 A16 16 0 0 1 34 58 C34 50 42 42 50 30 Z"/>` },
+  { id: "M12", t: "f(dc)", p: "Initials as a function call. Engineers get it immediately.",
+    svg: c => `<text x="50" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-size="40" fill="${c}" letter-spacing="-1.6"><tspan font-weight="700">f</tspan><tspan font-weight="300">(dc)</tspan></text>`,
+    small: c => `<text x="50" y="80" text-anchor="middle" font-family="Bricolage Grotesque" font-size="78" font-weight="700" fill="${c}">f(</text>` }
+];
+const host = document.getElementById("marks");
+MARKS.forEach(m => {
+  const c = document.createElement("div"); c.className = "card";
+  const sm = (m.small || m.svg);
+  c.innerHTML = `${m.pick ? '<span class="pick">Fable pick</span>' : m.runner ? '<span class="seen">Runner-up</span>' : ""}
+    <div class="mark"><svg class="big" viewBox="0 0 100 100">${m.svg("#16213a")}</svg><svg class="small" viewBox="0 0 100 100">${sm("#16213a").replace(/stroke-width="10"/g, 'stroke-width="13"')}</svg>
+    <span style="width:1px;height:70px;background:var(--line)"></span>
+    <span style="background:#16213a;border-radius:8px;padding:8px;display:inline-flex"><svg viewBox="0 0 100 100" style="width:56px;height:56px">${m.svg("#f4f1ea")}</svg></span></div>
+    <h3>${m.id} · ${m.t}</h3><p>${m.p}</p>`;
+  host.appendChild(c);
+});
+
+document.getElementById("console").textContent =
+`Fabrizio De Cicco. Infrastructure architect, Turin.
+I build the systems behind the last metre.
+This site is static: HTML, CSS, one canvas.
+No framework, no tracking.
+The source is public: github.com/fabrideci/fabrideci.github.io
+I answer email: fabri.deci@gmail.com`;
+
+function tick() {
+  const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).formatToParts(new Date());
+  document.getElementById("clock").textContent = f.filter(p => p.type === "hour" || p.type === "minute" || p.type === "literal").map(p => p.value).join("").trim().replace(/\s.*$/, "");
+  document.getElementById("tz").textContent = (f.find(p => p.type === "timeZoneName") || {}).value || "CET";
+}
+tick(); setInterval(tick, 30000);
+
+// meniscus
+(() => {
+  const a = document.getElementById("men"), p = document.getElementById("menpath");
+  let target = -1, sag = 0, vel = 0, x = 100;
+  a.addEventListener("pointermove", e => { const r = a.getBoundingClientRect(); x = (e.clientX - r.left) / r.width * 200; target = 3; });
+  a.addEventListener("pointerleave", () => { target = 0; });
+  (function f() {
+    vel += ((target < 0 ? 0 : target) - sag) * .12; vel *= .82; sag += vel;
+    let d = "M0 6"; for (let i = 0; i <= 200; i += 5) d += ` L${i} ${(6 + sag * Math.exp(-((i - x) ** 2) / (2 * 24 * 24))).toFixed(2)}`;
+    p.setAttribute("d", d); requestAnimationFrame(f);
+  })();
+})();
+
+// canvas previews
+let scrollV = 0, lastY = scrollY;
+addEventListener("scroll", () => { scrollV += (scrollY - lastY); lastY = scrollY; }, { passive: true });
+document.querySelectorAll(".box").forEach(box => {
+  const cv = box.querySelector("canvas"), x = cv.getContext("2d"), mode = box.dataset.mode;
+  let W, H, mx = -999, my = -999, pvx = 0, pvy = 0, ripples = [], pts = [], off = 0;
+  function size() { const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); pts = []; for (let i = 0; i < 26; i++) for (let j = 0; j < 9; j++) pts.push({ x: 10 + i * (W - 20) / 25, y: 12 + j * (H - 24) / 8, a: 0, dx: 0, dy: 0, vx: 0, vy: 0 }); }
+  size(); addEventListener("resize", size);
+  box.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); const nx = e.clientX - r.left, ny = e.clientY - r.top; pvx = nx - mx; pvy = ny - my; mx = nx; my = ny; });
+  box.addEventListener("pointerleave", () => { mx = my = -999; });
+  box.addEventListener("click", e => { const r = box.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 }); });
+  (function f() {
+    x.clearRect(0, 0, W, H); x.strokeStyle = "#16213a"; x.lineWidth = 1;
+    if (mode === "current") {
+      off += scrollV * .15; scrollV *= .92;
+      x.setLineDash([6, 6]); for (let j = 0; j < 7; j++) { x.lineDashOffset = -off * (1 + j * .08); x.beginPath(); for (let i = 0; i <= W; i += 8) x.lineTo(i, 20 + j * 20 + Math.sin(i * .03 + j) * 4); x.stroke(); } x.setLineDash([]);
+    } else {
+      for (const p of pts) {
+        let target = 0, len = 5;
+        if (mode === "magnet") { const ddx = mx - p.x, ddy = my - p.y, d = Math.hypot(ddx, ddy); if (d < 90) { target = Math.atan2(ddy, ddx); len = 5 + (90 - d) / 18; } p.a += (target - p.a) * .15; }
+        if (mode === "ripple") { for (const r of ripples) { const d = Math.hypot(p.x - r.x, p.y - r.y), k = Math.exp(-((d - r.t * 2.2) ** 2) / 120); target += k * 1.2; len += k * 6; } p.a += (target - p.a) * .15; }
+        if (mode === "wake") {
+          const d = Math.hypot(mx - p.x, my - p.y), sp = Math.hypot(pvx, pvy);
+          if (d < 90 && sp > 6) { const amp = Math.min(5, sp * .04) * (1 - d / 90); p.vx += -pvy / sp * amp; p.vy += pvx / sp * amp; }
+          p.vx += -p.dx * .08; p.vy += -p.dy * .08; p.vx *= .82; p.vy *= .82; p.dx += p.vx; p.dy += p.vy;
+        }
+        const cx = p.x + p.dx, cy = p.y + p.dy;
+        x.beginPath(); x.moveTo(cx - Math.cos(p.a) * len / 2, cy - Math.sin(p.a) * len / 2); x.lineTo(cx + Math.cos(p.a) * len / 2, cy + Math.sin(p.a) * len / 2); x.stroke();
+      }
+      pvx *= .8; pvy *= .8;
+      ripples.forEach(r => r.t++); ripples = ripples.filter(r => r.t < 200);
+    }
+    requestAnimationFrame(f);
+  })();
+});
+</script>
+</body>
+</html>

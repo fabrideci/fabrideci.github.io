@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f4f1ea; --ink: #16213a; --ink2: #3b4560; --muted: #7b8192; --line: rgba(22,33,58,.14); --acc: #d2452e; --water: #1f8a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e6df; color: var(--ink); font-family: "Instrument Sans", sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font: 700 clamp(36px, 5vw, 60px)/1 "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; letter-spacing: -.04em; margin: 0 0 10px; }
+  h1 span { font-weight: 300; }
+  h2 { font: 700 28px "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin: 56px 0 6px; }
+  .lede { color: var(--ink2); max-width: 720px; line-height: 1.55; margin: 0; }
+  .mono { font: 500 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { background: var(--paper); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .card h3 { margin: 12px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+  .mark { height: 150px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background-image: linear-gradient(rgba(22,33,58,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(22,33,58,.05) 1px, transparent 1px); background-size: 16px 16px; gap: 0; }
+  .mark .row { display: flex; gap: 18px; align-items: center; }
+  .mark svg.big { width: 92px; height: 92px; }
+  .mark svg.small { width: 22px; height: 22px; }
+  .s { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .t { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+  .sw { background: var(--paper); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .sw .chip { height: 86px; }
+  .sw .demo { padding: 14px 16px 16px; }
+  .sw .demo b { font: 700 22px "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; display: block; }
+  .sw .demo .line { height: 3px; border-radius: 2px; margin: 10px 0; }
+  .sw .demo .btn { display: inline-block; font: 500 12px "Instrument Sans", sans-serif; color: #fff; padding: 6px 12px; border-radius: 999px; }
+  .sw .demo small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .probe { position: relative; height: 150px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf6; cursor: crosshair; }
+  .probe canvas { width: 100%; height: 100%; display: block; }
+  .probe .hint { position: absolute; left: 10px; bottom: 8px; }
+  .detail { height: 150px; border-radius: 10px; border: 1px solid var(--line); background: #0f1720; color: #cfe; font: 12px/1.5 "JetBrains Mono", monospace; padding: 14px; overflow: hidden; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mono">Identity · round 1</div>
+  <h1>Make it <span>unmistakably yours.</span></h1>
+  <p class="lede">Four things to tailor: a monogram, an accent colour, one signature interaction, and a few small details for people who look closely. Each is shown in Bricolage Grotesque, the type you chose.</p>
+
+  <h2>Monogram</h2>
+  <p class="lede">Shown large and at favicon size (22px), where most marks fail.</p>
+  <div class="grid" id="marks"></div>
+
+  <h2>Accent colour</h2>
+  <p class="lede">One accent carries the whole site: links, the construction line, the active state. Water teal stays reserved for Fonte in every option.</p>
+  <div class="swatches" id="sw"></div>
+
+  <h2>Signature interaction</h2>
+  <p class="lede">One interaction people remember. Move the pointer over each preview.</p>
+  <div class="grid">
+    <div class="card"><div class="probe" data-mode="magnet"><canvas></canvas><span class="mono hint">Move here</span></div><h3>I1 · Magnet</h3><p>Lines and strokes lean toward the pointer and relax when it leaves, like iron filings under paper.</p></div>
+    <div class="card"><div class="probe" data-mode="probe"><canvas></canvas><span class="mono hint">Move here</span></div><h3>I2 · Probe</h3><p>The pointer becomes a measuring probe: coordinates and a small readout of what is underneath (station, year, stack).</p></div>
+    <div class="card"><div class="probe" data-mode="ripple"><canvas></canvas><span class="mono hint">Click here</span></div><h3>I3 · Ripple</h3><p>Clicks drop a ripple that spreads through the page's lines, a quiet nod to Fonte as a spring.</p></div>
+    <div class="card"><div class="probe" data-mode="draw"><canvas></canvas><span class="mono hint">Move here</span></div><h3>I4 · Leader lines</h3><p>Hovering an item draws a drafting leader line to its annotation, as if being labelled live.</p></div>
+  </div>
+
+  <h2>Small details</h2>
+  <p class="lede">Touches that reward people who look closely: engineers, recruiters who dig, conference organisers.</p>
+  <div class="grid">
+    <div class="card"><div class="detail">%c Fabrizio De Cicco
+Built by hand: HTML, CSS, JS.
+No framework, no trackers.
+
+Curious how Fonte works?
+fabri.deci@gmail.com</div><h3>D1 · Console note</h3><p>A short, plain message in the browser console for engineers who open DevTools.</p></div>
+    <div class="card"><div class="mark"><div class="mono" style="text-align:center;line-height:1.8">SHEET 1 / 2 · CV<br>FABRIZIO DE CICCO<br>REV. 2026-12</div></div><h3>D2 · Printable CV sheet</h3><p>Print the page (or press P) and get a one-page CV laid out as a drawing sheet, with a title block.</p></div>
+    <div class="card"><div class="mark"><div class="mono" style="text-align:center;line-height:1.8">G then F → Fonte<br>G then W → Work<br>? → shortcuts</div></div><h3>D3 · Keyboard shortcuts</h3><p>Vim-style jumps between sections, listed with "?". Small, useful, very engineer.</p></div>
+    <div class="card"><div class="mark"><div class="mono" style="text-align:center;line-height:1.8">BUILD a1c9e2f<br>DEPLOYED 2026-12-19<br>LIGHTHOUSE 100</div></div><h3>D4 · Build stamp</h3><p>The footer shows the live commit and deploy date: the site itself demonstrates the release discipline.</p></div>
+  </div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const MARKS = [
+  { id: "M1", t: "Spring F", p: "An F whose arm curves up like a jet of water, with a drop at the tip. Ties the name to Fonte.",
+    svg: `<path class="s" d="M30 86V18h34"/><path class="s" d="M30 52c18 0 26-6 30-22" /><circle cx="66" cy="24" r="6" fill="#1f8a8a"/>` },
+  { id: "M2", t: "Title block", p: "F·D·C stacked in a small drafting title block. Reads as 'engineer' instantly; very legible small.",
+    svg: `<rect x="10" y="10" width="80" height="80" class="t"/><path class="t" d="M10 58h80M50 58v32"/><text x="20" y="48" font-family="Bricolage Grotesque" font-weight="700" font-size="36" fill="#16213a" letter-spacing="-2">FDC</text><circle cx="70" cy="74" r="5" fill="#d2452e"/>` },
+  { id: "M3", t: "One line", p: "f, d and c drawn as one continuous stroke: a single stream that never breaks.",
+    svg: `<path class="s" d="M14 80V34c0-10 6-16 16-16M8 48h20M28 80c0 0 0-22 0-22c0-10 6-14 14-14s14 6 14 18-6 18-14 18-14-6-14-14M56 18v62M90 52c-2-6-8-10-14-10-10 0-14 8-14 18s4 20 14 20c6 0 12-4 14-10" style="stroke-width:5"/>` },
+  { id: "M4", t: "Rings", p: "A lowercase f at the centre of three rings: ripples of a spring and Fonte's trust rings at once.",
+    svg: `<circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="31" class="t"/><circle cx="50" cy="50" r="18" class="t" style="stroke:#d2452e;stroke-width:3"/><path d="M46 62V44c0-5 3-8 8-8M41 49h12" class="s" style="stroke-width:4"/>` },
+  { id: "M5", t: "Wordmark", p: "No symbol: 'fdc.' in Bricolage with the full stop in accent colour. Confident and quiet.",
+    svg: `<text x="6" y="66" font-family="Bricolage Grotesque" font-weight="700" font-size="50" fill="#16213a" letter-spacing="-3">fdc</text><circle cx="88" cy="62" r="6" fill="#d2452e"/>` },
+  { id: "M6", t: "Corner tick", p: "The F built from a drafting corner mark plus a dot. Minimal, works on the sheet corners too.",
+    svg: `<path class="s" d="M24 84V20h52"/><path class="s" d="M24 52h30"/><circle cx="72" cy="72" r="8" fill="#1f8a8a"/>` }
+];
+const host = document.getElementById("marks");
+MARKS.forEach(m => {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = `<div class="mark"><div class="row"><svg class="big" viewBox="0 0 100 100">${m.svg}</svg><svg class="small" viewBox="0 0 100 100">${m.svg}</svg></div></div><h3>${m.id} · ${m.t}</h3><p>${m.p}</p>`;
+  host.appendChild(c);
+});
+
+const SW = [
+  { id: "C1", n: "Vermilion", c: "#d2452e", p: "Red pencil on a drawing. Classic draftsman's correction colour." },
+  { id: "C2", n: "Barbera", c: "#7a1f3d", p: "Deep Piedmont red wine. Rich, unusual, mature." },
+  { id: "C3", n: "Ochre", c: "#b9822a", p: "Turin's facades. Warm and earthy, pairs well with teal water." },
+  { id: "C4", n: "Cobalt", c: "#2b4bd6", p: "Blueprint blue, vivid. Strongly technical; teal then needs care." },
+  { id: "C5", n: "Olive", c: "#5f6f2e", p: "Muted and calm. The quietest option, very understated." },
+  { id: "C6", n: "Ink only", c: "#16213a", p: "No accent at all: only ink, with water teal as the single colour on the site." }
+];
+const sw = document.getElementById("sw");
+SW.forEach(s => {
+  const d = document.createElement("div"); d.className = "sw";
+  d.innerHTML = `<div class="chip" style="background:${s.c}"></div><div class="demo"><span class="mono">${s.id} · ${s.n}</span><b>Pipelines at <span style="font-weight:300;color:${s.c}">sea scale.</span></b><div class="line" style="background:${s.c}"></div><span class="btn" style="background:${s.c}">Explore Fonte</span> <span class="btn" style="background:#1f8a8a">Fonte</span><small>${s.p}</small></div>`;
+  sw.appendChild(d);
+});
+
+// interaction previews
+document.querySelectorAll(".probe").forEach(box => {
+  const cv = box.querySelector("canvas"), x = cv.getContext("2d"), mode = box.dataset.mode;
+  let W, H, mx = -999, my = -999, ripples = [], lean = [];
+  function size() { const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); lean = []; for (let i = 0; i < 26; i++) for (let j = 0; j < 9; j++) lean.push({ x: 10 + i * (W - 20) / 25, y: 12 + j * (H - 24) / 8, a: 0 }); }
+  size(); addEventListener("resize", size);
+  box.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  box.addEventListener("pointerleave", () => { mx = my = -999; });
+  box.addEventListener("click", e => { const r = box.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 }); });
+  function f() {
+    x.clearRect(0, 0, W, H); x.strokeStyle = "#16213a"; x.lineWidth = 1;
+    if (mode === "magnet" || mode === "ripple") {
+      for (const p of lean) {
+        let target = 0, len = 5;
+        if (mode === "magnet") { const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy); if (d < 90) { target = Math.atan2(dy, dx); len = 5 + (90 - d) / 18; } }
+        else { for (const r of ripples) { const d = Math.hypot(p.x - r.x, p.y - r.y); const k = Math.exp(-((d - r.t * 2.2) ** 2) / 120); target += k * 1.2; len += k * 6; } }
+        p.a += (target - p.a) * .15;
+        x.beginPath(); x.moveTo(p.x - Math.cos(p.a) * len / 2, p.y - Math.sin(p.a) * len / 2); x.lineTo(p.x + Math.cos(p.a) * len / 2, p.y + Math.sin(p.a) * len / 2); x.stroke();
+      }
+      ripples.forEach(r => r.t++); ripples = ripples.filter(r => r.t < 200);
+    }
+    if (mode === "probe") {
+      x.strokeStyle = "rgba(22,33,58,.15)"; for (let i = 0; i < W; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+      if (mx > 0) {
+        x.strokeStyle = "#d2452e"; x.beginPath(); x.moveTo(mx, 0); x.lineTo(mx, H); x.moveTo(0, my); x.lineTo(W, my); x.stroke();
+        x.beginPath(); x.arc(mx, my, 10, 0, 6.28); x.stroke();
+        x.fillStyle = "#16213a"; x.font = "11px JetBrains Mono"; x.fillText(`X ${mx.toFixed(0)}  Y ${my.toFixed(0)}`, mx + 14, my - 14);
+        x.fillText(mx < W / 3 ? "ACT I · 2015" : mx < 2 * W / 3 ? "ACT II · 2022" : "ACT III · 2023", mx + 14, my);
+      }
+    }
+    if (mode === "draw") {
+      const items = [[W * .25, H * .55, "BROADCAST"], [W * .5, H * .4, "PIPELINE"], [W * .75, H * .6, "TOWER"]];
+      items.forEach(([ix, iy, l]) => {
+        x.strokeStyle = "#16213a"; x.strokeRect(ix - 14, iy - 10, 28, 20);
+        const near = Math.hypot(mx - ix, my - iy) < 50; const k = near ? 1 : 0;
+        if (near) { x.strokeStyle = "#d2452e"; x.beginPath(); x.moveTo(ix + 14, iy - 10); x.lineTo(ix + 34, iy - 34); x.lineTo(ix + 34 + l.length * 7, iy - 34); x.stroke(); x.fillStyle = "#d2452e"; x.font = "11px JetBrains Mono"; x.fillText(l, ix + 36, iy - 38); }
+      });
+    }
+    requestAnimationFrame(f);
+  }
+  f();
+});
+</script>
+</body>
+</html>

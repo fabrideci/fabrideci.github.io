@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrizio De Cicco · Blueprint</title>
+<meta name="description" content="IoT infrastructure architect. I build the systems behind the last metre, and Fonte, the AI engineering engine I invented at Culligan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f0e7; --ink: #1b2a4a; --ink-2: #3b4560; --muted: #6b7388;
+    --red: #d2452e; --water: #1f8a8a; --line: rgba(27,42,74,.14); --line-2: rgba(27,42,74,.32); --grid: rgba(27,42,74,.06);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --head: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .grid-bg { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+  /* type: one headline family, emphasis by weight, never by a second face */
+  h1, h2, h3, .h2, .big { font-family: var(--head); font-weight: 700; font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+  .lt { font-weight: 300; }
+
+  /* nav */
+  header.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s, box-shadow .3s; }
+  header.nav.solid { background: rgba(243,240,231,.9); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { font-family: var(--head); font-weight: 700; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 22px; height: 22px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .right { display: flex; gap: 10px; align-items: center; }
+  .lang { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+  .lang b { color: var(--ink); } .lang span { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.ghost { background: transparent; }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+  @media (max-width: 860px) { .nav ul { display: none; } }
+  @media (max-width: 420px) { .brand span { display: none; } }
+
+  /* hero story */
+  .story { position: relative; height: 640vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .sheet { position: absolute; inset: 84px clamp(16px, 3vw, 36px) 24px; border: 1px solid var(--line); }
+  .sheet::before, .sheet::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--ink); opacity: .5; }
+  .sheet::before { top: -7px; left: -7px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: -7px; right: -7px; border-left: 0; border-top: 0; }
+  .draw { position: absolute; right: 1.5%; top: 3%; width: 57%; height: 86%; }
+  .draw svg, .draw canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #dwg { --fs: 6.4px; }
+  svg .s { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .f { fill: var(--paper); stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+  svg .fd { fill: #dfe3ec; stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+  svg .fk { fill: #2a3350; stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+  svg .r { stroke: var(--red); }
+  svg .w { stroke: var(--water); stroke-width: 1.1; }
+  svg .thin { stroke-width: .4; opacity: .75; }
+  svg .con { stroke: var(--red); stroke-width: .9; }
+  #dwg text { font-family: var(--mono); font-size: var(--fs); fill: var(--ink); stroke: none; letter-spacing: .02em; }
+  #dwg text.r { fill: var(--red); }
+  #dwg text.tw { fill: var(--water); }
+  #dwg text.k { fill: var(--paper); }
+  .zoom .s, .zoom .f, .zoom .fd, .zoom .fk { stroke-width: .28; }
+  .zoom .w { stroke-width: .5; }
+  .zoom .con { stroke-width: .4; }
+
+  .beats { position: absolute; left: clamp(36px, 6vw, 96px); top: 0; bottom: 0; width: min(500px, 38vw); }
+  .beat { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; }
+  .chip { display: inline-flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); background: var(--paper); padding: 6px 10px; border-radius: 4px; }
+  .chip i { width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
+  .chip.src { border-color: var(--water); color: var(--water); }
+  .chip.src i { background: var(--water); }
+  .role { margin-top: 10px; font-size: 13px; color: var(--muted); font-family: var(--mono); letter-spacing: .04em; }
+  h1, h2 { line-height: .98; margin: 18px 0; }
+  h1 { font-size: clamp(42px, 1.6rem + 3.6vw, 84px); }
+  .beat h2 { font-size: clamp(36px, 1.4rem + 2.6vw, 64px); }
+  .lead { font-size: clamp(16px, .95rem + .3vw, 19px); line-height: 1.55; color: var(--ink-2); margin: 0; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .skip { position: absolute; left: clamp(36px, 6vw, 96px); bottom: 44px; font-size: 13px; color: var(--muted); }
+
+  /* title blocks: hero and every section sheet */
+  .titleblock, .tb { position: absolute; right: 0; bottom: 0; display: grid; background: var(--paper); font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); color: var(--ink); }
+  .titleblock { grid-template-columns: repeat(4, auto); }
+  .titleblock div, .tb div { padding: 7px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .titleblock div:last-child, .tb div:last-child { border-right: 0; }
+  .titleblock div span, .tb div span { display: block; color: var(--muted); font-size: 8.5px; margin-bottom: 2px; }
+  .titleblock .wide { grid-column: 1 / -1; font-size: 12px; }
+  .tb { right: 16px; bottom: 16px; grid-template-columns: auto auto auto; border: 1px solid var(--line-2); z-index: 1; }
+  .tb .tt { font-size: 11px; }
+  .rev { display: inline-grid; place-items: center; }
+  .rev svg { width: 20px; height: 17px; display: block; }
+  .rev text { font-family: var(--mono); font-size: 8px; fill: var(--red); }
+
+  /* sheet frame: corner ticks on every section */
+  .sf { position: absolute; inset: 16px; pointer-events: none; --t: 16px; --c: rgba(27,42,74,.5);
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--t) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--t) no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / var(--t) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--t) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / var(--t) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--t) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / var(--t) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--t) no-repeat; }
+  .sf::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); opacity: .6; }
+
+  @media (max-width: 860px) {
+    .draw { left: 3%; right: 3%; width: auto; top: 1.5%; height: 47%; }
+    #dwg { --fs: 9px; }
+    .beats { left: 18px; right: 18px; width: auto; top: 50%; }
+    .beat { top: 0; transform: none; }
+    .beat .lead { font-size: 15px; line-height: 1.5; }
+    .titleblock, .skip { display: none; }
+    .beat h2 { font-size: 32px; margin: 10px 0; } h1 { font-size: 36px; margin: 12px 0; }
+    .cta { margin-top: 16px; }
+    .sf { inset: 6px; --t: 12px; }
+    .tb { right: 6px; bottom: 6px; font-size: 9px; }
+    .tb .tt { font-size: 9.5px; }
+    .tb div { padding: 5px 8px; }
+  }
+
+  /* sections */
+  section.block { position: relative; padding: clamp(96px, 12vw, 150px) 0 clamp(120px, 13vw, 170px); border-top: 1px solid var(--line); }
+  .sec-k { display: flex; gap: 14px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+  .sec-k b { color: var(--red); font-weight: 500; }
+  .h2 { font-size: clamp(36px, 1.4rem + 3vw, 72px); max-width: 16ch; line-height: .98; margin: 18px 0; }
+  .intro { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+  .note { font-size: 13px; color: var(--muted); }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border: 1px dashed var(--red); color: var(--red); padding: 3px 7px; border-radius: 3px; vertical-align: middle; }
+  .tag.w { border-color: var(--water); color: var(--water); }
+
+  /* Fonte */
+  .fonte-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end; }
+  @media (max-width: 900px) { .fonte-head { grid-template-columns: 1fr; gap: 8px; } }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-top: 56px; background: var(--paper); }
+  .stats div { padding: 26px 24px; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-family: var(--head); font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -.04em; font-variation-settings: "opsz" 96; }
+  .stats span { font-size: 14px; color: var(--ink-2); line-height: 1.4; display: block; margin-top: 4px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .stats div { padding: 20px 16px; } }
+
+  .flow { margin-top: 72px; }
+  .track { position: relative; margin-top: 28px; }
+  .track svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .fl-base { fill: none; stroke: var(--line-2); stroke-width: 1; }
+  .fl-dash { fill: none; stroke: var(--water); stroke-width: 2; stroke-dasharray: 3 7; opacity: .55; animation: march 1.1s linear infinite; }
+  .fl-done { fill: none; stroke: var(--water); stroke-width: 2.2; }
+  @keyframes march { to { stroke-dashoffset: -10; } }
+  .ticket circle.halo { fill: rgba(31,138,138,.16); }
+  .ticket circle.core { fill: var(--water); stroke: var(--paper); stroke-width: 2.5; }
+  .flow ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
+  .flow li { position: relative; padding: 0 14px 0 0; }
+  .flow .n { width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; background: var(--paper); font-family: var(--mono); font-size: 12px; position: relative; z-index: 1; transition: border-color .3s, color .3s, background .3s; }
+  .flow .n.hit { border-color: var(--water); color: var(--water); }
+  .flow li:last-child .n.hit { background: var(--water); color: #fff; }
+  .flow h4 { margin: 16px 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .flow p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .flow ol { grid-template-columns: 1fr; gap: 22px; }
+    .flow li { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; padding: 0; }
+    .flow li .n { grid-row: span 2; }
+    .flow h4 { margin: 4px 0 4px; }
+  }
+
+  /* trust rings as a section drawing */
+  .rings { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 40px; }
+  @media (max-width: 900px) { .rings { grid-template-columns: 1fr; gap: 24px; } }
+  #ringsvg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+  #ringsvg text { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; fill: var(--muted); }
+  #ringsvg text.r { fill: var(--red); font-size: 9.6px; letter-spacing: .03em; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+  #ringsvg .cl { stroke: var(--ink); stroke-width: .7; stroke-dasharray: 16 4 2 4; opacity: .45; fill: none; }
+  #ringsvg .rd { stroke: var(--red); stroke-width: 1; fill: none; }
+  .ring { fill: none; stroke: var(--ink); stroke-width: 1.2; transition: stroke .3s, stroke-width .3s; }
+  .ring.on { stroke: var(--water); stroke-width: 2.6; }
+  .band { fill: url(#hatch); fill-rule: evenodd; opacity: 0; transition: opacity .35s; }
+  .band.on { opacity: 1; }
+  #dot { transition: cy .6s var(--ease); }
+  .tasks { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+  .tasks button { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .tasks button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .tasks button:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+  .verdict { border: 1px solid var(--line-2); background: var(--paper); padding: 22px 24px; min-height: 170px; }
+  .verdict .lvl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .meter { display: flex; gap: 4px; }
+  .meter i { width: 26px; height: 6px; background: var(--line); }
+  .meter i.on { background: var(--water); }
+  .verdict p { margin: 12px 0 0; line-height: 1.55; color: var(--ink-2); }
+  .rings h3 { font-size: clamp(28px, 3vw, 40px); margin: 12px 0 0; line-height: 1.02; }
+
+  .road { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--paper); }
+  .road > div { padding: 28px; border-right: 1px solid var(--line); }
+  .road > div:last-child { border-right: 0; }
+  .road h4 { margin: 10px 0 14px; font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: -.03em; font-variation-settings: "opsz" 96; }
+  .road ul { margin: 0; padding-left: 18px; line-height: 1.6; color: var(--ink-2); font-size: 15px; }
+  .road .dir { background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(27,42,74,.035) 10px 11px); }
+  @media (max-width: 900px) { .road { grid-template-columns: 1fr; } .road > div { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px 18px; } }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 48px; border-top: 1px solid var(--line); }
+  .principles div { padding: 30px 30px 30px 0; border-bottom: 1px solid var(--line); }
+  .principles div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .principles div:nth-child(even) { padding-left: 30px; }
+  .principles h3 { margin: 8px 0 8px; font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -.03em; line-height: 1.05; }
+  .principles p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } .principles div, .principles div:nth-child(even) { padding: 24px 0; border-right: 0; } }
+
+  /* work */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line-2); background: var(--paper); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 230px; position: relative; }
+  .card:hover { border-color: var(--ink); }
+  .card h3 { margin: 4px 0 0; font-size: 24px; letter-spacing: -.03em; line-height: 1.08; }
+  .card p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  .card .out { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 14px; }
+  .card .out b { color: var(--red); font-weight: 600; }
+  @media (max-width: 760px) { .card { padding: 22px 18px; } }
+
+  /* about / contact */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; margin-top: 48px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 28px; } .photo { max-width: 260px; } }
+  .photo { aspect-ratio: 4/5; border: 1px solid var(--ink); position: relative; display: grid; place-items: center; color: var(--muted); }
+  .photo::before, .photo::after { content: ""; position: absolute; background: var(--line); }
+  .photo::before { left: 0; right: 0; top: 50%; height: 1px; } .photo::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .photo span { background: var(--paper); padding: 4px 8px; position: relative; z-index: 1; }
+  .contact .big { font-size: clamp(48px, 8vw, 128px); line-height: .95; margin: 24px 0 32px; }
+  .contact .big a { text-decoration: none; }
+  .contact .big a:hover .lt { color: var(--water); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 64px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .mock-banner { position: fixed; left: 12px; bottom: 12px; z-index: 30; background: var(--red); color: #fff; font-family: var(--mono); font-size: 11px; padding: 6px 10px; border-radius: 4px; letter-spacing: .06em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fl-dash { animation: none; }
+    #dot, .ring, .band, .flow .n { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="mock-banner">MOCKUP · Blueprint world · copy needs sign-off</div>
+
+<!-- revision triangle, reused by every title block -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="revtri" viewBox="0 0 20 17"><path d="M10 1.5 L18.5 15.5 L1.5 15.5 Z" fill="none" stroke="#d2452e" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fabrizio De Cicco, home">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" fill="none" stroke="#1b2a4a"/><path d="M6 16V6h8M6 11h6" fill="none" stroke="#1b2a4a" stroke-width="1.6"/><circle cx="16" cy="15" r="2" fill="#1f8a8a"/></svg>
+      <span>Fabrizio De Cicco</span>
+    </a>
+    <ul>
+      <li><a href="#fonte">Fonte</a></li>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="right">
+      <span class="lang"><b>EN</b> <span>/ IT</span></span>
+      <a class="btn solid" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= SHEET 1 · HERO STORY ================= -->
+  <section class="story grid-bg" id="story" aria-label="Career story">
+    <div class="stage">
+      <div class="sheet">
+        <div class="draw" aria-hidden="true">
+          <svg id="dwg" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid meet"></svg>
+          <canvas id="spring"></canvas>
+        </div>
+
+        <div class="beats">
+          <div class="beat" data-b="0">
+            <span class="chip"><i></i>IoT infrastructure architect · Turin</span>
+            <h1>I build the systems behind <span class="lt">the last metre.</span></h1>
+            <p class="lead">A live match on a screen. A container on the quay. Clean water at home and at work. For ten years I've engineered the invisible streams that get them there. <b>Then I built the source.</b></p>
+            <div class="cta"><a class="btn solid" href="#fonte">The Fonte story ↓</a><a class="btn ghost" href="#">Résumé (PDF)</a></div>
+          </div>
+          <div class="beat" data-b="1">
+            <span class="chip"><i></i>Act I · Deltatre · 2015–2022</span>
+            <div class="role">Support supervisor → software engineer</div>
+            <h2>Every match, <span class="lt">live.</span></h2>
+            <p class="lead">Real-time sports platforms for broadcasters and leagues. I led a <b>12-person</b> application support team, then built the backends behind them, kept highly available on Azure and Kubernetes.</p>
+          </div>
+          <div class="beat" data-b="2">
+            <span class="chip"><i></i>Act II · MSC · 2022–2023</span>
+            <div class="role">DevOps engineer</div>
+            <h2>Pipelines at <span class="lt">sea scale.</span></h2>
+            <p class="lead">CI/CD and automated provisioning for the world's largest container shipping line: Azure DevOps pipelines, Ansible and Bicep, with <b>Datadog watching every stage</b>.</p>
+          </div>
+          <div class="beat" data-b="3">
+            <span class="chip"><i></i>Act III · Culligan · 2023–now</span>
+            <div class="role">IoT infrastructure architect</div>
+            <h2>Water that <span class="lt">reports back.</span></h2>
+            <p class="lead">Architecture and reliability for Culligan's global IoT platform. Dispensers, softeners, filtration: every product is a connected device, and every device a <b>stream of telemetry</b>. Azure, Terraform and AKS, run with a DevOps/SRE team I mentor.</p>
+          </div>
+          <div class="beat" data-b="4">
+            <span class="chip src"><i></i>The source · built at Culligan</span>
+            <h2>Then I built <span class="lt">the source.</span></h2>
+            <p class="lead"><b>Fonte</b> (Italian for <i>spring</i>) is the AI engineering engine I invented and lead at Culligan. Agents take approved tickets, work in a sandbox, pass gates and review, and return pull requests. <b>Autonomy is earned, not granted.</b></p>
+            <div class="cta"><a class="btn solid" href="#fonte">How Fonte works ↓</a></div>
+          </div>
+        </div>
+
+        <a class="skip" href="#fonte">Skip the drawing →</a>
+        <div class="titleblock" aria-hidden="true">
+          <div class="wide"><span>Title</span><b id="tb-title">General arrangement</b></div>
+          <div><span>Sheet</span>1 / 9</div>
+          <div><span>View</span><b id="tb-view">GA</b></div>
+          <div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">C</text></svg></div>
+          <div><span>Drawn</span>F. De Cicco</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHEET 2 · FONTE ================= -->
+  <section class="block grid-bg" id="fonte">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="fonte-head">
+        <div>
+          <div class="sec-k mono"><b>§ 02</b> Fonte · built at Culligan <span class="tag w">Inventor &amp; product lead</span></div>
+          <h2 class="h2">Agents that ship the way <span class="lt">good engineers do.</span></h2>
+        </div>
+        <p class="intro">Fonte started as a set of tools for the IoT engineering team. Today it is the AI engine for Culligan's engineering Center of Excellence: agents that pick up approved tickets, work like a careful colleague, and hand back pull requests the team merges. I invented it, I build it, and I set where it goes next.</p>
+      </div>
+
+      <div class="stats">
+        <div><b>Merged.</b><span>Most agent pull requests are accepted by the team, not just opened.</span></div>
+        <div><b>Specialists.</b><span>Each codebase gets an agent profile that knows its conventions.</span></div>
+        <div><b>Reviewed.</b><span>A verifier and a reviewer push back before a person ever looks.</span></div>
+        <div><b>Earned.</b><span>Work classes merge on their own only after a clean record.</span></div>
+      </div>
+
+      <div class="flow">
+        <div class="sec-k mono">How a ticket becomes a pull request</div>
+        <div class="track" id="track">
+          <svg id="flowsvg" aria-hidden="true">
+            <path class="fl-base" id="fl-base"/>
+            <path class="fl-dash" id="fl-dash"/>
+            <path class="fl-done" id="fl-done" pathLength="1"/>
+            <g class="ticket" id="ticket"><circle class="halo" r="15"/><circle class="core" r="7"/></g>
+          </svg>
+          <ol>
+            <li><div class="n">01</div><h4>A lead approves</h4><p>Nothing starts without a human choosing the work.</p></li>
+            <li><div class="n">02</div><h4>The right specialist</h4><p>A dispatcher picks an agent profile for that codebase.</p></li>
+            <li><div class="n">03</div><h4>Sealed sandbox</h4><p>Agents hold no credentials; a gateway does the writing.</p></li>
+            <li><div class="n">04</div><h4>Gates first</h4><p>Builds and tests are judged against the untouched base.</p></li>
+            <li><div class="n">05</div><h4>Verify &amp; review</h4><p>A verifier and a reviewer push back before anyone else looks.</p></li>
+            <li><div class="n">06</div><h4>Pull request</h4><p>Draft PR to the team, or merged, if the work class has earned it.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Fonte · ticket to pull request</div><div><span>Sheet</span>2 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">B</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 3 · TRUST RINGS ================= -->
+  <section class="block grid-bg" id="rings-sheet">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 03</b> Trust rings · section A–A</div>
+      <div class="rings" id="rings">
+        <svg id="ringsvg" viewBox="0 0 440 448" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1f8a8a" stroke-width="1.1" opacity=".55"/></pattern>
+            <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5 Z" fill="#d2452e"/></marker>
+          </defs>
+          <path class="band" data-r="outer" d="M36,220 a184,184 0 1,0 368,0 a184,184 0 1,0 -368,0 Z M88,220 a132,132 0 1,0 264,0 a132,132 0 1,0 -264,0 Z"/>
+          <path class="band" data-r="middle" d="M88,220 a132,132 0 1,0 264,0 a132,132 0 1,0 -264,0 Z M140,220 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z"/>
+          <path class="band" data-r="core" d="M140,220 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z"/>
+          <line class="cl" x1="18" y1="220" x2="422" y2="220"/>
+          <line class="cl" x1="220" y1="18" x2="220" y2="422"/>
+          <circle class="ring" data-r="outer" cx="220" cy="220" r="184"/>
+          <circle class="ring" data-r="middle" cx="220" cy="220" r="132"/>
+          <circle class="ring" data-r="core" cx="220" cy="220" r="80"/>
+          <g id="rdims"></g>
+          <text x="220" y="384" text-anchor="middle">OUTER RING · LOW RISK</text>
+          <text x="220" y="330" text-anchor="middle">MIDDLE RING · SHARED</text>
+          <text x="220" y="278" text-anchor="middle">CORE</text>
+          <path d="M18,212 l-7,12 h14 Z" fill="#1b2a4a"/><text x="18" y="240" text-anchor="middle" style="fill:#1b2a4a">A</text>
+          <path d="M422,212 l-7,12 h14 Z" fill="#1b2a4a"/><text x="422" y="240" text-anchor="middle" style="fill:#1b2a4a">A</text>
+          <text x="0" y="444">SECTION A–A · AUTONOMY BY RADIUS</text>
+          <circle id="dot" cx="220" cy="62" r="8" fill="#1f8a8a" stroke="#f3f0e7" stroke-width="2.5"/>
+        </svg>
+        <div>
+          <div class="sec-k mono">Interactive · autonomy is earned, not granted</div>
+          <h3>How far Fonte may go <span class="lt">on its own.</span></h3>
+          <div class="tasks" role="group" aria-label="Sample tasks">
+            <button type="button" data-t="0" aria-pressed="true">Add a missing unit test</button>
+            <button type="button" data-t="1" aria-pressed="false">Bump a dependency</button>
+            <button type="button" data-t="2" aria-pressed="false">Change shared infrastructure</button>
+            <button type="button" data-t="3" aria-pressed="false">Touch device firmware</button>
+            <button type="button" data-t="4" aria-pressed="false">3 a.m. production alert</button>
+          </div>
+          <div class="verdict" aria-live="polite">
+            <div class="lvl"><span class="mono" id="v-ring">Outer ring</span><div class="meter" id="v-meter"><i></i><i></i><i></i><i></i></div><span id="v-tag"></span></div>
+            <p id="v-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Trust rings · section A–A</div><div><span>Sheet</span>3 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">B</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 4 · ROADMAP ================= -->
+  <section class="block grid-bg" id="roadmap">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 04</b> Fonte · roadmap</div>
+      <h2 class="h2">Where Fonte <span class="lt">goes next.</span></h2>
+      <div class="road">
+        <div><span class="mono" style="color:var(--water)">Running today</span><h4>An engineering teammate</h4><ul><li>Ticket agents returning pull requests</li><li>Shadow review on the team's own PRs</li><li>A daily digest of what changed and why</li></ul></div>
+        <div><span class="mono">Next · 2027</span><h4>Answers, not just code</h4><ul><li>Questions about the fleet and the business, answered from read-only data</li><li>Fonte for non-technical colleagues</li><li>More classes of work that merge on their own</li></ul></div>
+        <div class="dir"><span class="mono">Direction</span><h4>From reactive to predictive</h4><ul><li>On-call triage: an alert in, a proposed fix out, the owner paged</li><li>Documentation generated from the code</li><li>Predictive services across the connected fleet</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:10px">The roadmap shows direction, not commitments.</p>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Fonte · roadmap</div><div><span>Sheet</span>4 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 5 · PRINCIPLES ================= -->
+  <section class="block grid-bg" id="principles">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 05</b> How I work</div>
+      <h2 class="h2">Four rules I keep <span class="lt">re-learning.</span></h2>
+      <div class="principles">
+        <div><span class="mono" style="color:var(--red)">01</span><h3>Autonomy is earned, not granted.</h3><p>For people and for agents. Start reviewed, keep a record, widen the ring when the record says so.</p></div>
+        <div><span class="mono" style="color:var(--red)">02</span><h3>Reliability is designed, not hoped for.</h3><p>Error budgets, environments that promote cleanly, observability from the first commit.</p></div>
+        <div><span class="mono" style="color:var(--red)">03</span><h3>Pave the road, then let people run.</h3><p>Standard modules, templates and skills, so the right way is also the fastest way.</p></div>
+        <div><span class="mono" style="color:var(--red)">04</span><h3>Make myself unnecessary.</h3><p>Write it down, automate it, teach it. The system should outlive my attention.</p></div>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Principles</div><div><span>Sheet</span>5 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 6 · WORK ================= -->
+  <section class="block grid-bg" id="work">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 06</b> Selected work</div>
+      <h2 class="h2">Beyond <span class="lt">Fonte.</span></h2>
+      <div class="cards">
+        <article class="card"><span class="mono">Culligan · 2023–now</span><h3>A global IoT platform that stays up</h3><p>Azure infrastructure for Culligan's connected water products, from dispensers to softeners and filtration: Terraform and Terragrunt, AKS, Datadog, and a promotion path from dev to production that every team uses.</p><div class="out">Outcome: <b>a global fleet</b> of connected products on one platform, built to scale much further.</div></article>
+        <article class="card"><span class="mono">Culligan · release management</span><h3>Releases that cascade, not collide</h3><p>Four environments, automated promotion and an upstream cascade that merges fixes back by itself, so a hotfix never gets lost.</p><div class="out">Outcome: <b>placeholder</b>, e.g. release lead time or failed-change rate.</div></article>
+        <article class="card"><span class="mono">MSC · 2022–2023</span><h3>Observability before the incident</h3><p>Datadog logging and monitoring across delivery pipelines, plus Ansible, Bicep and Rundeck automation that replaced manual configuration.</p><div class="out">Outcome: <b>placeholder</b>, e.g. time to detect.</div></article>
+        <article class="card"><span class="mono">Deltatre · 2015–2022</span><h3>A support team that ships</h3><p>Led a 12-person application support team for live sports platforms, then moved into engineering the systems we used to support.</p><div class="out">Outcome: <b>improved SLA compliance</b>, number to confirm.</div></article>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Selected work</div><div><span>Sheet</span>6 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 7 · TALKS ================= -->
+  <section class="block grid-bg" id="talks">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 07</b> Talks &amp; writing</div>
+      <h2 class="h2">Out loud <span class="lt">and on paper.</span></h2>
+      <div class="cards">
+        <article class="card"><span class="mono">Talk · abstract <span class="tag">placeholder</span></span><h3>Autonomy is earned: running AI agents on a production IoT platform</h3><p>How we let agents merge code without a human, one class of work at a time, and what the trust rings taught us about people too.</p><div class="out">Available for conferences and meetups.</div></article>
+        <article class="card"><span class="mono">Writing <span class="tag">placeholder</span></span><h3>Field notes</h3><p>Short write-ups on AI engineering, platform reliability and IoT at fleet scale. First notes coming with the launch.</p><div class="out">RSS · Newsletter</div></article>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Talks &amp; writing</div><div><span>Sheet</span>7 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 8 · ABOUT ================= -->
+  <section class="block grid-bg" id="about">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 08</b> About</div>
+      <div class="about">
+        <div class="photo"><span class="mono">Portrait</span></div>
+        <div>
+          <h2 class="h2" style="margin-top:0">Ten years from support desk <span class="lt">to the source.</span></h2>
+          <p class="intro">I'm Fabrizio, an infrastructure architect based in Turin. I started on an application support desk, learned to build the systems I was supporting, then learned to run them at scale. Today I lead the infrastructure for Culligan's global IoT platform and the AI engine that helps our engineers ship it.</p>
+          <p class="note mono" style="margin-top:24px">CKA · LFCS · AZ-104 · AZ-400 · Italian &amp; English</p>
+        </div>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>About</div><div><span>Sheet</span>8 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+
+  <!-- ================= SHEET 9 · CONTACT ================= -->
+  <section class="block grid-bg contact" id="contact">
+    <div class="sf" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 09</b> Contact</div>
+      <p class="big"><a href="mailto:fabri.deci@gmail.com">Open to <span class="lt">a conversation.</span></a></p>
+      <div class="links">
+        <a class="btn solid" href="mailto:fabri.deci@gmail.com">fabri.deci@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/fabriziodecicco">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/fabrideci">GitHub</a>
+        <a class="btn ghost" href="#">Résumé (PDF)</a>
+      </div>
+    </div>
+    <div class="tb" aria-hidden="true"><div class="tt"><span>Title</span>Contact</div><div><span>Sheet</span>9 / 9</div><div class="rev"><span>Rev</span><svg><use href="#revtri"/><text x="10" y="13.5" text-anchor="middle">A</text></svg></div></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fabrizio De Cicco · Views my own. Fonte is an internal Culligan tool.</span>
+    <span>Drawn in HTML, CSS and SVG · no trackers · EN / IT</span>
+  </div>
+</footer>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const C30 = Math.cos(Math.PI / 6);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = matchMedia("(max-width: 860px)").matches;
+const FS = mobile ? 9 : 6.4, CW = FS * .6; // mono advance is ~0.6em
+const isoAt = (ox, oy, k = 1) => (x, y, z) => [ox + (x - z) * C30 * k, oy + (x + z) * .5 * k - y * k];
+const f1 = n => (+n).toFixed(1);
+const P = a => a.map(v => v.map(f1).join(",")).join(" ");
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const path = (g, pts, cls = "s", close = false) => el("path", { d: "M" + pts.map(p => p.map(f1).join(",")).join(" L") + (close ? " Z" : ""), class: cls }, g);
+const poly = (g, pts, cls = "f") => el("polygon", { points: P(pts), class: cls }, g);
+const text = (g, x, y, s, cls = "", anchor = "start") => { const t = el("text", { x: f1(x), y: f1(y), class: cls, "text-anchor": anchor }, g); t.textContent = s; return t; };
+const circle = (g, cx, cy, r, cls = "s") => el("circle", { cx: f1(cx), cy: f1(cy), r: f1(r), class: cls }, g);
+function box(g, v, x, y, z, L, H, D, cls = { top: "f", front: "f", side: "f" }) {
+  const p = (a, b, c) => v(x + a, y + b, z + c);
+  poly(g, [p(0, H, 0), p(L, H, 0), p(L, H, D), p(0, H, D)], cls.top);
+  poly(g, [p(0, 0, D), p(L, 0, D), p(L, H, D), p(0, H, D)], cls.front);
+  poly(g, [p(L, 0, 0), p(L, 0, D), p(L, H, D), p(L, H, 0)], cls.side);
+  return p;
+}
+// leader from a point to a shelf with a label; text is kept inside the sheet
+// labels too long for the room (larger mobile type) wrap onto two lines at the best word break
+function wrap(label, avail) {
+  if (label.length * CW <= avail) return [label];
+  const w = label.split(" "); let best = [label], m = 1e9;
+  for (let i = 1; i < w.length; i++) {
+    const a = w.slice(0, i).join(" ").replace(/ ·$/, ""), b = w.slice(i).join(" ").replace(/^· /, "");
+    if (Math.max(a.length, b.length) < m) { m = Math.max(a.length, b.length); best = [a, b]; }
+  }
+  return best;
+}
+function callout(g, px, py, tx, ty, label, cls = "", side = "right") {
+  const lines = wrap(label, side === "right" ? 297 - tx : tx - 3);
+  const w = Math.max(...lines.map(l => l.length)) * CW;
+  let x0 = side === "right" ? tx : tx - w;
+  x0 = Math.max(3, Math.min(297 - w, x0));
+  path(g, [[px, py], [tx, ty]], "s thin");
+  path(g, [[Math.min(tx, x0), ty], [Math.max(tx, x0 + w), ty]], "s thin");
+  circle(g, px, py, 1.4, "s");
+  lines.forEach((l, i) => text(g, x0, ty - 2.4 - (lines.length - 1 - i) * FS * 1.2, l, cls, "start"));
+}
+// magnified circular inset: a static clone of the act so far, clipped and scaled
+let detailN = 0;
+function detail(g, sx, sy, cx, cy, r, s, label, leader, lx, ly, anchor = "start") { // label: [name, scale]
+  const id = "detail" + (detailN++);
+  const clone = document.createElementNS(NS, "g"); [...g.childNodes].forEach(c => clone.appendChild(c.cloneNode(true)));
+  const defs = el("defs", {}, g); const cp = el("clipPath", { id }, defs); el("circle", { cx, cy, r }, cp);
+  circle(g, cx, cy, r, "f");
+  const wrap = el("g", { "clip-path": `url(#${id})` }, g);
+  const inner = el("g", { class: "zoom", transform: `translate(${cx},${cy}) scale(${s}) translate(${-sx},${-sy})` }, wrap);
+  inner.appendChild(clone);
+  circle(g, cx, cy, r, "s"); circle(g, cx, cy, r + 2.2, "s thin");
+  circle(g, sx, sy, r / s, "s thin r");
+  path(g, leader, "s thin r");
+  text(g, lx, ly, "DETAIL A", "r", anchor);
+  label.forEach((l, i) => text(g, lx, ly + FS * 1.2 * (i + 1), l, "", anchor));
+}
+
+const svg = document.getElementById("dwg");
+svg.style.setProperty("--fs", FS + "px");
+const acts = []; // {g, n}
+const K = [];    // key shapes of the one persistent construction line, 6 points each
+const line6 = (a, b) => Array.from({ length: 6 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 5, a[1] + (b[1] - a[1]) * i / 5]);
+
+// Sheet 1.0 · the last metre (general arrangement)
+{ const g = el("g", {}, svg); const y = 200, a = 40, b = 260;
+  K.push(line6([a, y], [b, y]));
+  [[a, y], [b, y]].forEach(([x]) => { path(g, [[x, y - 9], [x, y + 9]], "s thin r"); path(g, [[x - 4, y + 4], [x + 4, y - 4]], "s r"); });
+  text(g, 150, y - 6, "THE LAST METRE", "r", "middle");
+  text(g, 150, y + 6 + FS, "STREAM → SCREEN · QUAY · TAP", "", "middle");
+  acts.push({ g, n: 0 });
+}
+// Act I · broadcast frame, full width
+{ const g = el("g", {}, svg); const x = 22, y = 36, w = 256, h = 144;
+  el("rect", { x: x - 6, y: y - 6, width: w + 12, height: h + 12, rx: 7, class: "s" }, g);
+  el("rect", { x, y, width: w, height: h, class: "s" }, g);
+  path(g, [[x + w / 2, y + 26], [x + w / 2, y + h - 20]], "s thin");
+  circle(g, x + w / 2, y + h / 2 + 2, 20, "s thin");
+  el("rect", { x: x + 8, y: y + 44, width: 24, height: 58, class: "s thin" }, g);
+  el("rect", { x: x + w - 32, y: y + 44, width: 24, height: 58, class: "s thin" }, g);
+  const bug = "TUR 2–1 MIL · 67'";
+  el("rect", { x: x + 8, y: y + 8, width: Math.max(86, bug.length * CW + 10), height: 16, class: "fk" }, g);
+  text(g, x + 13, y + 16 + FS * .38, bug, "k");
+  circle(g, x + w - 34, y + 16, 3, "s r"); text(g, x + w - 28, y + 18.5, "LIVE", "r");
+  path(g, [[x + 10, y + h - 10], [x + w - 10, y + h - 10]], "s thin");
+  path(g, [[x + 10, y + h - 10], [x + 160, y + h - 10]], "s r");
+  circle(g, x + 160, y + h - 10, 3, "s r");
+  const ball = [[x + 36, y + 118], [x + 70, y + 98], [x + 102, y + 106], [x + 134, y + 82], [x + 166, y + 90], [x + 196, y + 58]];
+  K.push(ball);
+  circle(g, ball[5][0], ball[5][1], 4, "s r");
+  // span dimension
+  path(g, [[x - 6, y - 9], [x - 6, y - 20]], "s thin r"); path(g, [[x + w + 6, y - 9], [x + w + 6, y - 20]], "s thin r");
+  path(g, [[x - 6, y - 16], [x + w + 6, y - 16]], "s r");
+  text(g, x + w / 2, y - 19, "2015 ——— 7 YRS ——— 2022", "r", "middle");
+  callout(g, x + 150, y + h + 6, 172, 214, "12-PERSON SUPPORT TEAM");
+  callout(g, ball[5][0], ball[5][1], 172, 248, "REAL-TIME DATA · AZURE · K8S");
+  detail(g, x + 32, y + 16, 52, 223, 33, 2.2, ["SCORE BUG", "2.2 : 1"],
+    [[x + 32 - 15, y + 16], [8, y + 16], [8, 223], [19, 223]], 92, 212);
+  acts.push({ g, n: 1 });
+}
+// Act II · delivery stack
+{ const g = el("g", {}, svg); const k = .78, v = isoAt(104, 122, k);
+  const cols = [2, 4, 3, 5, 6], L = 46, H = 26, D = 74, stages = ["BUILD", "TEST", "SCAN", "DEPLOY", "OBSERVE"];
+  cols.forEach((n, c) => { for (let j = 0; j < n; j++) { const p = box(g, v, c * L, j * H, 0, L, H, D); for (let xx = 5; xx < L; xx += 5) path(g, [p(xx, 3, D), p(xx, H - 3, D)], "s thin"); } });
+  const tops = cols.map((n, c) => v(c * L + L / 2, n * H + 8, D / 2));
+  K.push([v(-10, cols[0] * H + 8, D / 2), ...tops]);
+  tops.forEach(t => circle(g, t[0], t[1], 2.2, "s r"));
+  cols.forEach((n, c) => { const q = v(c * L + L / 2, 0, D + 16); text(g, q[0], q[1] + 6, stages[c], "r", "middle"); });
+  callout(g, tops[4][0], tops[4][1], 292, 14, "DATADOG ON EVERY STAGE", "", "left");
+  callout(g, tops[1][0], tops[1][1], 150, 58, "AZURE DEVOPS · YAML · BICEP", "", "right");
+  const src = v(L / 2, H / 2, D);
+  detail(g, src[0], src[1], 44, 50, 30, 2.6, ["CORRUGATION", "2.6 : 1"],
+    [[src[0], src[1] - 30 / 2.6], [src[0], 96], [44, 96], [44, 82.2]], 80, 22);
+  acts.push({ g, n: 2 });
+}
+// Act III · point-of-use tower, full height
+let nozzle, inletY;
+{ const g = el("g", {}, svg); const k = .96, v = isoAt(150, 236, k);
+  const W = 44, H = 196, D = 52, x0 = -W / 2, z0 = -D / 2;
+  box(g, v, x0, 6, z0, W, H, D, { top: "f", front: "fk", side: "fd" });
+  [[x0 + 4, z0 + D - 4], [x0 + W - 4, z0 + D - 4], [x0 + W - 4, z0 + 4]].forEach(([fx, fz]) => path(g, [v(fx, 6, fz), v(fx, 0, fz)], "s"));
+  const top = 6 + H - 14, bot = 6 + H * .62;
+  poly(g, [v(x0 + 5, bot, z0 + D), v(x0 + W - 5, bot, z0 + D), v(x0 + W - 5, top, z0 + D), v(x0 + 5, top, z0 + D)], "s");
+  const dial = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * Math.PI * 2; dial.push(v(Math.cos(a) * 8, top - 13 + Math.sin(a) * 8, z0 + D + .5)); }
+  el("polyline", { points: P(dial), class: "s w" }, g);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; path(g, [v(Math.cos(a) * 5.5, top - 13 + Math.sin(a) * 5.5, z0 + D + .5), v(Math.cos(a) * 7, top - 13 + Math.sin(a) * 7, z0 + D + .5)], "s thin w"); }
+  path(g, [v(0, top - 13, z0 + D + .5), v(4, top - 9, z0 + D + .5)], "s w");
+  path(g, [v(0, top - 23, z0 + D + 2), v(0, top - 29, z0 + D + 2)], "s");
+  poly(g, [v(x0 - 2, bot, z0 + D), v(x0 + W + 2, bot, z0 + D), v(x0 + W + 2, bot + 4, z0 + D + 16), v(x0 - 2, bot + 4, z0 + D + 16)], "fd");
+  poly(g, [v(x0 - 2, bot - 8, z0 + D + 16), v(x0 + W + 2, bot - 8, z0 + D + 16), v(x0 + W + 2, bot + 4, z0 + D + 16), v(x0 - 2, bot + 4, z0 + D + 16)], "fk");
+  const sc = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * Math.PI * 2; sc.push(v(x0 + W, top - 26 + Math.sin(a) * 8, z0 + D * .45 + Math.cos(a) * 8)); }
+  el("polyline", { points: P(sc), class: "s thin" }, g);
+  // height dimension: its line is the persistent construction line
+  const A = v(x0 + W, 6, z0), B = v(x0 + W, 6 + H, z0), dx = 30;
+  K.push(line6([A[0] + dx, A[1]], [B[0] + dx, B[1]]));
+  path(g, [A, [A[0] + dx + 5, A[1]]], "s thin r"); path(g, [B, [B[0] + dx + 5, B[1]]], "s thin r");
+  path(g, [[A[0] + dx - 3, A[1] + 3], [A[0] + dx + 3, A[1] - 3]], "s r"); path(g, [[B[0] + dx - 3, B[1] + 3], [B[0] + dx + 3, B[1] - 3]], "s r");
+  const mx = A[0] + dx + FS * 1.1, my = (A[1] + B[1]) / 2;
+  const lab = text(g, mx, my, "A GLOBAL FLEET · ONE PLATFORM", "r", "middle"); lab.setAttribute("transform", `rotate(90 ${f1(mx)} ${f1(my)})`);
+  callout(g, ...v(x0, 150, z0 + D), 94, 162, "TELEMETRY → AZURE IOT", "tw", "left");
+  callout(g, ...v(x0, 60, z0 + D), 100, 206, "TERRAFORM · AKS · DATADOG", "", "left");
+  const dc = v(0, top - 13, z0 + D);
+  detail(g, dc[0], dc[1], 50, 60, 36, 2.4, ["STATUS DIAL", "2.4 : 1"],
+    [[dc[0] - 36 / 2.4, dc[1]], [92, dc[1]], [86, 60]], 50, 108, "middle");
+  // mains water: the only colour on the sheet
+  const inlet = v(x0 + W, 24, z0 + D * .5); inletY = inlet[1];
+  el("path", { d: `M300,${f1(inlet[1] + 20)} L${f1(inlet[0] + 30)},${f1(inlet[1] + 20)} L${f1(inlet[0])},${f1(inlet[1])}`, class: "s w" }, g);
+  nozzle = v(0, top - 30, z0 + D + 2);
+  acts.push({ g, n: 3 });
+}
+// The turn · the construction line becomes the axis the water rises along
+K.push(line6([150, 226], [150, 40]));
+{ const g = el("g", {}, svg);
+  path(g, [[112, 226], [188, 226]], "s thin");
+  text(g, 156, 44, "FONTE · THE SOURCE", "tw", "start");
+  text(g, 156, 44 + FS * 1.3, "BUILT AT CULLIGAN", "", "start");
+  acts.push({ g, n: 4 });
+}
+const rise = el("path", { d: `M${f1(nozzle[0])},${f1(nozzle[1])} C${f1(nozzle[0] + 4)},${f1(nozzle[1] + 60)} 150,190 150,226 L150,60`, class: "s w" }, svg);
+const red = el("path", { class: "s con", d: "" }, svg);
+
+// prep strokes for scroll-scrubbed drawing
+const strokeSel = "path, polyline, polygon, rect, circle";
+acts.forEach(A => {
+  A.items = [...A.g.querySelectorAll(strokeSel)].filter(e => !e.closest("clipPath"));
+  A.items.forEach(e => { e.setAttribute("pathLength", 1); e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1; e._d = -1; e._f = -1; });
+  A.texts = [...A.g.querySelectorAll("text")]; A._v = -1;
+});
+[rise, red].forEach(e => { e.setAttribute("pathLength", 1); e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1; });
+
+// spring (canvas, light-paper particles)
+const cv = document.getElementById("spring"), cx2 = cv.getContext("2d");
+let sw, sh, sk, ox, oy;
+function sizeSpring() {
+  const d = Math.min(devicePixelRatio, 2); sw = cv.clientWidth; sh = cv.clientHeight; cv.width = sw * d; cv.height = sh * d; cx2.setTransform(d, 0, 0, d, 0, 0);
+  sk = Math.min(sw / 300, sh / 260); ox = (sw - 300 * sk) / 2; oy = (sh - 260 * sk) / 2;
+}
+sizeSpring(); addEventListener("resize", sizeSpring);
+const drops = Array.from({ length: mobile ? 1400 : 3000 }, () => ({ a: Math.random() * 6.283, s: Math.random(), w: Math.random(), pool: Math.random() < .28 }));
+function drawSpring(t, alpha) {
+  cx2.clearRect(0, 0, sw, sh); if (alpha <= .01) return;
+  const X = x => ox + x * sk, Y = y => oy + y * sk, base = 224, cx = 150;
+  cx2.strokeStyle = "rgba(31,138,138,.55)"; cx2.lineWidth = 1;
+  for (let k = 0; k < 4; k++) { const ph = ((t * .00035) + k / 4) % 1, r = 10 + ph * 95; cx2.globalAlpha = alpha * (1 - ph) * .8; cx2.beginPath(); cx2.ellipse(X(cx), Y(base), r * sk, r * .3 * sk, 0, 0, 6.283); cx2.stroke(); }
+  for (const d of drops) {
+    let x, y, a;
+    if (d.pool) { const r = 6 + d.w * 92 + Math.sin(t * .002 + d.s * 9) * 2; x = cx + Math.cos(d.a) * r; y = base + Math.sin(d.a) * r * .3; a = .35; }
+    else { const ph = (d.s + t * .00018) % 1, r = ph * (55 + 70 * d.w), h = 760 * ph - 640 * ph * ph; x = cx + Math.cos(d.a) * r; y = base - h * .75 + Math.sin(d.a) * r * .3; a = .9 - ph * .5; }
+    cx2.globalAlpha = alpha * a; cx2.fillStyle = d.w > .85 ? "#1b2a4a" : "#1f8a8a";
+    cx2.fillRect(X(x), Y(y), 2, 2);
+  }
+  cx2.globalAlpha = 1;
+}
+
+// scroll driver
+const story = document.getElementById("story");
+const beats = [...document.querySelectorAll(".beat")];
+const tbTitle = document.getElementById("tb-title"), tbView = document.getElementById("tb-view");
+const titles = ["General arrangement", "Act I · Broadcast frame", "Act II · Delivery stack", "Act III · Point-of-use tower", "The source · Fonte"];
+const views = ["GA", "I", "II", "III", "SRC"];
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const clamp = x => Math.min(1, Math.max(0, x));
+let S = 0, t0 = null, lastSpring = -1;
+function setDash(e, d) { if (Math.abs(e._d - d) > .0005) { e.style.strokeDashoffset = 1 - d; e._d = d; } }
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const r = story.getBoundingClientRect();
+  const p = clamp(-r.top / (r.height - innerHeight));
+  const target = p * 5.0;
+  // reduced motion: snap to the nearest complete drawing, no easing
+  S = reduce ? Math.min(4, Math.round(target)) : S + (target - S) * .12;
+  const intro = reduce ? 1 : ss(0, 1, (now - t0) / 1400);
+
+  acts.forEach(A => {
+    const n = A.n;
+    const tin = n === 0 ? intro : ss(n - .7, n - .05, S);
+    const tout = n === 4 ? 0 : ss(n + .35, n + .72, S);
+    const vis = tin > .002 && tout < .998;
+    if (!vis) { if (A._v !== 0) { A.g.style.visibility = "hidden"; A._v = 0; } return; }
+    if (A._v !== 1) { A.g.style.visibility = "visible"; A._v = 1; }
+    const N = A.items.length, fo = ss(.55, 1, tin) * (1 - ss(0, .45, tout));
+    A.items.forEach((e, k) => {
+      const f = k / N;
+      // draw in stroke order; erase in reverse order, each stroke retracting to its start
+      setDash(e, Math.min(clamp(tin * 1.6 - f * .6), 1 - clamp(tout * 1.6 - (1 - f) * .6)));
+      if (Math.abs(e._f - fo) > .002) { e.style.fillOpacity = fo; e._f = fo; }
+    });
+    const to = ss(.75, 1, tin) * (1 - ss(0, .4, tout));
+    A.texts.forEach(tx => tx.style.opacity = to);
+  });
+
+  // one persistent construction line, morphing between key shapes
+  const seg = Math.min(3, Math.max(0, Math.floor(S)));
+  const m = S >= 4 ? 1 : ss(seg + .3, seg + .8, S);
+  const a = K[S >= 4 ? 4 : seg], b = K[S >= 4 ? 4 : seg + 1];
+  red.setAttribute("d", "M" + a.map((pt, i) => f1(pt[0] + (b[i][0] - pt[0]) * m) + "," + f1(pt[1] + (b[i][1] - pt[1]) * m)).join(" L"));
+  red.style.strokeDashoffset = 1 - intro; red.style.opacity = intro < .002 ? 0 : 1;
+
+  const tr = ss(3.3, 3.85, S); rise.style.strokeDashoffset = 1 - tr; rise.style.opacity = tr < .002 ? 0 : 1 - ss(3.85, 4.05, S); // hide the round-cap dot at zero length
+  const sa = ss(3.7, 4.15, S);
+  if (!reduce || Math.abs(sa - lastSpring) > .001) { drawSpring(reduce ? 4000 : now, sa); lastSpring = sa; }
+
+  beats.forEach((bt, i) => {
+    const d = S - i;
+    const o = i === 0 ? 1 - ss(.3, .6, S) : i === 4 ? ss(-.5, -.1, d) : ss(-.5, -.1, d) * (1 - ss(.35, .65, d));
+    bt.style.opacity = o;
+    bt.style.pointerEvents = o > .5 ? "auto" : "none";
+    bt.style.visibility = o < .01 ? "hidden" : "visible";
+    const ty = i === 0 ? -ss(.3, .6, S) * 24 : (1 - ss(-.5, 0, d)) * 24 - ss(.35, .65, d) * 24;
+    bt.style.translate = reduce ? "0 0" : `0 ${ty}px`;
+  });
+  const act = Math.max(0, Math.min(4, Math.round(S - .1)));
+  if (tbTitle._a !== act) { tbTitle.textContent = titles[act]; tbView.textContent = views[act]; tbTitle._a = act; }
+  document.getElementById("nav").classList.toggle("solid", scrollY > story.offsetHeight - innerHeight);
+  flowFrame();
+  requestAnimationFrame(frame);
+}
+
+// Fonte flow strip: a dashed path through the six stations, a ticket travelling it on scroll
+const track = document.getElementById("track"), fsvg = document.getElementById("flowsvg");
+const flBase = document.getElementById("fl-base"), flDash = document.getElementById("fl-dash"), flDone = document.getElementById("fl-done"), ticket = document.getElementById("ticket");
+const stations = [...track.querySelectorAll(".n")];
+let flLen = 0, flStops = [], flP = 0;
+function layoutFlow() {
+  const tr = track.getBoundingClientRect();
+  fsvg.setAttribute("width", tr.width); fsvg.setAttribute("height", tr.height);
+  const pts = stations.map(n => { const b = n.getBoundingClientRect(); return [b.left - tr.left + b.width / 2, b.top - tr.top + b.height / 2]; });
+  const d = "M" + pts.map(p => p.map(f1).join(",")).join(" L");
+  [flBase, flDash, flDone].forEach(e => e.setAttribute("d", d));
+  flLen = flBase.getTotalLength();
+  let acc = 0; flStops = pts.map((p, i) => { if (i) acc += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); return acc / (flLen || 1); });
+  flowFrame(true);
+}
+function flowFrame(force) {
+  if (!flLen) return;
+  const r = track.getBoundingClientRect();
+  if (!force && (r.bottom < -200 || r.top > innerHeight + 200)) return;
+  const target = reduce ? 1 : clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .35));
+  flP = reduce || force ? target : flP + (target - flP) * .1;
+  flDone.style.strokeDasharray = 1; flDone.style.strokeDashoffset = 1 - flP;
+  const pt = flBase.getPointAtLength(flP * flLen);
+  ticket.setAttribute("transform", `translate(${f1(pt.x)},${f1(pt.y)})`);
+  stations.forEach((n, i) => n.classList.toggle("hit", flP >= flStops[i] - .005));
+}
+addEventListener("resize", layoutFlow);
+document.fonts.ready.then(layoutFlow);
+layoutFlow();
+requestAnimationFrame(frame);
+
+// trust rings: radius dimensions labelled by autonomy level
+const rd = document.getElementById("rdims");
+// each label hugs its own end of the line so the three never meet at the centre
+[[184, -32, "R3 · MERGES ON RECORD", 176, "end"], [132, 212, "R2 · OWNER DECIDES", 124, "start"], [80, 32, "R1 · ANALYSIS", 3, "start"]].forEach(([R, deg, label, at, anchor]) => {
+  const a = deg * Math.PI / 180, ex = 220 + R * Math.cos(a), ey = 220 + R * Math.sin(a);
+  el("line", { x1: 220, y1: 220, x2: f1(ex), y2: f1(ey), class: "rd", "marker-end": "url(#arr)" }, rd);
+  let rot = deg; if (rot > 90) rot -= 180; if (rot < -90) rot += 180;
+  const rr = rot * Math.PI / 180, nx = Math.sin(rr) * 5, ny = -Math.cos(rr) * 5;
+  const mx = 220 + at * Math.cos(a) + nx, my = 220 + at * Math.sin(a) + ny;
+  const t = el("text", { x: f1(mx), y: f1(my), class: "r", "text-anchor": anchor, transform: `rotate(${rot} ${f1(mx)} ${f1(my)})` }, rd); t.textContent = label;
+});
+el("circle", { cx: 220, cy: 220, r: 2.5, fill: "#d2452e" }, rd);
+
+const TASKS = [
+  { ring: "outer", lvl: 4, name: "Outer ring · level 0", tag: "", text: "Tests are a class Fonte has earned: it writes the test, gates pass, the verifier and reviewer agree, and it can merge with no human in the loop. Every merge stays on the record." },
+  { ring: "outer", lvl: 3, name: "Outer ring · level 1", tag: "", text: "Fonte opens the pull request with the changelog and test evidence. One teammate approves before it merges." },
+  { ring: "middle", lvl: 2, name: "Middle ring · owner", tag: "", text: "Shared infrastructure needs the area owner. Fonte plans the change and shows the diff and its risks; a person decides and applies it." },
+  { ring: "core", lvl: 1, name: "Core · analysis only", tag: "", text: "In the core, Fonte writes an analysis, not code that merges: what would change, what could break, who should look. The owner keeps the pen." },
+  { ring: "outer", lvl: 2, name: "On-call triage", tag: '<span class="tag">roadmap</span>', text: "Where it's heading: Fonte reads the alert, finds the likely cause, proposes a fix as a pull request and pages the owner with everything needed. A human still approves." }
+];
+const pos = { outer: 62, middle: 114, core: 168 };
+const dot = document.getElementById("dot");
+function pick(i) {
+  const t = TASKS[i];
+  document.querySelectorAll(".tasks button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.t === i)));
+  document.querySelectorAll(".ring, .band").forEach(c => c.classList.toggle("on", c.dataset.r === t.ring));
+  dot.setAttribute("cy", pos[t.ring]);
+  document.getElementById("v-ring").textContent = t.name;
+  document.getElementById("v-tag").innerHTML = t.tag;
+  document.querySelectorAll("#v-meter i").forEach((m, k) => m.classList.toggle("on", k < t.lvl));
+  document.getElementById("v-text").textContent = t.text;
+}
+document.querySelectorAll(".tasks button").forEach(b => b.addEventListener("click", () => pick(+b.dataset.t)));
+pick(0);
+</script>
+<script src="tweaks.js" data-world="blueprint" data-accent="--red" data-dark="false" defer></script>
+</body>
+</html>

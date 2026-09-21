@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrizio De Cicco</title>
+<meta name="description" content="IoT infrastructure architect. I build the systems behind the last metre, and Fonte, the AI engineering engine I invented at Culligan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #ebe6dc; --stone-2: #e5dfd3; --wet: #d6d0c3; --shadow: #d8d1c3;
+    --ink: #10302e; --ink-2: #2e4744; --muted: #6f7a73;
+    --accent: #1f8a8a; --water: #bfe7e2; --red: #c4402b;
+    --line: rgba(16,48,46,.14); --glass: rgba(255,255,255,.38);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .31 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--stone); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  h1, h2, h3, .h2, .big { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; font-weight: 700; letter-spacing: -.04em; }
+  .lt { font-weight: 300; letter-spacing: -.035em; }
+  .slab { background-color: var(--stone); background-image: var(--grain); position: relative; }
+  .slab.alt { background-color: var(--stone-2); }
+
+  /* nav */
+  header.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s, box-shadow .3s; }
+  header.nav.solid { background: rgba(235,230,220,.88); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 20px; height: 24px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); }
+  .nav ul a:hover { color: var(--accent); }
+  .nav .right { display: flex; gap: 10px; align-items: center; }
+  .lang { font-family: "JetBrains Mono", monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 4px; display: inline-flex; gap: 2px; background: transparent; }
+  .lang button { font: inherit; border: 0; background: transparent; color: var(--muted); padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--stone); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--stone); }
+  .btn.ghost { background: transparent; }
+  .btn:focus-visible, .lang button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 860px) { .nav ul { display: none; } }
+  @media (max-width: 420px) { .nav .btn.solid { padding: 9px 13px; } .brand span { display: none; } }
+
+  /* hero */
+  .story { height: 640vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  #gl, #c2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #c2d { display: none; }
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .vlbl { position: absolute; left: 0; top: 0; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+  .vlbl.src { color: var(--accent); font-size: 11.5px; }
+  .vlbl.src::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+  .beats { position: absolute; left: clamp(36px, 6vw, 96px); top: 0; bottom: 0; width: min(520px, 40vw); z-index: 2; }
+  .beat { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; }
+  .chip { display: inline-flex; gap: 10px; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .chip i { width: 18px; height: 1px; background: var(--accent); }
+  .chip.src { color: var(--accent); }
+  .role { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  h1, h2 { line-height: 1.0; margin: 18px 0; }
+  h1 { font-size: clamp(42px, 1.6rem + 3.6vw, 84px); }
+  .beat h2 { font-size: clamp(36px, 1.4rem + 2.6vw, 64px); }
+  .lead { font-size: clamp(16px, .95rem + .3vw, 19px); line-height: 1.55; color: var(--ink-2); margin: 0; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .readout { position: absolute; right: clamp(16px, 3vw, 36px); bottom: 28px; display: flex; gap: 18px; color: var(--muted); z-index: 2; }
+  .readout b { color: var(--ink); font-weight: 500; }
+  .skip { position: absolute; left: clamp(36px, 6vw, 96px); bottom: 56px; font-size: 13px; color: var(--muted); z-index: 2; }
+  @media (max-width: 860px) {
+    .beats { left: 20px; right: 20px; width: auto; top: 54%; }
+    .beat { top: 0; transform: none; }
+    .readout, .skip { display: none; }
+    .beat h2 { font-size: 34px; } h1 { font-size: 38px; }
+    .lead { font-size: 15.5px; }
+    .vlbl { font-size: 8.5px; letter-spacing: .02em; }
+  }
+
+  /* meniscus: a waterline between slabs, wobbling with scroll velocity */
+  .meniscus { height: 22px; margin: -11px 0; position: relative; z-index: 3; pointer-events: none; }
+  .meniscus svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .meniscus .m-hi { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .meniscus .m-ln { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+  /* sections */
+  section.block { padding: clamp(80px, 12vw, 150px) 0; }
+  .sec-k { display: flex; gap: 14px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+  .sec-k b { color: var(--accent); font-weight: 500; }
+  .h2 { font-size: clamp(36px, 1.4rem + 3vw, 72px); max-width: 16ch; line-height: 1; margin: 18px 0; }
+  .intro { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+  .note { font-size: 13px; color: var(--muted); }
+  .tag { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 3px 7px; border-radius: 999px; vertical-align: middle; }
+  .tag.r { border-color: var(--red); color: var(--red); border-style: dashed; }
+
+  /* Fonte: wet stone */
+  #fonte { background-color: var(--wet); background-image: var(--grain), radial-gradient(60% 40% at 18% 8%, rgba(191,231,226,.35), transparent 70%), radial-gradient(50% 50% at 90% 60%, rgba(255,255,255,.22), transparent 70%), linear-gradient(180deg, #d2ccbe, #dbd5c9); }
+  .fonte-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end; }
+  @media (max-width: 900px) { .fonte-head { grid-template-columns: 1fr; gap: 8px; } }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats div { padding: 26px 24px 26px 0; }
+  .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -.04em; }
+  .stats span { font-size: 14px; color: var(--ink-2); line-height: 1.45; display: block; margin-top: 4px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(3) { padding-left: 0; border-left: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+
+  .flow { margin-top: 80px; }
+  .flow ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
+  .flow .pipe { position: absolute; left: 23px; right: 16%; top: 21px; height: 4px; border-radius: 4px; background: rgba(31,138,138,.18); overflow: hidden; }
+  .flow .pipe::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: run 3.6s var(--ease) infinite; }
+  @keyframes run { from { left: -60px; } to { left: 100%; } }
+  .flow li { position: relative; padding: 0 14px 0 0; }
+  .flow .n { width: 46px; height: 46px; border: 1px solid rgba(16,48,46,.35); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; display: grid; place-items: center; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.15)); font-family: "JetBrains Mono", monospace; font-size: 12px; position: relative; backdrop-filter: blur(2px); }
+  .flow li:last-child .n { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .flow h4 { margin: 16px 0 6px; font-size: 16px; letter-spacing: -.01em; }
+  .flow p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 900px) { .flow ol { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .flow .pipe { display: none; } }
+
+  .basins { margin-top: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .basins { grid-template-columns: 1fr; } }
+  .basins svg { width: 100%; max-width: 500px; display: block; margin: 0 auto; overflow: visible; }
+  .glass { fill: rgba(255,255,255,.22); stroke: rgba(16,48,46,.55); stroke-width: 1; }
+  .glass-hi { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.2; }
+  .rim { fill: none; stroke: rgba(16,48,46,.55); stroke-width: 1; }
+  .stem { fill: #cfc8b9; stroke: rgba(16,48,46,.3); stroke-width: .8; }
+  .wfill { fill: rgba(31,138,138,.55); transform: translateY(var(--empty)); transition: transform .9s var(--ease); }
+  .wsurf { fill: var(--water); stroke: rgba(31,138,138,.6); stroke-width: .8; opacity: 0; transition: opacity .6s .35s; }
+  .basin.full .wfill { transform: translateY(0); }
+  .basin.full .wsurf { opacity: 1; }
+  .fall { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 5 7; opacity: 0; transition: opacity .5s; animation: fall .9s linear infinite; }
+  .fall.on { opacity: .8; }
+  @keyframes fall { to { stroke-dashoffset: -24; } }
+  .pool { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transition: opacity .6s; }
+  .pool.on { opacity: .6; }
+  .blbl { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .08em; fill: var(--muted); transition: fill .3s; }
+  .blbl.on { fill: var(--accent); font-weight: 500; }
+  .tasks { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+  .tasks button { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(16,48,46,.25); background: rgba(255,255,255,.3); color: var(--ink); cursor: pointer; }
+  .tasks button:hover { border-color: var(--ink); }
+  .tasks button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--stone); }
+  .tasks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .verdict { border-top: 1px solid var(--line); padding: 20px 0 0; min-height: 150px; }
+  .verdict .lvl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .meter { display: flex; gap: 4px; }
+  .meter i { width: 26px; height: 6px; border-radius: 3px; background: rgba(16,48,46,.14); transition: background .4s; }
+  .meter i.on { background: var(--accent); }
+  .verdict p { margin: 12px 0 0; line-height: 1.55; color: var(--ink-2); }
+
+  .road { margin-top: 100px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .road > div { padding: 28px 28px 0 0; }
+  .road > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .road h4 { font-family: "Bricolage Grotesque", sans-serif; margin: 10px 0 14px; font-size: 22px; letter-spacing: -.03em; }
+  .road ul { margin: 0; padding-left: 18px; line-height: 1.6; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 900px) { .road { grid-template-columns: 1fr; } .road > div, .road > div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } }
+
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 48px; border-top: 1px solid var(--line); }
+  .principles div { padding: 30px 30px 30px 0; border-bottom: 1px solid var(--line); }
+  .principles div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .principles div:nth-child(even) { padding-left: 30px; }
+  .principles h3 { margin: 8px 0 8px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.05; }
+  .principles p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } .principles div, .principles div:nth-child(even) { padding: 24px 0; border-right: 0; } }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.12)); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 230px; }
+  .card:hover { border-color: rgba(16,48,46,.4); }
+  .card h3 { margin: 4px 0 0; font-size: 24px; line-height: 1.1; letter-spacing: -.03em; }
+  .card p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  .card .out { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+  .card .out b { color: var(--accent); font-weight: 600; }
+
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; margin-top: 48px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  .photo { aspect-ratio: 4/5; border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(191,231,226,.35)); display: grid; place-items: center; color: var(--muted); }
+  .contact .big { font-size: clamp(48px, 8vw, 128px); line-height: .95; margin: 24px 0 32px; }
+  .contact .big a { text-decoration: none; }
+  .contact .big a:hover .lt { color: var(--accent); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  footer { padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .mock-banner { position: fixed; left: 12px; bottom: 12px; z-index: 30; background: var(--red); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 10px; border-radius: 4px; letter-spacing: .06em; }
+  @media (prefers-reduced-motion: reduce) { .flow .pipe::after, .fall { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="mock-banner">MOCKUP · Vessels</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fabrizio De Cicco, home">
+      <svg viewBox="0 0 20 24" aria-hidden="true"><path d="M3 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V2" fill="none" stroke="#10302e" stroke-width="1.4"/><path d="M4 13c2-1 4 1 6 0s4-1 6 0v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#1f8a8a"/></svg>
+      <span>Fabrizio De Cicco</span>
+    </a>
+    <ul>
+      <li><a href="#fonte">Fonte</a></li>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="true">EN</button><button type="button" aria-pressed="false" title="Italian version coming">IT</button></div>
+      <a class="btn solid" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO: one volume of water, three vessels, then released ================= -->
+  <section class="story slab" id="story" aria-label="Career story">
+    <div class="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <canvas id="c2d" aria-hidden="true"></canvas>
+      <div class="labels" aria-hidden="true">
+        <span class="vlbl" data-l="0">Build</span><span class="vlbl" data-l="1">Test</span><span class="vlbl" data-l="2">Scan</span><span class="vlbl" data-l="3">Deploy</span><span class="vlbl" data-l="4">Observe</span>
+        <span class="vlbl" data-l="5">Live · real-time data</span>
+        <span class="vlbl" data-l="6">Telemetry → Azure IoT</span>
+        <span class="vlbl src" data-l="7">The source · built at Culligan</span>
+      </div>
+
+      <div class="beats">
+        <div class="beat" data-b="0">
+          <span class="chip"><i></i>IoT infrastructure architect · Turin</span>
+          <h1>I build the systems behind <span class="lt">the last metre.</span></h1>
+          <p class="lead">A live match on a screen. A container on the quay. Clean water at home and at work. For ten years I've engineered the invisible streams that get them there. <b>Then I built the source.</b></p>
+          <div class="cta"><a class="btn solid" href="#fonte">Fonte ↓</a><a class="btn ghost" href="#">Résumé (PDF)</a></div>
+        </div>
+        <div class="beat" data-b="1">
+          <span class="chip"><i></i>Act I · Deltatre · 2015–2022</span>
+          <div class="role">Support supervisor → software engineer</div>
+          <h2>Every match, <span class="lt">live.</span></h2>
+          <p class="lead">Real-time sports platforms for broadcasters and leagues. I led a <b>12-person</b> application support team, then built the backends behind them, kept highly available on Azure and Kubernetes.</p>
+        </div>
+        <div class="beat" data-b="2">
+          <span class="chip"><i></i>Act II · MSC · 2022–2023</span>
+          <div class="role">DevOps engineer</div>
+          <h2>Pipelines at <span class="lt">sea scale.</span></h2>
+          <p class="lead">CI/CD and automated provisioning for the world's largest container shipping line: Azure DevOps pipelines, Ansible and Bicep, with <b>Datadog watching every stage</b>.</p>
+        </div>
+        <div class="beat" data-b="3">
+          <span class="chip"><i></i>Act III · Culligan · 2023–now</span>
+          <div class="role">IoT infrastructure architect</div>
+          <h2>Water that <span class="lt">reports back.</span></h2>
+          <p class="lead">Architecture and reliability for Culligan's global IoT platform. Dispensers, softeners, filtration systems: every product is a connected device, and every device a <b>stream of telemetry</b>. Azure, Terraform and AKS, run with a DevOps/SRE team I mentor.</p>
+        </div>
+        <div class="beat" data-b="4">
+          <span class="chip src"><i></i>The source · built at Culligan</span>
+          <h2>Then I built <span class="lt">the source.</span></h2>
+          <p class="lead"><b>Fonte</b> (Italian for <i>spring</i>) is the AI engineering engine I invented and lead at Culligan. Agents take approved tickets, work in a sandbox, pass gates and review, and return pull requests. <b>Autonomy is earned, not granted.</b></p>
+          <div class="cta"><a class="btn solid" href="#fonte">The Fonte story ↓</a></div>
+        </div>
+      </div>
+
+      <a class="skip" href="#fonte">Skip to Fonte →</a>
+      <div class="readout mono" aria-hidden="true"><span>Vessel <b id="ro-n">—</b></span><span id="ro-t">One volume of water</span></div>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:var(--stone)" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#d4cec0"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <!-- ================= FONTE ================= -->
+  <section class="block" id="fonte">
+    <div class="wrap">
+      <div class="fonte-head">
+        <div>
+          <div class="sec-k mono"><b>§ 01</b> The source · built at Culligan <span class="tag">Inventor &amp; product lead</span></div>
+          <h2 class="h2">Agents that ship the way <span class="lt">good engineers do.</span></h2>
+        </div>
+        <p class="intro">Fonte started as a set of tools for the IoT engineering team. Today it is the AI engine for Culligan's engineering Center of Excellence: agents that pick up approved tickets, work like a careful colleague, and hand back pull requests the team merges. I invented it, I build it, and I set where it goes next.</p>
+      </div>
+
+      <div class="stats">
+        <div><b>Merged.</b><span>Most agent pull requests are accepted by the team, not just opened.</span></div>
+        <div><b>Specialists.</b><span>Each codebase gets an agent profile that knows its conventions.</span></div>
+        <div><b>Reviewed.</b><span>A verifier and a reviewer push back before a person ever looks.</span></div>
+        <div><b>Earned.</b><span>Work classes merge on their own only after a clean record.</span></div>
+      </div>
+
+      <div class="flow">
+        <div class="sec-k mono">How a ticket becomes a pull request</div>
+        <ol>
+          <span class="pipe" aria-hidden="true"></span>
+          <li><div class="n">01</div><h4>A lead approves</h4><p>Nothing starts without a human choosing the work.</p></li>
+          <li><div class="n">02</div><h4>The right specialist</h4><p>A dispatcher picks an agent profile for that codebase.</p></li>
+          <li><div class="n">03</div><h4>Sealed sandbox</h4><p>Agents hold no credentials; a gateway does the writing.</p></li>
+          <li><div class="n">04</div><h4>Gates first</h4><p>Builds and tests are judged against the untouched base.</p></li>
+          <li><div class="n">05</div><h4>Verify &amp; review</h4><p>A verifier and a reviewer push back, for a bounded number of rounds.</p></li>
+          <li><div class="n">06</div><h4>Pull request</h4><p>Draft PR to the team, or merged, if the work class has earned it.</p></li>
+        </ol>
+      </div>
+
+      <div class="basins" id="basins">
+        <svg viewBox="0 0 400 380" aria-hidden="true">
+          <defs>
+            <clipPath id="cl-core"><path d="M148 110 A52 40 0 0 0 252 110 Z"/></clipPath>
+            <clipPath id="cl-mid"><path d="M96 196 A104 44 0 0 0 304 196 Z"/></clipPath>
+            <clipPath id="cl-out"><path d="M30 290 A170 48 0 0 0 370 290 Z"/></clipPath>
+          </defs>
+          <!-- stem -->
+          <rect class="stem" x="192" y="140" width="16" height="64"/>
+          <rect class="stem" x="188" y="230" width="24" height="70"/>
+          <rect class="stem" x="176" y="330" width="48" height="16" rx="2"/>
+          <ellipse class="pool" id="ground" cx="200" cy="350" rx="196" ry="18"/>
+          <!-- outer basin -->
+          <g class="basin" data-r="outer">
+            <path class="glass" d="M30 290 A170 48 0 0 0 370 290"/>
+            <g clip-path="url(#cl-out)"><rect class="wfill" style="--empty:52px" x="20" y="292" width="360" height="60"/></g>
+            <ellipse class="wsurf" cx="200" cy="294" rx="164" ry="30"/>
+            <ellipse class="rim" cx="200" cy="290" rx="170" ry="34"/>
+            <path class="glass-hi" d="M48 300 A160 40 0 0 0 120 328"/>
+          </g>
+          <!-- middle basin -->
+          <g class="basin" data-r="middle">
+            <path class="glass" d="M96 196 A104 44 0 0 0 304 196"/>
+            <g clip-path="url(#cl-mid)"><rect class="wfill" style="--empty:46px" x="90" y="198" width="220" height="50"/></g>
+            <ellipse class="wsurf" cx="200" cy="200" rx="99" ry="18"/>
+            <ellipse class="rim" cx="200" cy="196" rx="104" ry="22"/>
+            <path class="glass-hi" d="M108 206 A96 36 0 0 0 150 230"/>
+          </g>
+          <!-- core basin -->
+          <g class="basin" data-r="core">
+            <path class="glass" d="M148 110 A52 40 0 0 0 252 110"/>
+            <g clip-path="url(#cl-core)"><rect class="wfill" style="--empty:42px" x="140" y="112" width="120" height="44"/></g>
+            <ellipse class="wsurf" cx="200" cy="113" rx="48" ry="9"/>
+            <ellipse class="rim" cx="200" cy="110" rx="52" ry="12"/>
+            <path class="glass-hi" d="M156 118 A46 30 0 0 0 178 140"/>
+          </g>
+          <!-- overflow curtains -->
+          <path class="fall" data-f="1" d="M149 112 C140 130 132 170 130 204"/>
+          <path class="fall" data-f="1" d="M251 112 C260 130 268 170 270 204"/>
+          <path class="fall" data-f="2" d="M97 198 C84 220 72 260 66 300"/>
+          <path class="fall" data-f="2" d="M303 198 C316 220 328 260 334 300"/>
+          <path class="fall" data-f="3" d="M31 292 C22 310 16 330 14 348"/>
+          <path class="fall" data-f="3" d="M369 292 C378 310 384 330 386 348"/>
+          <!-- spring at the top -->
+          <circle cx="200" cy="92" r="5" fill="#1f8a8a" opacity=".85"/>
+          <text class="blbl" data-r="core" x="262" y="96">CORE · ANALYSIS</text>
+          <text class="blbl" data-r="middle" x="396" y="168" text-anchor="end">MIDDLE · OWNER</text>
+          <text class="blbl" data-r="outer" x="396" y="252" text-anchor="end">OUTER · EARNED MERGE</text>
+        </svg>
+        <div>
+          <div class="sec-k mono">Autonomy is earned, not granted</div>
+          <h3 style="font-size:clamp(28px,3vw,40px);line-height:1.05;margin:12px 0 0">Five tasks. Each fills only as far as its record allows.</h3>
+          <div class="tasks" role="group" aria-label="Sample tasks">
+            <button type="button" data-t="0" aria-pressed="true">Add a missing unit test</button>
+            <button type="button" data-t="1" aria-pressed="false">Bump a dependency</button>
+            <button type="button" data-t="2" aria-pressed="false">Change shared infrastructure</button>
+            <button type="button" data-t="3" aria-pressed="false">Touch device firmware</button>
+            <button type="button" data-t="4" aria-pressed="false">3 a.m. production alert</button>
+          </div>
+          <div class="verdict" aria-live="polite">
+            <div class="lvl"><span class="mono" id="v-ring">Outer ring</span><div class="meter" id="v-meter"><i></i><i></i><i></i><i></i></div><span id="v-tag"></span></div>
+            <p id="v-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="road">
+        <div><span class="mono" style="color:var(--accent)">Running today</span><h4>An engineering teammate</h4><ul><li>Ticket agents returning pull requests</li><li>Shadow review on the team's own PRs</li><li>A daily digest of what changed and why</li></ul></div>
+        <div><span class="mono">Next · 2027</span><h4>Answers, not just code</h4><ul><li>Questions about the fleet and the business, answered from read-only data</li><li>Fonte for non-technical colleagues</li><li>More classes of work that merge on their own</li></ul></div>
+        <div><span class="mono">Direction</span><h4>From reactive to predictive</h4><ul><li>On-call triage: an alert in, a proposed fix out, the owner paged</li><li>Documentation generated from the code</li><li>Predictive services across connected products</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:14px">The roadmap shows direction, not commitments.</p>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:#dbd5c9" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#ebe6dc"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <section class="block slab" id="principles">
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 02</b> How I work</div>
+      <h2 class="h2">Four rules I keep <span class="lt">re-learning.</span></h2>
+      <div class="principles">
+        <div><span class="mono" style="color:var(--accent)">01</span><h3>Autonomy is earned, not granted.</h3><p>For people and for agents. Start reviewed, keep a record, widen the ring when the record says so.</p></div>
+        <div><span class="mono" style="color:var(--accent)">02</span><h3>Reliability is designed, not hoped for.</h3><p>Error budgets, environments that promote cleanly, observability from the first commit.</p></div>
+        <div><span class="mono" style="color:var(--accent)">03</span><h3>Pave the road, then let people run.</h3><p>Standard modules, templates and skills, so the right way is also the fastest way.</p></div>
+        <div><span class="mono" style="color:var(--accent)">04</span><h3>Make myself unnecessary.</h3><p>Write it down, automate it, teach it. The system should outlive my attention.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:var(--stone)" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#e5dfd3"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <section class="block slab alt" id="work">
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 03</b> Selected work</div>
+      <h2 class="h2">Beyond Fonte.</h2>
+      <div class="cards">
+        <article class="card"><span class="mono">Culligan · 2023–now</span><h3>A global IoT platform that stays up</h3><p>Azure infrastructure for Culligan's connected products: Terraform and Terragrunt, AKS, Datadog, and a promotion path from dev to production that every team uses.</p><div class="out">Outcome: <b>one platform</b> for dispensers, softeners and filtration, built to grow.</div></article>
+        <article class="card"><span class="mono">Culligan · release management</span><h3>Releases that cascade, not collide</h3><p>Four environments, automated promotion and an upstream cascade that merges fixes back by itself, so a hotfix never gets lost.</p><div class="out">Outcome: <b>placeholder</b>, e.g. release lead time or failed-change rate.</div></article>
+        <article class="card"><span class="mono">MSC · 2022–2023</span><h3>Observability before the incident</h3><p>Datadog logging and monitoring across delivery pipelines, plus Ansible, Bicep and Rundeck automation that replaced manual configuration.</p><div class="out">Outcome: <b>placeholder</b>, e.g. time to detect.</div></article>
+        <article class="card"><span class="mono">Deltatre · 2015–2022</span><h3>A support team that ships</h3><p>Led a 12-person application support team for live sports platforms, then moved into engineering the systems we used to support.</p><div class="out">Outcome: <b>improved SLA compliance</b>, number to confirm.</div></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:var(--stone-2)" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#ebe6dc"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <section class="block slab" id="talks">
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 04</b> Talks &amp; writing</div>
+      <h2 class="h2">Out loud <span class="lt">and on paper.</span></h2>
+      <div class="cards">
+        <article class="card"><span class="mono">Talk · abstract <span class="tag r">placeholder</span></span><h3>Autonomy is earned: running AI agents on a production IoT platform</h3><p>How we let agents merge code without a human, one class of work at a time, and what the trust rings taught us about people too.</p><div class="out">Available for conferences and meetups.</div></article>
+        <article class="card"><span class="mono">Writing <span class="tag r">placeholder</span></span><h3>Field notes</h3><p>Short write-ups on AI engineering, platform reliability and connected products. First notes coming with the launch.</p><div class="out">RSS · Newsletter</div></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:var(--stone)" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#e5dfd3"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <section class="block slab alt" id="about">
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 05</b> About</div>
+      <div class="about">
+        <div class="photo"><span class="mono">Portrait</span></div>
+        <div>
+          <h2 class="h2" style="margin-top:0">Ten years from support desk <span class="lt">to the source.</span></h2>
+          <p class="intro">I'm Fabrizio, an infrastructure architect based in Turin. I started on an application support desk, learned to build the systems I was supporting, then learned to run them at scale. Today I lead the infrastructure for Culligan's global IoT platform and the AI engine that helps our engineers ship it.</p>
+          <p class="note mono" style="margin-top:24px">CKA · LFCS · AZ-104 · AZ-400 · Italian &amp; English</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="meniscus" style="background:var(--stone-2)" aria-hidden="true"><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path class="m-fill" fill="#ebe6dc"/><path class="m-hi"/><path class="m-ln"/></svg></div>
+
+  <section class="block slab contact" id="contact">
+    <div class="wrap">
+      <div class="sec-k mono"><b>§ 06</b> Contact</div>
+      <p class="big"><a href="mailto:fabri.deci@gmail.com">Let's <span class="lt">talk.</span></a></p>
+      <div class="links">
+        <a class="btn solid" href="mailto:fabri.deci@gmail.com">fabri.deci@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/fabriziodecicco">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/fabrideci">GitHub</a>
+        <a class="btn ghost" href="#">Résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="slab">
+  <div class="wrap">
+    <span>© 2026 Fabrizio De Cicco · Views my own. Fonte is an internal Culligan tool.</span>
+    <span>Rendered in WebGL and SVG · no trackers · EN / IT</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobileMQ = matchMedia("(max-width: 860px)");
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- scene geometry, shared by the shader and the 2D fallback ---------- */
+const GT = .035; // glass thickness
+const H5 = [.7, 1.3, 1.0, 1.6, 2.0];
+const BOX = [ { c: [0, -.62, 0], b: [1.6, .38, .9] } ];                       // 0 · 16:9 slab tank
+H5.forEach((h, i) => BOX.push({ c: [(i - 2) * .56, -1 + h / 2, 0], b: [.25, h / 2, .4] })); // 1..5 · stages
+BOX.push({ c: [0, .25, 0], b: [.34, 1.25, .34] });                            // 6 · column
+BOX.push({ c: [0, .62, .44], b: [.07, .05, .1] });                            // 7 · tap
+BOX.push({ c: [0, .53, .5], b: [.03, .05, .03] });                            // 8 · spout
+const FOOT = [[.6, .6, .35, 1], [1.6, .9, 1, 0], [1.42, .4, 1, 0], [.34, .34, 1, 0], [1.1, 1.1, .8, 1]];
+const surfY = (i, lv) => { const B = BOX[i], hy = B.b[1] - GT; return B.c[1] - hy + 2 * hy * lv; };
+
+// camera
+const CAM = { ro: [0, 1.55, 7.2], ta: [0, -.1, 0], f: 1.6 };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const FW = norm(sub(CAM.ta, CAM.ro)), RT = norm(cross(FW, [0, 1, 0])), UP = cross(RT, FW);
+let VW = innerWidth, VH = innerHeight, OFF = [0, 0], ZOOM = 1;
+function layout() {
+  const st = document.querySelector(".stage");
+  VW = st.clientWidth; VH = st.clientHeight;
+  if (VW > 860) { OFF = [(0.70 - 0.5) * VW / VH, -0.01]; ZOOM = Math.min(1.05, VW / VH / 1.5); }
+  else { ZOOM = Math.min(1, (VW * .44) / (.42 * VH)); OFF = [0, .24]; }
+}
+function proj(P) {
+  const v = sub(P, CAM.ro), z = dot(v, FW);
+  const u = dot(v, RT) / z * CAM.f * ZOOM + OFF[0], w = dot(v, UP) / z * CAM.f * ZOOM + OFF[1];
+  return [u * VH + VW / 2, VH / 2 - w * VH];
+}
+
+/* ---------- story state from scroll ---------- */
+const story = document.getElementById("story");
+let S = 0, vel = 0, lastY = scrollY, tNow = 0;
+function state() {
+  const k = clamp(Math.floor(S - .45), 0, 3), F = ss(k + .45, k + .95, S);
+  const cas = 5 * clamp((S - 1.45) / .85);
+  const pres = n => ss(n - .55, n - .25, S) * (1 - (n === 3 ? ss(3.5, 3.95, S) : ss(n + .5, n + .85, S)));
+  const gA = [pres(1), pres(2), pres(2), pres(2), pres(2), pres(2), pres(3), pres(3), pres(3)];
+  // streams: A pours from above, B runs from the tap
+  let stA = [0, 0, 2.4, 0], rA = 0;
+  if (cas > 0 && cas < 5 && k <= 2) { const i = Math.min(4, Math.floor(cas)); stA = [BOX[1 + i].c[0], 0, 2.4, surfY(1 + i, clamp(cas - i) * .8)]; rA = .045 * ss(0, .15, cas) * (1 - ss(4.75, 5, cas)); }
+  else if (k === 2 && F > 0 && F < 1) { stA = [0, 0, 2.4, surfY(6, .8 * F)]; rA = .055 * Math.sin(Math.PI * F); }
+  const rB = .03 * ss(3.42, 3.55, S) * (1 - ss(4.1, 4.4, S));
+  const fa = FOOT[k], fb = FOOT[k + 1];
+  const foot = fa.map((v, i) => lerp(v, fb[i], F));
+  return { k, F, cas, gA, stA, rA, rB, foot };
+}
+
+/* ---------- WebGL raymarcher ---------- */
+const glc = document.getElementById("gl"), c2 = document.getElementById("c2d");
+let gl = null, U = {}, mode = "gl";
+const VS = "attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }";
+const FS = `
+precision highp float;
+uniform vec2 uR, uOff; uniform float uZoom, uFoc, uT, uA, uF, uCas, uTilt, uSl;
+uniform vec3 uRo, uRt, uUp, uFw;
+uniform vec3 uBC[9]; uniform vec3 uBB[9]; uniform float uBA[9];
+uniform vec4 uStA; uniform vec2 uStR; uniform vec4 uFoot;
+const float GT = .035;
+float smin(float a, float b, float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.); }
+float sdBox2(vec2 p, vec2 b){ vec2 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,q.y),0.); }
+float sdVCap(vec3 p, vec3 a, float h, float r){ p -= a; p.y -= clamp(p.y, 0., h); return length(p)-r; }
+float surf(vec3 p, float y, float cx){ return y + uTilt*(p.x-cx) + (.007+uSl)*sin(p.x*5.+uT*1.3)*cos(p.z*4.-uT*1.1); }
+float vessel(vec3 p, vec3 c, vec3 b, float lv){
+  if (lv < .003) return 1e2;
+  vec3 bi = b - vec3(GT);
+  float top = c.y - bi.y + 2.*bi.y*lv;
+  return max(sdBox(p-c, bi) - .01, p.y - surf(p, top, c.x));
+}
+float spring(vec3 p, float a){
+  vec3 q = p - vec3(0., -1., .1);
+  float r = length(q.xz), R = .95*a;
+  // a shallow lens of water on the stone, rippling outward from the centre
+  float h = .05*a*(1. - r*r/(R*R+1e-4)) + .01*a*sin(r*12.-uT*1.6)*smoothstep(R,.15,r);
+  float pool = max(q.y - h, -q.y - .004)*.7;
+  pool = max(pool, r - R);
+  // the spring itself: a slow welling dome
+  float dome = length((q - vec3(0., -.12+.2*a + .03*sin(uT*1.2), 0.))*vec3(1.,1.25,1.)) - (.36*a + .02*sin(uT*1.7));
+  float d = smin(pool, dome*.8, .32);
+  for (int i=0;i<3;i++){
+    float fi=float(i); float ph=fract(uT*.14+fi/3.); float an=fi*2.1+.6;
+    vec3 c = vec3(cos(an)*ph*.6, .22*a + .85*ph - 1.15*ph*ph, sin(an)*ph*.6);
+    d = smin(d, length(q-c) - .04*a*(1.-ph*.5), .1);
+  }
+  return d;
+}
+float water(float k, vec3 p, float a){
+  if (a < .003) return 1e2;
+  if (k < .5){
+    vec3 c = vec3(0., .3 - (1.-a)*.85 + .04*sin(uT*.8), 0.);
+    float d = length(p-c) - .62*pow(a,.33);
+    return d + .025*sin(p.x*5.+uT*1.1)*sin(p.y*4.-uT*.9)*sin(p.z*5.+uT*.7);
+  }
+  if (k < 1.5){
+    float lv = .62*a;
+    float d = vessel(p, uBC[0], uBB[0], lv);
+    float top = uBC[0].y - uBB[0].y + GT + 2.*(uBB[0].y-GT)*lv;
+    vec3 bp = vec3(sin(uT*.45)*1.05, top + .05 + .035*abs(sin(uT*2.2)), sin(uT*.71)*.5);
+    return smin(d, length(p-bp) - .075*smoothstep(.4,1.,a), .07);
+  }
+  if (k < 2.5){
+    float d = 1e2;
+    d = min(d, vessel(p, uBC[1], uBB[1], clamp(uCas,0.,1.)*.8*a));
+    d = min(d, vessel(p, uBC[2], uBB[2], clamp(uCas-1.,0.,1.)*.8*a));
+    d = min(d, vessel(p, uBC[3], uBB[3], clamp(uCas-2.,0.,1.)*.8*a));
+    d = min(d, vessel(p, uBC[4], uBB[4], clamp(uCas-3.,0.,1.)*.8*a));
+    d = min(d, vessel(p, uBC[5], uBB[5], clamp(uCas-4.,0.,1.)*.8*a));
+    return d;
+  }
+  if (k < 3.5) return vessel(p, uBC[6], uBB[6], .8*a);
+  return spring(p, a);
+}
+float map(vec3 p){
+  float d = smin(water(uA, p, 1.-uF), water(uA+1., p, uF), .1);
+  if (uStR.x > .001) d = smin(d, sdVCap(p, vec3(uStA.x, uStA.w, uStA.y), uStA.z-uStA.w, uStR.x), .08);
+  if (uStR.y > .001) d = smin(d, sdVCap(p, vec3(0., -1., .5), 1.48, uStR.y), .1);
+  return d;
+}
+vec3 nrm(vec3 p){ const vec2 k=vec2(1.,-1.); const float e=.003;
+  return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e)); }
+vec2 iBox(vec3 ro, vec3 rd, vec3 c, vec3 b){
+  vec3 m = 1./rd, n = m*(ro-c), k = abs(m)*b, t1 = -n-k, t2 = -n+k;
+  return vec2(max(max(t1.x,t1.y),t1.z), min(min(t2.x,t2.y),t2.z));
+}
+float edge(vec3 lp, vec3 b, float w){
+  vec3 q = b - abs(lp);
+  float s = q.x+q.y+q.z - min(q.x,min(q.y,q.z)) - max(q.x,max(q.y,q.z));
+  return 1.-smoothstep(w*.4, w, s);
+}
+vec4 over(vec4 dst, vec3 c, float a){ return vec4(c*a + dst.rgb*(1.-a), a + dst.a*(1.-a)); }
+void main(){
+  vec2 uv = ((gl_FragCoord.xy - .5*uR)/uR.y - uOff)/uZoom;
+  vec3 ro = uRo, rd = normalize(uv.x*uRt + uv.y*uUp + uFoc*uFw);
+  vec4 C = vec4(0.);
+  const vec3 INK = vec3(.063,.188,.18), LW = vec3(.75,.905,.886), SH = vec3(.847,.82,.765);
+
+  // floor: warm shadow and soft caustics on honed stone
+  if (rd.y < 0.){
+    vec3 fp = ro + rd*((-1.-ro.y)/rd.y);
+    vec2 q = fp.xz - vec2(.18,-.12);
+    float d2 = mix(sdBox2(q, uFoot.xy), length(q) - uFoot.x, uFoot.w);
+    float sh = (1.-smoothstep(-.15,.6,d2))*uFoot.z;
+    C = over(C, SH*.92, sh*.55);
+    vec2 cq = fp.xz*3.2;
+    float cs = sin(cq.x*1.9+uT*.6+sin(cq.y*1.6+uT*.45)) + sin(cq.y*2.2-uT*.5+sin(cq.x*1.3-uT*.35));
+    float ca = smoothstep(1.1,1.85,cs)*(1.-smoothstep(-.25,.5,d2))*uFoot.z;
+    C = over(C, LW, ca*.45);
+  }
+
+  // first glass pane in front: a slight bend before entering the water
+  vec3 rdw = rd;
+  for (int i=0;i<9;i++){
+    if (uBA[i] < .01) continue;
+    vec2 tt = iBox(ro, rd, uBC[i], uBB[i]);
+    if (tt.x < tt.y && tt.x > 0.){
+      vec3 lp = ro + rd*tt.x - uBC[i];
+      vec3 n = step(uBB[i]-.0005, abs(lp))*sign(lp);
+      rdw = normalize(rdw - n*.018*uBA[i]);
+    }
+  }
+
+  // raymarch the water inside a scene bound
+  float tw = 1e3; vec3 wcol = vec3(0.);
+  vec2 bb = iBox(ro, rdw, vec3(0.,.7,.1), vec3(2.05,1.75,1.25));
+  if (bb.x < bb.y && bb.y > 0.){
+    float t = max(bb.x, 0.);
+    for (int i=0;i<48;i++){
+      vec3 p = ro + rdw*t; float d = map(p);
+      if (d < .0009*t){ tw = t; break; }
+      t += d*.92;
+      if (t > bb.y) break;
+    }
+    if (tw < 1e2){
+      vec3 p = ro + rdw*tw, n = nrm(p);
+      float fr = pow(1.-max(dot(n,-rdw),0.), 3.);
+      vec3 deep = vec3(.07,.33,.33), aqua = vec3(.12,.54,.54);
+      vec3 base = mix(deep, aqua, .55+.45*n.y);
+      base = mix(base, LW, smoothstep(.35,1.,n.y)*.3);
+      base *= .72 + .38*clamp(dot(n, normalize(vec3(-.45,.75,.5))),0.,1.);
+      vec3 r = reflect(rdw, n);
+      vec3 env = mix(vec3(.92,.9,.86), vec3(.78,.9,.88), smoothstep(-.2,.8,r.y));
+      wcol = mix(base, env, .1+.5*fr);
+      wcol += pow(max(dot(r, normalize(vec3(-.4,.9,.5))),0.), 36.)*.22;
+      // Act I: the water surface is the pitch
+      float pa = uBA[0];
+      if (pa > .01 && n.y > .75){
+        vec3 lp = p - uBC[0];
+        if (abs(lp.x) < 1.6 && abs(lp.z) < .9){
+          float w = .014, L = 0.;
+          L = max(L, 1.-smoothstep(0.,w, abs(sdBox2(lp.xz, vec2(1.36,.7)))));
+          L = max(L, (1.-smoothstep(0.,w, abs(lp.x)))*step(abs(lp.z),.7));
+          L = max(L, 1.-smoothstep(0.,w, abs(length(lp.xz)-.2)));
+          L = max(L, 1.-smoothstep(0.,w, abs(sdBox2(vec2(abs(lp.x)-1.2, lp.z), vec2(.16,.32)))));
+          wcol = mix(wcol, vec3(.86,.96,.94), L*.6*pa*smoothstep(.75,.95,n.y));
+        }
+      }
+    }
+  }
+
+  // glass: back edges, then water, then front panes and edges
+  for (int i=0;i<9;i++){
+    if (uBA[i] < .01) continue;
+    vec2 tt = iBox(ro, rd, uBC[i], uBB[i]);
+    if (tt.x < tt.y && tt.y > 0. && tt.y < tw){
+      float e = edge(ro + rd*tt.y - uBC[i], uBB[i], .016);
+      C = over(C, INK, e*.2*uBA[i]);
+    }
+  }
+  float wa = .94;
+  if (uA > 2.5 && tw < 1e2){ vec3 sp = ro + rdw*tw - vec3(0.,-1.,.1); wa *= 1. - .55*uF*smoothstep(.55, .95, length(sp.xz)/max(.95*uF,.01)); }
+  if (tw < 1e2) C = over(C, wcol, wa);
+  for (int i=0;i<9;i++){
+    if (uBA[i] < .01) continue;
+    vec2 tt = iBox(ro, rd, uBC[i], uBB[i]);
+    if (tt.x < tt.y && tt.x > 0. && tt.x < tw + .05){
+      vec3 lp = ro + rd*tt.x - uBC[i];
+      vec3 n = step(uBB[i]-.0005, abs(lp))*sign(lp);
+      float fr = pow(1.-abs(dot(n, rd)), 3.);
+      C = over(C, vec3(.98,1.,.99), (.05 + .28*fr)*uBA[i]);
+      float e = edge(lp, uBB[i], .016);
+      C = over(C, INK, e*.55*uBA[i]);
+      // a fine highlight just inside each edge
+      float e2 = edge(lp, uBB[i]-vec3(.03), .01)*(1.-e);
+      C = over(C, vec3(1.), e2*.35*uBA[i]*step(.5, n.z));
+      // etched score bug on the tank's front pane
+      if (i == 0 && n.z > .5){
+        vec2 fp = lp.xy - vec2(-1.2, .21);
+        float sb = abs(sdBox2(fp, vec2(.26,.065)));
+        float et = 1.-smoothstep(.004,.011, sb);
+        et = max(et, (1.-smoothstep(.006,.014, abs(sdBox2(fp-vec2(-.1,0.), vec2(.09,.022))))));
+        et = max(et, (1.-smoothstep(.006,.014, length(fp-vec2(.17,0.))-.022)));
+        C = over(C, vec3(1.), et*.75*uBA[i]);
+        C = over(C, INK, et*.18*uBA[i]);
+      }
+    }
+  }
+  gl_FragColor = C;
+}`;
+function initGL() {
+  try { gl = glc.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) { gl = null; }
+  if (!gl) return false;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error("Vessels shader:", gl.getShaderInfoLog(s)); return null; } return s; };
+  const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
+  if (!v || !f) return false;
+  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error("Vessels link:", gl.getProgramInfoLog(pr)); return false; }
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ["uR", "uOff", "uZoom", "uFoc", "uT", "uA", "uF", "uCas", "uTilt", "uSl", "uRo", "uRt", "uUp", "uFw", "uBC", "uBB", "uBA", "uStA", "uStR", "uFoot"].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  gl.uniform3fv(U.uRo, CAM.ro); gl.uniform3fv(U.uRt, RT); gl.uniform3fv(U.uUp, UP); gl.uniform3fv(U.uFw, FW); gl.uniform1f(U.uFoc, CAM.f);
+  gl.uniform3fv(U.uBC, new Float32Array(BOX.flatMap(B => B.c)));
+  gl.uniform3fv(U.uBB, new Float32Array(BOX.flatMap(B => B.b)));
+  gl.clearColor(0, 0, 0, 0);
+  return true;
+}
+function sizeCanvases() {
+  layout();
+  if (mode === "gl") { glc.width = Math.max(2, Math.round(VW * .5)); glc.height = Math.max(2, Math.round(VH * .5)); gl.viewport(0, 0, glc.width, glc.height); }
+  else { const d = Math.min(devicePixelRatio || 1, 2); c2.width = VW * d; c2.height = VH * d; c2.getContext("2d").setTransform(d, 0, 0, d, 0, 0); }
+}
+function drawGL(st, t) {
+  gl.uniform2f(U.uR, glc.width, glc.height); gl.uniform2f(U.uOff, OFF[0], OFF[1]); gl.uniform1f(U.uZoom, ZOOM);
+  gl.uniform1f(U.uT, t); gl.uniform1f(U.uA, st.k); gl.uniform1f(U.uF, st.F); gl.uniform1f(U.uCas, st.cas);
+  gl.uniform1f(U.uTilt, clamp(vel * .0035, -.1, .1)); gl.uniform1f(U.uSl, Math.min(.035, Math.abs(vel) * .0016));
+  gl.uniform1fv(U.uBA, new Float32Array(st.gA));
+  gl.uniform4f(U.uStA, st.stA[0], st.stA[1], st.stA[2], st.stA[3]); gl.uniform2f(U.uStR, st.rA, st.rB);
+  gl.uniform4f(U.uFoot, ...st.foot);
+  gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ---------- 2D fallback (mobile, reduced motion, no WebGL): same vessels, projected ---------- */
+function draw2D(st, t) {
+  const x = c2.getContext("2d"); x.clearRect(0, 0, VW, VH);
+  const P = (a, b, c) => proj([a, b, c]);
+  const poly = (pts, fill) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fillStyle = fill; x.fill(); };
+  // floor shadow
+  const [fx, fz, fa] = st.foot; const fc = P(.18, -1, .12), fr = P(.18 + fx + .3, -1, .12), fd = P(.18, -1, .12 + fz + .3);
+  x.globalAlpha = .55 * fa; x.fillStyle = "#d8d1c3"; x.beginPath(); x.ellipse(fc[0], fc[1], Math.abs(fr[0] - fc[0]), Math.abs(fd[1] - fc[1]) + 2, 0, 0, 6.283); x.fill(); x.globalAlpha = 1;
+  const waterBox = (i, lv, a) => {
+    if (lv < .003 || a < .003) return; const B = BOX[i], c = B.c, b = B.b.map(v => v - GT), y0 = c[1] - b[1], y1 = surfY(i, lv) + Math.sin(t * 1.3 + c[0] * 4) * .01;
+    const xl = c[0] - b[0], xr = c[0] + b[0], zb = c[2] - b[2], zf = c[2] + b[2];
+    x.globalAlpha = .94;
+    poly([P(xl, y0, zf), P(xr, y0, zf), P(xr, y1, zf), P(xl, y1, zf)], "#1f8a8a");
+    poly([P(xl, y1, zb), P(xr, y1, zb), P(xr, y1, zf), P(xl, y1, zf)], "#8fcfc8");
+    x.globalAlpha = 1;
+    if (i === 0) { x.strokeStyle = "rgba(235,250,247,.7)"; x.lineWidth = 1; x.beginPath(); const a1 = P(0, y1, zb + .1), a2 = P(0, y1, zf - .1); x.moveTo(...a1); x.lineTo(...a2); x.stroke(); }
+  };
+  const glassBox = (i, a) => {
+    if (a < .01) return; const { c, b } = BOX[i];
+    const V = [0, 1, 2, 3, 4, 5, 6, 7].map(n => P(c[0] + (n & 1 ? b[0] : -b[0]), c[1] + (n & 2 ? b[1] : -b[1]), c[2] + (n & 4 ? b[2] : -b[2])));
+    x.strokeStyle = `rgba(16,48,46,${.5 * a})`; x.lineWidth = 1; x.beginPath();
+    [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([p, q]) => { x.moveTo(...V[p]); x.lineTo(...V[q]); });
+    x.stroke();
+    x.fillStyle = `rgba(255,255,255,${.12 * a})`; x.beginPath(); [4, 5, 7, 6].forEach((n, j) => j ? x.lineTo(...V[n]) : x.moveTo(...V[n])); x.closePath(); x.fill();
+  };
+  const sphere = (a) => { if (a < .003) return; const c = [0, .3 - (1 - a) * .85 + .04 * Math.sin(t * .8), 0], r = .62 * Math.cbrt(a); const p = P(...c), q = P(c[0] + r, c[1], c[2]); const R = Math.abs(q[0] - p[0]);
+    const g = x.createRadialGradient(p[0] - R * .3, p[1] - R * .4, R * .1, p[0], p[1], R); g.addColorStop(0, "#8fcfc8"); g.addColorStop(1, "#1f8a8a"); x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], R, 0, 6.283); x.fill(); };
+  const spring = (a) => { if (a < .003) return; const c = P(0, -1, .1), r = P(1.05 * a, -1, .1), d = P(0, -1, .1 + 1.05 * a); const rx = Math.abs(r[0] - c[0]), ry = Math.abs(d[1] - c[1]) + 1;
+    x.fillStyle = "rgba(31,138,138,.85)"; x.beginPath(); x.ellipse(c[0], c[1], rx, ry, 0, 0, 6.283); x.fill();
+    x.strokeStyle = "rgba(191,231,226,.9)"; x.lineWidth = 1; for (let k = 0; k < 3; k++) { const ph = ((t * .25) + k / 3) % 1; x.globalAlpha = 1 - ph; x.beginPath(); x.ellipse(c[0], c[1], rx * (.3 + .65 * ph), ry * (.3 + .65 * ph), 0, 0, 6.283); x.stroke(); } x.globalAlpha = 1;
+    const dh = Math.abs(P(0, -.86 + .12 * a, .1)[1] - c[1]); x.fillStyle = "#7cc4bd"; x.beginPath(); x.ellipse(c[0], c[1], rx * .32, dh + ry * .3, 0, Math.PI, 0); x.fill(); };
+  const water = (k, a) => {
+    if (k === 0) sphere(a);
+    else if (k === 1) { waterBox(0, .62 * a, a); if (a > .4) { const y = surfY(0, .62 * a); const p = P(Math.sin(t * .45) * 1.05, y + .06, Math.sin(t * .71) * .5); x.fillStyle = "#1f8a8a"; x.beginPath(); x.arc(p[0], p[1], 4, 0, 6.283); x.fill(); } }
+    else if (k === 2) for (let i = 0; i < 5; i++) waterBox(1 + i, clamp(st.cas - i) * .8 * a, a);
+    else if (k === 3) waterBox(6, .8 * a, a);
+    else spring(a);
+  };
+  water(st.k, 1 - st.F); water(st.k + 1, st.F);
+  const stream = (x0, z0, yTop, yBot, r) => { if (r < .002) return; const a = P(x0, yTop, z0), b = P(x0, yBot, z0), w = Math.abs(P(x0 + r, yBot, z0)[0] - b[0]) * 2; x.strokeStyle = "#1f8a8a"; x.lineCap = "round"; x.lineWidth = Math.max(1.5, w); x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); };
+  stream(st.stA[0], st.stA[1], st.stA[2], st.stA[3], st.rA); stream(0, .5, .48, -1, st.rB);
+  for (let i = 0; i < 9; i++) glassBox(i, st.gA[i]);
+}
+
+/* ---------- labels projected from the scene ---------- */
+const lbls = [...document.querySelectorAll(".vlbl")];
+function placeLabels(st) {
+  const set = (el, P, o, dx = 0, dy = 0, center = true) => { const [px, py] = proj(P); el.style.transform = `translate(${(px + dx).toFixed(1)}px, ${(py + dy).toFixed(1)}px) translateX(${center ? "-50%" : "0"})`; el.style.opacity = o.toFixed(3); };
+  for (let i = 0; i < 5; i++) set(lbls[i], [BOX[1 + i].c[0], -1, .45], st.gA[1] * ss(i - .2, i + .6, st.cas), 0, 8);
+  set(lbls[5], [-1.6, -.24, -.9], st.gA[0] * (mobileMQ.matches ? 0 : 1), 0, -18, false);
+  set(lbls[6], [.34, 1.2, .34], st.gA[6] * (mobileMQ.matches ? 0 : 1), 14, -6, false);
+  set(lbls[7], [0, -1, 1.15], ss(3.75, 4.15, S), 0, 10);
+}
+
+/* ---------- meniscus waterlines ---------- */
+const menis = [...document.querySelectorAll(".meniscus")].map((m, i) => ({ m, fill: m.querySelector(".m-fill"), hi: m.querySelector(".m-hi"), ln: m.querySelector(".m-ln"), ph: i * 1.7, on: false }));
+const io = new IntersectionObserver(es => es.forEach(e => { const o = menis.find(z => z.m === e.target); if (o) o.on = e.isIntersecting; }));
+menis.forEach(o => io.observe(o.m));
+let wob = 0;
+function drawMenis(t) {
+  wob = lerp(wob, Math.min(7, Math.abs(vel) * .12), .08);
+  const amp = (reduce ? 0 : .7) + (reduce ? 0 : wob);
+  for (const o of menis) {
+    if (!o.on) continue;
+    let d = "";
+    for (let i = 0; i <= 40; i++) { const X = i * 25, y = 11 + amp * Math.sin(i * .42 + t * 1.6 + o.ph) * Math.sin(i * .13 + t * .4 + o.ph * 2); d += (i ? " L" : "M") + X + "," + y.toFixed(2); }
+    o.ln.setAttribute("d", d); o.hi.setAttribute("d", d.replace(/,(\d+\.\d+)/g, (_, y) => "," + (+y + 1.6).toFixed(2)));
+    o.fill.setAttribute("d", d + " L1000,22 L0,22 Z");
+  }
+}
+
+/* ---------- driver ---------- */
+const beats = [...document.querySelectorAll(".beat")];
+const roN = document.getElementById("ro-n"), roT = document.getElementById("ro-t"), nav = document.getElementById("nav");
+const RO = [["—", "One volume of water"], ["I / III", "16:9 slab tank"], ["II / III", "Five stages, in cascade"], ["III / III", "Point-of-use column"], ["Released", "The source"]];
+let heroOn = true;
+new IntersectionObserver(es => es.forEach(e => heroOn = e.isIntersecting)).observe(story);
+function pickMode() {
+  const want = (mobileMQ.matches || reduce) ? "2d" : "gl";
+  if (want === "gl" && !gl && !initGL()) mode = "2d"; else mode = want;
+  glc.style.display = mode === "gl" ? "block" : "none"; c2.style.display = mode === "2d" ? "block" : "none";
+  sizeCanvases();
+}
+pickMode();
+addEventListener("resize", sizeCanvases);
+mobileMQ.addEventListener("change", pickMode);
+
+function frame(now) {
+  const t = reduce ? 6 : now / 1000; tNow = t;
+  const dy = scrollY - lastY; lastY = scrollY; vel = lerp(vel, dy, .2);
+  const r = story.getBoundingClientRect();
+  const target = clamp(-r.top / (r.height - innerHeight)) * 5;
+  S = reduce ? target : S + (target - S) * .1;
+  if (heroOn) {
+    const st = state();
+    if (mode === "gl") drawGL(st, t); else draw2D(st, t);
+    placeLabels(st);
+    beats.forEach((b, i) => {
+      const d = S - i;
+      const o = i === 0 ? 1 - ss(.3, .6, S) : i === 4 ? ss(-.5, -.1, d) : ss(-.5, -.1, d) * (1 - ss(.35, .65, d));
+      b.style.opacity = o; b.style.pointerEvents = o > .5 ? "auto" : "none"; b.style.visibility = o < .01 ? "hidden" : "visible";
+      b.style.translate = `0 ${(i === 0 ? -ss(.3, .6, S) * 24 : (1 - ss(-.5, 0, d)) * 24 - (i === 4 ? 0 : ss(.35, .65, d) * 24)).toFixed(1)}px`;
+    });
+    const a = clamp(Math.round(S - .1), 0, 4); roN.textContent = RO[a][0]; roT.textContent = RO[a][1];
+  }
+  nav.classList.toggle("solid", scrollY > story.offsetHeight - innerHeight);
+  drawMenis(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- trust basins ---------- */
+const TASKS = [
+  { ring: "outer", lvl: 4, name: "Outer ring · level 0", tag: "", text: "Tests are a class Fonte has earned: it writes the test, gates pass, the verifier and reviewer agree, and it can merge with no human in the loop. Every merge stays on the record." },
+  { ring: "outer", lvl: 3, name: "Outer ring · level 1", tag: "", text: "Fonte opens the pull request with the changelog and test evidence. One teammate approves before it merges." },
+  { ring: "middle", lvl: 2, name: "Middle ring · owner", tag: "", text: "Shared infrastructure needs the area owner. Fonte plans the change and shows the diff and its risks; a person decides and applies it." },
+  { ring: "core", lvl: 1, name: "Core · analysis only", tag: "", text: "In the core, Fonte writes an analysis, not code that merges: what would change, what could break, who should look. The owner keeps the pen." },
+  { ring: "outer", lvl: 2, name: "On-call triage", tag: '<span class="tag r">roadmap</span>', text: "Where it's heading: Fonte reads the alert, finds the likely cause, proposes a fix as a pull request and pages the owner with everything they need. A human still approves." }
+];
+const basinEls = { core: document.querySelector('.basin[data-r="core"]'), middle: document.querySelector('.basin[data-r="middle"]'), outer: document.querySelector('.basin[data-r="outer"]') };
+function pick(i) {
+  const T = TASKS[i], L = T.lvl;
+  document.querySelectorAll(".tasks button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.t === i)));
+  basinEls.core.classList.toggle("full", L >= 1);
+  basinEls.middle.classList.toggle("full", L >= 2);
+  basinEls.outer.classList.toggle("full", L >= 3);
+  document.querySelectorAll(".fall").forEach(f => f.classList.toggle("on", +f.dataset.f < L || (+f.dataset.f === 3 && L >= 4)));
+  document.querySelectorAll('.fall[data-f="3"]').forEach(f => f.classList.toggle("on", L >= 4));
+  document.getElementById("ground").classList.toggle("on", L >= 4);
+  document.querySelectorAll(".blbl").forEach(b => b.classList.toggle("on", b.dataset.r === T.ring));
+  document.getElementById("v-ring").textContent = T.name;
+  document.getElementById("v-tag").innerHTML = T.tag;
+  document.querySelectorAll("#v-meter i").forEach((m, k) => m.classList.toggle("on", k < L));
+  document.getElementById("v-text").textContent = T.text;
+}
+document.querySelectorAll(".tasks button").forEach(b => b.addEventListener("click", () => pick(+b.dataset.t)));
+pick(0);
+})();
+</script>
+<script src="tweaks.js" data-world="vessels" data-accent="--red" data-dark="false" defer></script>
+</body>
+</html>
