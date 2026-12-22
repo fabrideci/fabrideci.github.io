@@ -1,546 +1,359 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" class="rm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fabrizio De Cicco — IoT Infrastructure Architect</title>
-<meta name="description" content="Fabrizio De Cicco — IoT Infrastructure Architect & Lead Engineer. 10+ years building reliable cloud infrastructure for global IoT platforms. Azure, Kubernetes, Terraform, Datadog, SRE. Also builds multi-agent AI delivery tooling on Claude Code.">
+<title>Fabrizio De Cicco</title>
+<meta name="description" content="IoT Infrastructure Architect &amp; Lead DevOps Engineer. I build the systems you don’t see, and Fonte, the AI engineering engine I invented at Culligan.">
 <meta name="author" content="Fabrizio De Cicco">
-<meta name="theme-color" content="#f5f4ef">
+<meta name="theme-color" content="#0b1210">
 <link rel="canonical" href="https://fabriziodecicco.dev/">
-
-<!-- icons (self-hosted; no external request) -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fabrizio De Cicco — IoT Infrastructure Architect & Lead Engineer">
-<meta property="og:description" content="10+ years building reliable cloud infrastructure for global IoT platforms. Azure, Kubernetes, Terraform, Datadog, SRE. Plus multi-agent AI delivery tooling on Claude Code.">
+<meta property="og:title" content="Fabrizio De Cicco">
+<meta property="og:description" content="IoT Infrastructure Architect &amp; Lead DevOps Engineer. I build the systems you don’t see, and Fonte, the AI engineering engine I invented at Culligan.">
 <meta property="og:url" content="https://fabriziodecicco.dev/">
 <meta property="og:image" content="https://fabriziodecicco.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
+<meta property="og:image:alt" content="I build what you don’t see. Fabrizio De Cicco, over a nautical chart with a mint current.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fabrizio De Cicco — IoT Infrastructure Architect & Lead Engineer">
-<meta name="twitter:description" content="10+ years building reliable cloud infrastructure for global IoT platforms — and multi-agent AI delivery tooling on Claude Code.">
-<meta name="twitter:image" content="https://fabriziodecicco.dev/assets/og.png">
 
-<link rel="preload" href="assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-
-<!-- Person JSON-LD -->
-<script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Person",
-  "name":"Fabrizio De Cicco",
-  "jobTitle":"IoT Infrastructure Architect & Lead Engineer",
-  "url":"https://fabriziodecicco.dev/",
-  "image":"https://fabriziodecicco.dev/assets/og.png",
-  "worksFor":{"@type":"Organization","name":"Culligan International"},
-  "address":{"@type":"PostalAddress","addressLocality":"Turin","addressCountry":"IT"},
-  "sameAs":["https://github.com/fabrideci","https://www.linkedin.com/in/fabriziodecicco"],
-  "knowsAbout":["Azure","Kubernetes","Terraform","Infrastructure as Code","SRE","Observability","IoT Platforms","CI/CD","AI-Assisted Software Delivery","Multi-Agent Systems","LLM Orchestration","Claude Code"] }
-</script>
-
-<!-- pre-paint theme + language: set attributes before first paint to avoid a flash -->
+<!-- before first paint: the language (the stored choice, else the browser's), and "rm", the still layout.
+     The markup starts still, so the page also reads without script; it is taken off unless reduced motion is asked for. -->
 <script>
-(function(){ try{ var t=localStorage.getItem('theme'); if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t); }catch(e){} })();
-(function(){ try{
-  var l=localStorage.getItem('lang');
-  if(l!=='en' && l!=='it'){ l=(navigator.language||'').toLowerCase().indexOf('it')===0 ? 'it' : 'en'; }
-  document.documentElement.setAttribute('lang', l);
-}catch(e){} })();
+(function () {
+  var d = document.documentElement, l;
+  try { l = localStorage.getItem("lang"); } catch (e) {}
+  if (l !== "en" && l !== "it") l = (navigator.language || "").toLowerCase().indexOf("it") === 0 ? "it" : "en";
+  d.lang = l;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.remove("rm");
+})();
 </script>
-<noscript><style>.terminal-lab,.fact .view,.preview,.studio-system .micro{display:none}</style></noscript>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- without script the interactive drawings and the language switch have nothing to show -->
+<noscript><style>.lang, .rings, .fw-more, .chan-tip, .clock { display: none; }</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "address": { "@type": "PostalAddress", "addressCountry": "IT", "addressLocality": "Turin" },
+  "image": "https://fabriziodecicco.dev/assets/og.png",
+  "jobTitle": "IoT Infrastructure Architect & Lead DevOps Engineer",
+  "knowsAbout": ["AI engineering", "Azure", "CI/CD", "Infrastructure as code", "IoT platforms", "Kubernetes", "Observability", "Release engineering", "Terraform", "Verification"],
+  "name": "Fabrizio De Cicco",
+  "sameAs": ["https://github.com/fabrideci", "https://www.linkedin.com/in/fabriziodecicco"],
+  "url": "https://fabriziodecicco.dev/",
+  "worksFor": { "@type": "Organization", "name": "Culligan International" }
+}
+</script>
 </head>
 <body>
-<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
-<div class="app">
-
+<header class="nav" id="nav">
   <div class="bar">
-    <a class="brand" href="#top">Fabrizio De Cicco</a>
-    <nav class="barnav" aria-label="Sections" data-i18n-aria="aria.sections">
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#principles" data-i18n="nav.principles">How I build</a>
-      <a href="#experience" data-i18n="nav.experience">About</a>
-      <a href="#lab" data-i18n="nav.lab">Lab</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <span class="spacer"></span>
-    <a class="barcta" href="assets/Fabrizio-De-Cicco-Resume.pdf" data-i18n="contact.resume">Résumé (PDF)</a>
-    <div class="seg" id="langSeg" role="group" aria-label="Language" data-i18n-aria="aria.lang">
-      <button data-lng="en" aria-pressed="true">EN</button>
-      <button data-lng="it" aria-pressed="false">IT</button>
-    </div>
-    <div class="seg" id="themeSeg" role="group" aria-label="Theme" data-i18n-aria="aria.theme">
-      <button data-thm="dark" aria-pressed="false" data-i18n="bar.dark">Dark</button>
-      <button data-thm="light" aria-pressed="true" data-i18n="bar.light">Light</button>
+    <a class="brand" href="#top" aria-label="Fabrizio De Cicco, home" data-i18n-aria="aria.brand">
+      <span class="mark" aria-hidden="true"><b>f</b><i>(</i>dc<i>)</i></span><span class="name">Fabrizio De Cicco</span>
+    </a>
+    <ul>
+      <li><a href="#fonte">Fonte</a></li>
+      <li><a href="#verification" data-i18n="nav.verification">Verification</a></li>
+      <li><a href="#principles" data-i18n="nav.practice">Practice</a></li>
+      <li><a href="#work" data-i18n="nav.career">Career</a></li>
+    </ul>
+    <div class="right">
+      <div class="lang" id="langSeg" role="group" aria-label="Language" data-i18n-aria="aria.lang">
+        <button type="button" data-lng="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-lng="it" aria-pressed="false" title="Italiano">IT</button>
+      </div>
+      <a class="btn solid" href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </div>
+  <div class="pn-bar" id="pn-bar">
+    <button type="button" class="pn-cur" id="pn-cur" aria-expanded="false" aria-controls="pn-list">
+      <b></b><span></span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="pn-list" id="pn-list" aria-label="Sections" data-i18n-aria="aria.sections">
+    <ol>
+      <li><a href="#fonte"><b>§ 01</b><span>Fonte</span></a></li>
+      <li><a href="#verification"><b>§ 02</b><span data-i18n="nav.verification">Verification</span></a></li>
+      <li><a href="#principles"><b>§ 03</b><span data-i18n="nav.practice">Practice</span></a></li>
+      <li><a href="#work"><b>§ 04</b><span data-i18n="nav.career">Career</span></a></li>
+      <li><a href="#contact"><b>§ 05</b><span data-i18n="nav.contact">Contact</span></a></li>
+    </ol>
+  </nav>
+</header>
 
-  <main id="main">
+<main id="top">
+  <!-- ================= HERO: the chart ================= -->
+  <section class="story" id="story" aria-label="Career story" data-i18n-aria="aria.story">
+    <div class="stage">
+      <canvas id="hero" aria-hidden="true"></canvas>
+      <div class="scrim"></div>
 
-    <!-- ===================================================================
-         1 · Hero — engineering practice, interactive system, production scale
-         =================================================================== -->
-    <header class="hero" id="top">
-      <div class="wrap">
-        <div class="studio-hero">
-          <div class="hero-copy">
-            <p class="eyebrow" data-i18n="studio.role">IoT Infrastructure Architect &amp; Lead Engineer</p>
-            <h1 class="name" data-i18n="studio.headline">Infrastructure,<br><em>by design.</em></h1>
-            <p class="value" data-i18n="studio.intro">I design cloud platforms for <strong>Culligan’s connected devices</strong>, and build the AI tools that help our engineers review, test and ship.</p>
-            <div class="cta">
-              <a class="btn primary" href="#work"><span data-i18n="studio.worklink">Explore the work</span><span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="assets/Fabrizio-De-Cicco-Resume.pdf" data-i18n="contact.resume">Résumé (PDF)</a>
-            </div>
-            <p class="support" data-i18n="studio.location">Fabrizio De Cicco · Turin, Italy · Open to remote</p>
-          </div>
-          <article class="studio-system" aria-labelledby="studio-system-h">
-            <div class="studio-system-heading"><h2 id="studio-system-h" data-i18n="studio.system">Engineering assistant</h2><span class="micro" data-i18n="studio.explore">Explore an agent</span></div>
-            <div class="studio-graph" id="studio-graph">
-              <svg class="studio-wires" viewBox="0 0 480 346" preserveAspectRatio="none" aria-hidden="true"><path d="M240 176 C240 118 76 118 76 60"/><path d="M240 176 L240 60"/><path d="M240 176 C240 118 404 118 404 60"/><path d="M240 176 C240 234 76 234 76 292"/><path d="M240 176 L240 292"/><path d="M240 176 C240 234 404 234 404 292"/></svg>
-              <button class="studio-node" data-studio-agent="code-review" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">01</span><span data-i18n="studio.review">Code review</span></button>
-              <button class="studio-node" data-studio-agent="qa" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">02</span><span>QA</span></button>
-              <button class="studio-node" data-studio-agent="release" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">03</span><span>Release</span></button>
-              <button class="studio-node studio-hub" data-studio-agent="orchestrator" aria-pressed="true" aria-controls="studio-detail"><span data-i18n="node.orchestrator.nm">Orchestrator</span><small data-i18n="studio.routes">Routes the work</small></button>
-              <button class="studio-node" data-studio-agent="infrastructure" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">04</span><span data-i18n="studio.infra">Infrastructure</span></button>
-              <button class="studio-node" data-studio-agent="reliability" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">05</span><span data-i18n="studio.reliability">Reliability</span></button>
-              <button class="studio-node" data-studio-agent="self-improvement" aria-pressed="false" aria-controls="studio-detail"><span class="node-index" aria-hidden="true">06</span><span data-i18n="studio.improve">Improvement</span></button>
-            </div>
-            <div class="studio-foundation"><span data-i18n="studio.skills">50 shared skills</span><span data-i18n="studio.mcp">Tool integrations via MCP</span></div>
-            <div class="studio-detail" id="studio-detail" aria-live="polite"><h3 data-i18n="node.orchestrator.nm">Orchestrator</h3><p data-i18n="studio.default">Receives a task, dispatches specialists and brings their findings together.</p></div>
-            <div class="studio-caption"><span data-i18n="studio.caption">From the published case study</span><a href="#work" data-i18n="studio.read">Read it ↗</a></div>
-          </article>
+      <div class="beats">
+        <div class="beat" data-b="0">
+          <span class="chip" data-i18n="b0.chip"><i></i>IoT Infrastructure Architect &amp; Lead DevOps Engineer · Turin</span>
+          <h1 data-i18n="b0.h">I build <span class="lt">what you don’t see.</span></h1>
+          <p class="lead" data-i18n="b0.lead">A live match on a screen. A container on the quay. Clean water at home and at work. For over ten years I’ve engineered the invisible streams that get them there. <b>Then I built the source.</b></p>
+          <div class="cta"><a class="btn solid" href="#fonte" data-i18n="b0.cta">Explore Fonte ↓</a><a class="btn ghost" href="assets/Fabrizio-De-Cicco-Resume.pdf" data-i18n="cta.resume">CV (PDF)</a></div>
         </div>
-        <div class="studio-proof">
-          <div><span class="proof-number" data-i18n="studio.production">50,000+</span><span class="proof-label" data-i18n="studio.devices">devices in production</span></div>
-          <p data-i18n="studio.responsibility">Architecture, reliability and engineering practice for <strong>Culligan's IoT platform.</strong></p>
-          <div class="proof-secondary"><p><strong>10+</strong><span data-i18n="studio.years">years in infrastructure</span></p><p><strong data-i18n="hero.v2">~300,000</strong><span data-i18n="studio.target">fleet scale target</span></p></div>
+        <div class="beat" data-b="1">
+          <span class="chip" data-i18n="b1.chip"><i></i>Station I · Deltatre · 2015–2022</span>
+          <div class="role" data-i18n="b1.role">Software Engineer → Support Supervisor</div>
+          <h2 data-i18n="b1.h">Every match, <span class="lt">live.</span></h2>
+          <p class="lead" data-i18n="b1.lead">Real-time sports platforms for broadcasters and leagues. I started there part-time, writing software and running live events, then moved into application support and ended up supervising its <b>12-person</b> team, across applications and infrastructure.</p>
         </div>
-      </div>
-    </header>
-
-    <!-- ===================================================================
-         2 · Case study — multi-agent engineering assistant
-         =================================================================== -->
-    <section class="section" id="work" aria-labelledby="work-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="work.eyebrow">01 / Selected work</span>
-        <h2 class="h" id="work-h" data-i18n="work.h">How a team works, built into its tools.</h2>
-        <p class="sub" data-i18n="work.sub">I designed and built a multi-agent engineering assistant for review, testing, release preparation and reliability. It is now used across the lead engineering team.</p>
-
-        <p class="layerlab" data-i18n="work.arch">Explore the architecture</p>
-        <div class="diagram">
-          <span class="sheetno" aria-hidden="true" data-i18n="work.sheetno">Engineering assistant / Architecture</span>
-          <p class="layerlab" data-i18n="work.lab.control">control</p>
-          <button class="node orch" data-id="orchestrator" aria-pressed="true">
-            <span class="nm" data-i18n="node.orchestrator.nm">Orchestrator</span>
-            <span class="ro" data-i18n="node.orchestrator.ro">routes work · plays the developer</span>
-          </button>
-
-          <p class="conn" data-i18n="work.conn1">↓ dispatches to specialists</p>
-
-          <p class="layerlab" data-i18n="work.lab.specialists">specialist agents</p>
-          <div class="agents">
-            <button class="node" data-id="code-review"><span class="nm" data-i18n="node.code-review.nm">Code Review</span><span class="ro" data-i18n="node.code-review.ro">PRs · standards</span></button>
-            <button class="node" data-id="qa"><span class="nm" data-i18n="node.qa.nm">QA</span><span class="ro" data-i18n="node.qa.ro">tests</span></button>
-            <button class="node" data-id="release"><span class="nm" data-i18n="node.release.nm">Release</span><span class="ro" data-i18n="node.release.ro">promotion</span></button>
-            <button class="node" data-id="infrastructure"><span class="nm" data-i18n="node.infrastructure.nm">Infrastructure</span><span class="ro" data-i18n="node.infrastructure.ro">IaC checks</span></button>
-            <button class="node" data-id="reliability"><span class="nm" data-i18n="node.reliability.nm">Reliability</span><span class="ro" data-i18n="node.reliability.ro">SLOs · incidents</span></button>
-            <button class="node" data-id="self-improvement"><span class="nm" data-i18n="node.self-improvement.nm">Self-improvement</span><span class="ro" data-i18n="node.self-improvement.ro">scheduled loop</span></button>
-          </div>
-
-          <p class="conn" data-i18n="work.conn2">↑ all built on a shared foundation</p>
-
-          <p class="layerlab" data-i18n="work.lab.shared">shared</p>
-          <button class="node skills" data-id="skills">
-            <span class="nm" data-i18n="node.skills.nm">Reusable skills layer</span>
-            <span class="ro" data-i18n="node.skills.ro">shared conventions · safety guardrails</span>
-          </button>
-
-          <p class="conn" data-i18n="work.conn3">↕ connected to the toolchain via MCP</p>
-
-          <p class="layerlab" data-i18n="work.lab.integ">integrations · MCP</p>
-          <div class="integ">
-            <span class="ichip" data-i18n="work.ichip1">Source &amp; PRs</span><span class="ichip" data-i18n="work.ichip2">Issues</span><span class="ichip" data-i18n="work.ichip3">CI/CD</span>
-            <span class="ichip" data-i18n="work.ichip4">Code quality</span><span class="ichip" data-i18n="work.ichip5">Observability</span><span class="ichip" data-i18n="work.ichip6">Chat</span>
-          </div>
-
-          <div class="titleblock">
-            <div class="tb"><span class="k" data-i18n="work.tb1k">project</span><span class="v">engineering-assistant</span></div>
-            <div class="tb"><span class="k" data-i18n="work.tb2k">role</span><span class="v" data-i18n="work.tb2v">design &amp; build</span></div>
-            <div class="tb"><span class="k" data-i18n="work.tb3k">built with</span><span class="v">Claude Code · MCP · TS</span></div>
-            <div class="tb"><span class="k" data-i18n="work.tb4k">scale</span><span class="v" data-i18n="work.tb4v">7 agents · 50 skills</span></div>
-            <div class="tb"><span class="k" data-i18n="work.tb5k">status</span><span class="v acc" data-i18n="work.tb5v">in daily use</span></div>
-          </div>
+        <div class="beat" data-b="2">
+          <span class="chip" data-i18n="b2.chip"><i></i>Station II · MSC · 2022–2023</span>
+          <div class="role">DevOps Engineer</div>
+          <h2 data-i18n="b2.h">Pipelines at <span class="lt">sea scale.</span></h2>
+          <p class="lead" data-i18n="b2.lead">CI/CD and automated provisioning for the world’s largest container shipping line: Azure DevOps pipelines, Ansible and Bicep, with <b>Datadog watching every stage</b>.</p>
         </div>
-
-        <div class="detail" id="detail" aria-live="polite"><div class="dname">Orchestrator</div><div class="drole">routes work · plays the developer</div><ul class="downs"><li>Receives a task, dispatches the right specialists, assembles their findings into one verdict.</li><li>Acts as the developer-in-the-loop across the whole workflow.</li></ul></div>
-        <p class="hintline" data-i18n="work.hintline">Each agent owns <b>one workflow</b> and carries only the context it needs — organised by workflow, not by role.</p>
-
-
-
-        <div class="story">
-          <div class="block">
-            <h4 data-i18n="work.problem.h">Problem</h4>
-            <p data-i18n="work.problem.p">Across a growing set of repositories, code review, QA, release coordination, and reliability monitoring were largely manual — slow to perform, hard to keep consistent, and a constant pull on senior engineers' time.</p>
-          </div>
-          <div class="block">
-            <h4 data-i18n="work.approach.h">Approach</h4>
-            <p data-i18n="work.approach.p">I designed and built a set of specialist AI agents in Claude Code, each owning a single workflow and sharing a common library of reusable skills. The orchestrator composes them into <b>dynamic workflows that fan work out in parallel and adversarially verify findings</b> before anything is surfaced. They integrate with the team's existing toolchain through MCP, sit behind <b>safety guardrails that gate anything destructive</b>, and the read-only ones run as <b>scheduled loops</b> that catch drift and post a summary — never acting unattended. The newest layer points the other way — hooks and skills that sharpen the <b>engineer's side of the loop</b>: reframing vague prompts at session start, surfacing blindspots before unfamiliar work, and quizzing the author on their own change before it ships.</p>
-            <div class="decisions">
-              <div class="dl" data-i18n="work.dl">four decisions that shaped it</div>
-              <ul>
-                <li data-i18n="work.dec1">Organise agents <b>by workflow, not by role</b> — so each carries only the context it needs.</li>
-                <li data-i18n="work.dec2">Push shared conventions into a <b>skills layer</b> — so knowledge isn't duplicated across agents.</li>
-                <li data-i18n="work.dec3">Make orchestration a <b>workflow, not a script</b> — fan out, verify, then synthesize.</li>
-                <li data-i18n="work.dec4">Tier model capability <b>by stage, like infrastructure</b> — cheap executors for mechanical work, a top-tier advisor consulted on demand, and security-critical stages pinned so no cost tier can downgrade them.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="block">
-            <h4 data-i18n="work.outcome.h">Outcome</h4>
-            <p data-i18n="work.outcome.p">Rolled out to the lead engineering team and in daily use — <b>seven agents sharing a 50-skill library</b>, behind guardrails that gate anything destructive. Review quality has visibly improved and developer feedback has been consistently positive; the next iteration adds the numbers I want to manage it by: <b>cycle time and defect leakage</b>.</p>
-          </div>
+        <div class="beat" data-b="3">
+          <span class="chip" data-i18n="b3.chip"><i></i>Station III · Culligan · 2023–now</span>
+          <div class="role">IoT Infrastructure Architect &amp; Lead DevOps Engineer</div>
+          <h2 data-i18n="b3.h">Water that <span class="lt">reports back.</span></h2>
+          <p class="lead" data-i18n="b3.lead">Architecture and reliability for Culligan’s global IoT platform. Dispensers, softeners, filtration systems: every product is a connected device, and every device a <b>stream of telemetry</b>. Azure, Terraform and AKS. I mentor the wider engineering team on the areas I own.</p>
         </div>
-
-        <details class="fanout tool-disclosure"><summary data-i18n="studio.fanout">Explore the fan-out model</summary>
-          <h3 class="subh" data-i18n="work.fanout.h">What parallel work changes</h3>
-          <p class="hintline" data-i18n="orch.model">Modeled as a two-phase workflow: fan out → adversarially verify.</p>
-          <div class="panel">
-            <div class="inhead">
-              <div class="field">
-                <label for="oc-n" data-i18n="orch.n">Subtasks</label>
-                <input id="oc-n" type="number" min="1" max="500" step="1" value="12">
-              </div>
-              <div class="field">
-                <label for="oc-t" data-i18n="orch.t">Seconds / agent</label>
-                <input id="oc-t" type="number" min="1" max="3600" step="1" value="40">
-              </div>
-              <div class="field">
-                <label for="oc-c" data-i18n="orch.c">Agents / stage</label>
-                <input id="oc-c" type="number" min="1" max="64" step="1" value="8">
-              </div>
-            </div>
-            <div class="budget">
-              <span class="lab" data-i18n="orch.best">Modeled speedup</span>
-              <span class="val" id="oc-speedup">8.0×</span>
-              <span class="of" data-i18n="orch.vs">vs running them one after another</span>
-            </div>
-            <div class="windows octhree" id="oc-rows"></div>
-            <p class="hintline" data-i18n="orch.hint">Equal task durations, separate capacity per stage and no coordination overhead. An illustrative model, not measured delivery time.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         3 · How I build — six positions
-         =================================================================== -->
-    <section class="section" id="principles" aria-labelledby="principles-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="sys.eyebrow">02 / Engineering practice</span>
-        <h2 class="h" id="principles-h" data-i18n="sys.h">How I build</h2>
-        <p class="sub" data-i18n="sys.sub">The decisions I come back to when building platforms and the teams behind them.</p>
-
-        <div class="grid-2 positions">
-          <details class="op"><summary><span class="tag" data-i18n="sys1.tag">platform baseline</span><span class="stance" data-i18n="sys1.stance">Ship identity, updates, and observability before a single feature.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys1.why">For connected products, the platform's job is to keep a fleet secure, updatable, and visible — not to ship features on day one. Device identity, over-the-air update, and end-to-end telemetry are the load-bearing walls; <b>bolt them on later and you're rebuilding the foundation under a live fleet.</b></p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys1.move">identity + OTA + telemetry pipeline, before product features.</span></div>
-          </div></details>
-
-          <details class="op"><summary><span class="tag" data-i18n="sys2.tag">standardization</span><span class="stance" data-i18n="sys2.stance">Pick the boring defaults before the team is big enough to argue.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys2.why">The cheapest time to standardize IaC modules, secret management, pipelines, and an SLO convention is at two repos, not twenty. Every week you wait, divergence compounds and migration turns political. <b>Standardization isn't bureaucracy — it's the paved road</b> that lets people stop reinventing plumbing.</p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys2.move">a Terraform module library + one pipeline template + one observability convention.</span></div>
-          </div></details>
-
-          <details class="op"><summary><span class="tag" data-i18n="sys3.tag">kubernetes</span><span class="stance" data-i18n="sys3.stance">Don't run Kubernetes until the problem is Kubernetes-shaped.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys3.why">AKS is right when you have many services, real scaling needs, and a team that can own the operational surface. For a handful of services it's a tax — managed container platforms ship the same outcome with a fraction of the ops. <b>Complexity should be earned by load, not adopted for the résumé.</b></p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys3.move">justify the cluster against service count and on-call capacity.</span></div>
-          </div></details>
-
-          <details class="op"><summary><span class="tag" data-i18n="sys5.tag">reliability vs cost</span><span class="stance" data-i18n="sys5.stance">An SLO is a budget — spend it, don't gold-plate.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys5.why">Chasing more nines than users actually feel just burns money and engineering time. Define the SLO from real user experience, then spend the error budget: ship faster while it's healthy, slow down and harden when it's not. <b>Reliability and cost aren't opposites — the error budget is the dial that trades them on purpose.</b></p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys5.move">set SLOs from user-felt signals, then let the budget drive pace.</span></div>
-          </div></details>
-
-          <details class="op"><summary><span class="tag" data-i18n="sys4.tag">AI in delivery</span><span class="stance" data-i18n="sys4.stance">Let agents propose; never let them push unattended.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys4.why">AI agents are a force-multiplier on review, QA, and release prep — but anything destructive stays behind a human gate and a guardrail. Compose them into <b>workflows that fan out and self-verify</b>, give them a shared skills layer so conventions don't drift, and run the read-only ones <b>on a schedule</b> so problems surface on their own. <b>The win is consistency and removed toil, not autonomy for its own sake.</b></p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys4.move">agents behind guardrails, gated on anything irreversible.</span></div>
-          </div></details>
-
-          <details class="op"><summary><span class="tag" data-i18n="sys6.tag">leadership</span><span class="stance" data-i18n="sys6.stance">If the team can't ship without me, I've failed.</span><span class="op-toggle" aria-hidden="true">+</span></summary><div class="op-body">
-            <p class="why" data-i18n="sys6.why">A lead who hoards context becomes the bottleneck: the team stalls whenever they're unavailable, and burnout follows. My job is to make myself progressively unnecessary — mentor, document, pave the road — <b>so the team moves faster than any one person could.</b></p>
-            <div class="move"><span class="ml" data-i18n="sys.movelab">first move</span><span data-i18n="sys6.move">write it down, hand it over, and stay off the critical path.</span></div>
-          </div></details>
+        <div class="beat" data-b="4">
+          <span class="chip src" data-i18n="b4.chip"><i></i>The source · built at Culligan</span>
+          <h2 data-i18n="b4.h">Then I built <span class="lt">the source.</span></h2>
+          <p class="lead" data-i18n="b4.lead"><b>Fonte</b> (Italian for <i>spring</i>) is the AI engineering engine I invented and now lead at Culligan. Its agents carry approved work to a verified change, and the checks decide how far each change goes on its own. <b>Autonomy is earned, not granted.</b></p>
+          <div class="cta"><a class="btn solid" href="#fonte" data-i18n="b4.cta">Read the Fonte story ↓</a></div>
         </div>
       </div>
-    </section>
 
-    <!-- ===================================================================
-         4 · Experience timeline
-         =================================================================== -->
-    <section class="section" id="experience" aria-labelledby="experience-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="exp.eyebrow">03 / Experience</span>
-        <h2 class="h" id="experience-h" data-i18n="exp.h">Where I've built things</h2>
+      <a class="skip" href="#fonte" data-i18n="hero.skip">Skip the chart →</a>
+      <div class="cue mono" id="cue" aria-hidden="true" data-i18n="hero.cue">Follow the current ↓</div>
+    </div>
+  </section>
 
-        <ul class="tl">
-          <!-- CULLIGAN -->
-          <li class="role">
-            <span class="badge">
-              <svg class="glyph drop" viewBox="0 0 48 48" aria-hidden="true">
-                <path class="body" d="M24 7 C24 7 33 20 33 29 a9 9 0 0 1 -18 0 C15 20 24 7 24 7 Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                <path class="body" d="M21 27 a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
-                <ellipse class="ripple" cx="24" cy="40" rx="8" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
-              </svg>
-            </span>
-            <div class="meta">
-              <h3 data-i18n="exp1.h">Infrastructure Architect <span>(prev. DevOps Engineer)</span></h3>
-              <span class="when" data-i18n="exp1.when">Jul 2023 — present</span>
+  <!-- ================= FONTE ================= -->
+  <section class="block depth" id="fonte">
+    <canvas class="bgc" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-k mono" data-i18n="sec.fonte"><b>§ 01</b> The source · built at Culligan <span class="tag w">Inventor &amp; product lead</span></div>
+        
+      </div>
+      <div class="fonte-head">
+        <h2 class="h2" data-i18n="fonte.h">Autonomy, earned <span class="lt">by proof.</span></h2>
+        <p class="intro" data-i18n="fonte.intro">Fonte is the AI engine I invented for Culligan’s engineering Centre of Excellence. Its agents take approved work and carry it to a verified change. People set the direction; the checks decide how far each change travels on its own. I build it, and I set its course. The proof belongs to the work, not to the model: Fonte is built to run on whichever one a team already uses.</p>
+      </div>
+
+      <div class="stats">
+        <div><b data-i18n="stat1.b">Verified.</b><span data-i18n="stat1.s">Every change proves itself before it moves.</span></div>
+        <div><b data-i18n="stat2.b">Specialised.</b><span data-i18n="stat2.s">The right agent for each kind of work.</span></div>
+        <div><b data-i18n="stat3.b">Proportionate.</b><span data-i18n="stat3.s">The riskier the change, the more people look at it.</span></div>
+        <div><b data-i18n="stat4.b">Reversible.</b><span data-i18n="stat4.s">Nothing ships that can’t be seen and undone.</span></div>
+      </div>
+
+      <div class="reach">
+        <div class="sec-k mono" data-i18n="reach.k">How a change earns its way</div>
+        <ol>
+          <li><div class="n">01</div><h4 data-i18n="reach1.h">Approved</h4><p data-i18n="reach1.p">A lead decides the work is worth doing.</p></li>
+          <li><div class="n">02</div><h4 data-i18n="reach2.h">Built in isolation</h4><p data-i18n="reach2.p">A specialist works in a sealed space.</p></li>
+          <li><div class="n">03</div><h4 data-i18n="reach3.h">Verified</h4><p data-i18n="reach3.p">Four gates, each built to catch a different kind of mistake.</p></li>
+          <li><div class="n">04</div><h4 data-i18n="reach4.h">Released by risk</h4><p data-i18n="reach4.p">It goes out one ring at a time. Where the proof covers its kind of mistake, it merges on its own; until then, a person approves it.</p></li>
+        </ol>
+        <p class="reach-close" data-i18n="reach.close">The effort goes into verification. Wherever a mistake can be caught and undone before it hurts, Fonte may act.</p>
+      </div>
+
+      <div class="rings" id="rings">
+        <div class="fw-vis">
+          <canvas id="tiers" aria-hidden="true"></canvas>
+        </div>
+        <div class="fw-side">
+          <div class="sec-k mono" data-i18n="fw.k">Autonomy is earned, not granted</div>
+          <h3 style="font-size:clamp(28px,3vw,40px);margin:12px 0 0" data-i18n="fw.h">How much Fonte may do on its own.</h3>
+          <p class="fw-lede" data-i18n="fw.lede">Each gate answers one question. A kind of work merges on its own once the question about its typical mistake is answered. Until then, Fonte works supervised; with no checks at all, a person leads.</p>
+          <div class="fw-proof">
+            <div class="when-k mono" id="when-k" data-i18n="fw.proof">Proof in place</div>
+            <div class="when" role="group" aria-labelledby="when-k">
+              <button type="button" aria-pressed="false" data-i18n="fw.b0">None<small>No checks yet</small></button>
+              <button type="button" aria-pressed="true" data-i18n="fw.b1">Rehearsal<small>Does it run?</small></button>
+              <button type="button" aria-pressed="false" data-i18n="fw.b2">Regression<small>Does what worked still work?</small></button>
+              <button type="button" aria-pressed="false" data-i18n="fw.b3">Shadow<small>Does real traffic agree?</small></button>
+              <button type="button" aria-pressed="false" data-i18n="fw.b4">Rings<small>Is it safe live?</small></button>
             </div>
-            <div class="meta"><span class="co">Culligan International</span><span class="tag-pill" data-i18n="exp1.pill">Milan · IoT · water</span></div>
-            <ul class="bul">
-              <li data-i18n="exp1.b1">Lead IoT infrastructure architecture &amp; reliability for the Culligan IoT Platform.</li>
-              <li data-i18n="exp1.b2">Own end-to-end infra design &amp; operations — scalability, security, cost.</li>
-              <li data-i18n="exp1.b3">Mentor the DevOps/SRE team; evolve CI/CD, IaC &amp; Datadog across global IoT.</li>
-            </ul>
-          </li>
+            <p class="fw-ask" id="fw-ask" aria-hidden="true"></p>
+          </div>
+          <ul class="fw-rows" aria-label="What Fonte may do with this much proof" data-i18n-aria="aria.rows">
+            <li><i class="dot"></i><span class="nm" data-i18n="fw.r0">Update a dependency<small class="mono">Routine</small><span class="mk">Typical mistake: doesn’t build, deploy or start. <b>Caught by Rehearsal.</b></span></span><span class="vd"></span></li>
+            <li><i class="dot"></i><span class="nm" data-i18n="fw.r1">Fix a bug inside one service<small class="mono">Routine</small><span class="mk">Typical mistake: breaks something that used to work. <b>Caught by Regression.</b></span></span><span class="vd"></span></li>
+            <li><i class="dot"></i><span class="nm" data-i18n="fw.r2">Change a shared interface<small class="mono">Owned areas</small><span class="mk">Typical mistake: breaks what depends on it. <b>Caught by Shadow.</b></span></span><span class="vd"></span></li>
+            <li><i class="dot"></i><span class="nm" data-i18n="fw.r3">Change shared infrastructure<small class="mono">The core</small><span class="mk">Typical mistake: does damage that only shows live. <b>Caught by Rings.</b></span></span><span class="vd"></span></li>
+          </ul>
+          <ul class="fw-key mono" aria-label="How to read the marks" data-i18n-aria="aria.key">
+            <li data-i18n="fw.key0"><i class="fmk" data-l="0"></i>A person leads</li>
+            <li data-i18n="fw.key1"><i class="fmk" data-l="1"></i>Supervised</li>
+            <li data-i18n="fw.key2"><i class="fmk" data-l="2"></i>Merges on proof</li>
+          </ul>
+          <p class="fw-sr" id="fw-live" aria-live="polite"></p>
+        </div>
+      </div>
 
-          <!-- MSC -->
-          <li class="role">
-            <span class="badge">
-              <svg class="glyph ship" viewBox="0 0 48 48" aria-hidden="true">
-                <g class="stack">
-                  <rect x="14" y="17" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                  <rect x="23" y="17" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                  <rect x="18.5" y="10" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                </g>
-                <path d="M10 24 H38 L34.5 31 H13.5 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <path class="wave" d="M6 37 q4 -3 8 0 t8 0 t8 0 t8 0" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
-              </svg>
-            </span>
-            <div class="meta">
-              <h3 data-i18n="exp2.h">DevOps Engineer</h3>
-              <span class="when" data-i18n="exp2.when">Mar 2022 — Jul 2023</span>
-            </div>
-            <div class="meta"><span class="co">MSC Mediterranean Shipping</span><span class="tag-pill" data-i18n="exp2.pill">Turin · containers · scale</span></div>
-            <ul class="bul">
-              <li data-i18n="exp2.b1">Built &amp; maintained scalable CI/CD pipelines on Azure DevOps (YAML).</li>
-              <li data-i18n="exp2.b2">Automated provisioning with Ansible, Bicep &amp; Rundeck — less manual config.</li>
-              <li data-i18n="exp2.b3">Stood up observability &amp; logging with Datadog for faster detection.</li>
-            </ul>
-          </li>
+      <p class="fw-more" data-i18n="fw.more">How the gates are built: <a href="#verification">§ 02 ↓</a></p>
 
-          <!-- DELTATRE -->
-          <li class="role">
-            <span class="badge">
-              <svg class="glyph ball" viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                <g class="seam">
-                  <polygon points="24,16 30,20.5 27.7,27.5 20.3,27.5 18,20.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                  <line x1="24" y1="16" x2="24" y2="8.5" stroke="currentColor" stroke-width="1.4"/>
-                  <line x1="30" y1="20.5" x2="36" y2="17" stroke="currentColor" stroke-width="1.4"/>
-                  <line x1="27.7" y1="27.5" x2="32" y2="34" stroke="currentColor" stroke-width="1.4"/>
-                  <line x1="20.3" y1="27.5" x2="16" y2="34" stroke="currentColor" stroke-width="1.4"/>
-                  <line x1="18" y1="20.5" x2="12" y2="17" stroke="currentColor" stroke-width="1.4"/>
-                </g>
-              </svg>
-            </span>
-            <div class="meta">
-              <h3 data-i18n="exp3.h">Support Supervisor <span>→ Software Engineer</span></h3>
-              <span class="when" data-i18n="exp3.when">Aug 2015 — Mar 2022</span>
-            </div>
-            <div class="meta"><span class="co">Deltatre</span><span class="tag-pill" data-i18n="exp3.pill">Turin · sports · real-time</span></div>
-            <ul class="bul">
-              <li data-i18n="exp3.b1">Supervised a <strong>12-person</strong> application support team.</li>
-              <li data-i18n="exp3.b2">Built backend &amp; web apps (C#, SQL, ASP.NET, Angular) — Agile / TDD.</li>
-              <li data-i18n="exp3.b3">Kept microservices highly available on Azure with Docker &amp; Kubernetes.</li>
-            </ul>
-          </li>
+      <div class="asks">
+        <div class="sec-k mono" data-i18n="asks.k">Where it goes next</div>
+        <ul>
+          <li><span class="mono" data-i18n="ask1.k">Beyond engineering</span><p data-i18n="ask1.p">Colleagues outside engineering ask questions in the tools they already use.</p></li>
+          <li><span class="mono" data-i18n="ask2.k">Beyond software</span><p data-i18n="ask2.p">The same rule for firmware, electrical and mechanical teams.</p></li>
+          <li><span class="mono" data-i18n="ask3.k">From the fleet</span><p data-i18n="ask3.p">Alerts and early warnings earn their way by the same rule. See just below.</p></li>
         </ul>
       </div>
-    </section>
 
-    <!-- ===================================================================
-         5 · The lab — artifacts + error-budget calculator
-         =================================================================== -->
-    <section class="section" id="lab" aria-labelledby="lab-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="lab.eyebrow">04 / The lab</span>
-        <h2 class="h" id="lab-h" data-i18n="lab.h">The lab</h2>
-        <p class="sub" data-i18n="lab.sub">Templates I actually use — de-identified and free to take — plus the number behind every "we need more nines" conversation.</p>
-
-        <h3 class="subh" id="artifacts" data-i18n="art.h">Engineering artifacts</h3>
-        <div class="flist" id="grid">
-          <div class="frow" data-id="adr">
-            <span class="fname" id="file-adr">adr-template.md</span>
-            <span class="fdesc" data-i18n="art.adr.p">a decision, its context, and the trade-offs — so future-you knows <em>why</em>.</span>
-            <span class="fact">
-              <button class="view" id="view-adr" aria-labelledby="view-adr file-adr" aria-controls="pv" data-i18n="art.view">View</button>
-              <a class="dl" id="download-adr" aria-labelledby="download-adr file-adr" href="lab/adr-template.md" download data-i18n="art.dl">Download</a>
-            </span>
+      <div class="fleet">
+        <div class="sec-k mono" data-i18n="fleet.k">The same rule, out in the field</div>
+        <div class="fleet-g">
+          <div>
+            <h3 data-i18n="fleet.h">The fleet speaks first.</h3>
+            <p data-i18n="fleet.p1">Every connected unit reports how it’s doing, and so does the platform behind it. Fonte is built to read across the whole fleet and every alert, not one unit at a time, so a problem may be spotted while it’s still a pattern. An alert arrives with a proposed fix. A dealer hears that a unit will need service before it stops, and turns up earlier and better informed.</p>
+            <p data-i18n="fleet.p2">The same rule holds here as for code: Fonte watches first, proposes next, and acts on its own only in small steps that can be undone, ring by ring. Anything that touches a unit on site stays with a person longest.</p>
+            <p class="fleet-note mono" data-i18n="fleet.note">Unit health and service signals only.</p>
           </div>
-          <div class="frow" data-id="slo">
-            <span class="fname" id="file-slo">slo-definition.md</span>
-            <span class="fdesc" data-i18n="art.slo.p">SLI, target, error budget, and the burn-rate alerts that back it.</span>
-            <span class="fact">
-              <button class="view" id="view-slo" aria-labelledby="view-slo file-slo" aria-controls="pv" data-i18n="art.view">View</button>
-              <a class="dl" id="download-slo" aria-labelledby="download-slo file-slo" href="lab/slo-definition.md" download data-i18n="art.dl">Download</a>
-            </span>
-          </div>
-          <div class="frow" data-id="incident">
-            <span class="fname" id="file-incident">incident-review.md</span>
-            <span class="fdesc" data-i18n="art.incident.p">blameless postmortem: timeline, impact, root cause, actions with owners.</span>
-            <span class="fact">
-              <button class="view" id="view-incident" aria-labelledby="view-incident file-incident" aria-controls="pv" data-i18n="art.view">View</button>
-              <a class="dl" id="download-incident" aria-labelledby="download-incident file-incident" href="lab/incident-review.md" download data-i18n="art.dl">Download</a>
-            </span>
-          </div>
-          <div class="frow" data-id="tf">
-            <span class="fname" id="file-tf">terraform-module-checklist.md</span>
-            <span class="fdesc" data-i18n="art.tf.p">the production-readiness gate before a module joins the paved road.</span>
-            <span class="fact">
-              <button class="view" id="view-tf" aria-labelledby="view-tf file-tf" aria-controls="pv" data-i18n="art.view">View</button>
-              <a class="dl" id="download-tf" aria-labelledby="download-tf file-tf" href="lab/terraform-module-checklist.md" download data-i18n="art.dl">Download</a>
-            </span>
-          </div>
-          <div class="frow" data-id="skill">
-            <span class="fname" id="file-skill">skill-template.md</span>
-            <span class="fdesc" data-i18n="art.skill.p">a Claude Code skill scaffold — trigger description, progressive disclosure, guardrails.</span>
-            <span class="fact">
-              <button class="view" id="view-skill" aria-labelledby="view-skill file-skill" aria-controls="pv" data-i18n="art.view">View</button>
-              <a class="dl" id="download-skill" aria-labelledby="download-skill file-skill" href="lab/skill-template.md" download data-i18n="art.dl">Download</a>
-            </span>
-          </div>
-        </div>
-        <p class="hintline" data-i18n="art.sub">Each is a real <code>.md</code> in the <a href="https://github.com/fabrideci/fabrideci.github.io/tree/main/lab">/lab</a> folder of this site's repo.</p>
-
-        <div class="preview">
-          <div class="ph">
-            <span class="dots"><i class="d r"></i><i class="d y"></i><i class="d g"></i></span>
-            <span class="fn" id="fn">adr-template.md</span>
-            <span class="pmeta" data-i18n="art.pmeta">markdown · template</span>
-          </div>
-          <p class="sr-only" id="preview-status" role="status"></p>
-          <pre id="pv" tabindex="0" aria-describedby="fn" aria-label="Artifact preview" data-i18n-aria="aria.preview"></pre>
-        </div>
-
-        <h3 class="subh" data-i18n="lab.calc.h">Error-budget calculator</h3>
-        <p class="hintline" data-i18n="lab.calcsub">Pick an availability target and see how much downtime it actually buys you.</p>
-        <div class="panel">
-          <div class="inhead">
-            <div class="field">
-              <label for="num" data-i18n="lab.targetslo">Target SLO</label>
-              <input id="num" type="number" min="0" max="100" step="0.001" value="99.9"><span class="pct">%</span>
-            </div>
-            <div class="field" style="flex:1; min-width:200px">
-              <label id="presets-label" data-i18n="lab.commontargets">Common targets</label>
-              <div class="presets" id="presets" role="group" aria-labelledby="presets-label">
-                <button data-v="99">99%</button>
-                <button data-v="99.9">99.9%</button>
-                <button data-v="99.95">99.95%</button>
-                <button data-v="99.99">99.99%</button>
-                <button data-v="99.999">99.999%</button>
-              </div>
-            </div>
-          </div>
-          <input id="range" class="range" type="range" min="0" max="100" step="0.001" value="99.9" aria-label="SLO target slider" data-i18n-aria="aria.slider">
-
-          <div class="budget">
-            <span class="lab" data-i18n="lab.budgetlab">Error budget</span>
-            <span class="val" id="budget">0.100%</span>
-            <span class="of" data-i18n="lab.budgetof">of the time you're allowed to be down</span>
-          </div>
-
-          <div class="windows" id="windows">
-            <div class="wcard"><div class="wt">per day</div><div class="wv">1.44 min</div></div>
-            <div class="wcard"><div class="wt">per week</div><div class="wv">10.1 min</div></div>
-            <div class="wcard mo"><div class="wt">per month</div><div class="wv">43.2 min</div></div>
-            <div class="wcard"><div class="wt">per quarter</div><div class="wv">2.16 h</div></div>
-            <div class="wcard"><div class="wt">per year</div><div class="wv">8.76 h</div></div>
-          </div>
-        </div>
-
-        <details class="terminal-lab tool-disclosure"><summary data-i18n="studio.terminal">Explore the command-line lab</summary>
-        <div class="term" id="term">
-          <div class="thead">
-            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
-            <span class="ttitle">fabrizio / command-line lab</span>
-            <span class="tstatus"><span class="d"></span><span data-i18n="term.connected">interactive lab</span></span>
-          </div>
-          <div class="tbody">
-            <div id="stream" role="log" aria-live="polite" aria-relevant="additions" aria-label="Terminal output" data-i18n-aria="aria.stream"></div>
-            <div class="inrow" id="inrow" hidden>
-              <span class="pr">$</span>
-              <input id="cin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command — type help" data-i18n-aria="aria.cin" placeholder="type a command…">
-            </div>
-          </div>
-        </div>
-        <div class="hintbar" id="hints" hidden>
-          <button class="cmdchip" data-c="help">help</button>
-          <button class="cmdchip" data-c="work">work</button>
-          <button class="cmdchip" data-c="topology">topology</button>
-          <button class="cmdchip" data-c="slo 99.9">slo 99.9</button>
-          <button class="cmdchip" data-c="contact">contact</button>
-        </div>
-
-        </details>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         6 · Skills & certifications
-         =================================================================== -->
-    <section class="section" id="skills" aria-labelledby="skills-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="skills.eyebrow">05 / Capabilities</span>
-        <h2 class="h" id="skills-h" data-i18n="skills.h">Skills &amp; certifications</h2>
-        <div class="skmatrix">
-          <div class="skrow"><h3 data-i18n="skills.c1">Cloud &amp; containers</h3><p>Azure · AKS · Container Apps · Kubernetes · Docker · Helm</p></div>
-          <div class="skrow"><h3 data-i18n="skills.c2">IoT &amp; messaging</h3><p>IoT Hub · Event Hub · MQTT · CoAP · LWM2M · device identity · OTA</p></div>
-          <div class="skrow"><h3 data-i18n="skills.c3">IaC &amp; CI/CD</h3><p>Terraform · Terragrunt · Bicep · Ansible · Azure DevOps · YAML pipelines</p></div>
-          <div class="skrow"><h3 data-i18n="skills.c4">Observability &amp; SRE</h3><p>Datadog · Grafana · Prometheus · SLOs · error budgets · incident response</p></div>
-          <div class="skrow"><h3 data-i18n="skills.c5">AI-assisted delivery</h3><p>Claude Code · MCP · multi-agent orchestration · model tiering · TypeScript</p></div>
-          <div class="skrow" id="certs"><h3 data-i18n="skills.certs">Certifications</h3><p><b>CKA</b> Certified Kubernetes Administrator (2022) · <b>LFCS</b> Linux Foundation Certified Sysadmin (2023) · <b>AZ-104</b> Azure Administrator (2023) · <b>AZ-400</b> DevOps Solutions (2023)</p></div>
+          <ol class="fleet-steps" aria-label="How Fonte earns its way with the fleet" data-i18n-aria="aria.fleet">
+            <li style="--i:0"><i class="fmk" data-l="0"></i><div><b data-i18n="fleet1.b">Watch</b><span data-i18n="fleet1.s">Fonte reads the signals and says what it sees. People decide and act.</span></div></li>
+            <li style="--i:1"><i class="fmk" data-l="1"></i><div><b data-i18n="fleet2.b">Propose</b><span data-i18n="fleet2.s">An alert arrives with a likely cause and a proposed fix. A person approves it.</span></div></li>
+            <li style="--i:2"><i class="fmk" data-l="2"></i><div><b data-i18n="fleet3.b">Act<small class="mono">Small, reversible</small></b><span data-i18n="fleet3.s">Only steps that can be undone, one ring at a time, once the proof is in place.</span></div></li>
+          </ol>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===================================================================
-         7 · Contact
-         =================================================================== -->
-    <section class="section contact" id="contact" aria-labelledby="contact-h">
-      <div class="wrap">
-        <span class="eyebrow" data-i18n="contact.eyebrow">06 / Get in touch</span>
-        <h2 class="h" id="contact-h" data-i18n="contact.h">Let's build something reliable.</h2>
-        <p class="lead" data-i18n="contact.lead">Architecture, platform reliability, or AI-assisted delivery — if any of that is on your plate, I'm happy to talk.</p>
-        <div class="links">
-          <a class="btn primary" href="mailto:fabri.deci@gmail.com" data-i18n="contact.email">Email</a>
-          <a class="btn" href="https://github.com/fabrideci">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/fabriziodecicco">LinkedIn</a>
-          <a class="btn" href="assets/Fabrizio-De-Cicco-Resume.pdf" data-i18n="contact.resume">Résumé (PDF)</a>
+  <!-- ================= VERIFICATION ================= -->
+  <section class="block depth" id="verification">
+    <canvas class="bgc" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-k mono" data-i18n="sec.verification"><b>§ 02</b> Verification</div></div>
+      <div class="fonte-head">
+        <h2 class="h2" data-i18n="ver.h">Four gates. <span class="lt">Each opens on proof.</span></h2>
+        <div class="chan-intro">
+          <p class="intro" data-i18n="ver.intro1">I run releases for the platform. Every change travels one channel, one environment at a time, never skipping a step, and the gates stand along it. They were built for people shipping software. They are also what lets Fonte act.</p>
+          <p class="intro" data-i18n="ver.intro2">Before each promotion, agents report what’s ready, what’s blocking and what to watch. People sign off.</p>
         </div>
-        <div class="loc" data-i18n="contact.loc">based in <b>Turin, Italy</b> · open to remote</div>
       </div>
-    </section>
+      <div class="chan" id="chan">
+        <div class="chan-vis"><canvas id="chan-cv" aria-hidden="true"></canvas></div>
+        <i class="chan-back" id="chan-back" aria-hidden="true"></i>
+        <p class="chan-tip mono" data-i18n="chan.hint" aria-hidden="true">Tap or hover over a gate to open it.</p>
+        <ol aria-label="The release channel, its gates and its weather marks" data-i18n-aria="aria.chan">
+          <li><span class="chan-lbl" data-i18n="chan.lbl">The channel</span></li>
+          <li><button type="button" aria-pressed="false" data-i18n="fw.s1">Rehearsal</button><p data-i18n="chan.p1">A simulated fleet, every device type, always on, outside production. A team effort; I own the ground it runs on.</p></li>
+          <li><button type="button" aria-pressed="false" data-i18n="fw.s2">Regression</button><p data-i18n="chan.p2">Automated checks from dashboard to device and back. A change that would break the conversation with a device stops at the gate.</p></li>
+          <li><button type="button" aria-pressed="false" data-i18n="fw.s3">Shadow</button><p data-i18n="chan.p3">Each release candidate listens to real device traffic in an isolated copy, with every side effect switched off.</p></li>
+          <li><button type="button" aria-pressed="false" data-i18n="fw.s4">Rings</button><p data-i18n="chan.p4">A small ring first, then a wider one, then everyone. Backends and frontends go out together, and come back together.</p></li>
+          <li class="chan-wx"><button type="button" aria-pressed="false" aria-describedby="chan-beyond" data-i18n="chan.wx1">High water</button><button type="button" aria-pressed="false" aria-describedby="chan-beyond" data-i18n="chan.wx2">Rough weather</button></li>
+        </ol>
+        <p class="chan-cap" id="chan-cap" aria-live="polite"><span class="mono" data-i18n="chan.hint">Tap or hover over a gate to open it.</span></p>
+        <p class="chan-beyond" id="chan-beyond" data-i18n="chan.beyond">Beyond the gates, I look for the breaking point on purpose and stage failures from a script, with a proven way back. On the simulated fleet, never in production.</p>
+      </div>
+      <p class="reach-close" id="chan-close" data-i18n="chan.close">Each gate that opens moves one more kind of change from “supervised” to “merges on proof”.</p>
+    </div>
+  </section>
 
-  </main>
+  <!-- ================= PRINCIPLES ================= -->
+  <section class="block depth" id="principles">
+    <canvas class="bgc" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-k mono" data-i18n="sec.practice"><b>§ 03</b> Practice</div></div>
+      <h2 class="h2" data-i18n="prin.h">Most of my work is <span class="lt">other people’s work going well.</span></h2>
+      <div class="principles">
+        <div><span class="mono" style="color:var(--copper)">01</span><h3 data-i18n="prin1.h">Make the right way the easy way.</h3><p data-i18n="prin1.p">Shared modules, templates and skills, so a team starts from something that already passes review.</p></div>
+        <div><span class="mono" style="color:var(--copper)">02</span><h3 data-i18n="prin2.h">Write the decision down.</h3><p data-i18n="prin2.p">Why we chose it, what we ruled out and when to revisit, kept next to the code, so someone else can run it without asking me.</p></div>
+        <div><span class="mono" style="color:var(--copper)">03</span><h3 data-i18n="prin3.h">Get teams talking.</h3><p data-i18n="prin3.p">Reviews, sessions, guides and pairing on the areas I own. Where communication works, things get done better and faster.</p></div>
+        <div><span class="mono" style="color:var(--copper)">04</span><h3 data-i18n="prin4.h">Only page for what matters.</h3><p data-i18n="prin4.p">No alert unless someone can act on it, every alert says how, and nobody is woken for something that can wait.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- ===================================================================
-       8 · Colophon
-       =================================================================== -->
-  <footer class="status wrap">
-    <span>© 2026 Fabrizio De Cicco</span>
-    <span data-i18n="studio.footer">Architecture · Reliability · Engineering tools</span>
-    <a href="https://github.com/fabrideci/fabrideci.github.io" data-i18n="studio.source">Source ↗</a>
-  </footer>
+  <!-- ================= WORK ================= -->
+  <section class="block depth" id="work">
+    <canvas class="bgc" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-k mono" data-i18n="sec.career"><b>§ 04</b> Career</div></div>
+      <div class="fonte-head">
+        <h2 class="h2" data-i18n="work.h">Three platforms <span class="lt">before</span> Fonte.</h2>
+        <p class="intro" data-i18n="work.intro">Three employers, three platforms, in the same order as the chart at the top of this page. Each one left a rule that Fonte now runs on.</p>
+      </div>
+      <div class="work-flow">
+        <i class="work-chan" aria-hidden="true"></i>
+        <ol class="work-list" aria-label="Career chapters, oldest first" data-i18n-aria="aria.work">
+          <li class="chap">
+            <span class="chap-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><rect x="4" y="11" width="48" height="29" rx="3"/><g class="q"><path d="M28 17v17"/><circle cx="28" cy="25.5" r="4.5"/><path d="M6 48h44"/></g><rect class="f" x="8" y="15" width="13" height="4"/><circle class="f" cx="47" cy="17" r="1.6"/><path d="M6 48h26" stroke-width="2.2"/><circle class="f" cx="32" cy="48" r="2.6"/></svg></span>
+            <div class="chap-head"><span class="chap-k mono" data-i18n="chap1.k"><b>I</b> · Aug 2015 – Mar 2022</span><h3>Deltatre</h3><p class="chap-role" data-i18n="chap1.role">Software Engineer and Event Operator, part-time (2015–2018) · Application Support Analyst (2018–2020) · Application Support Supervisor (2020–2022)</p><span class="chap-place mono" data-i18n="chap1.place">Turin</span></div>
+            <dl>
+              <div><dt class="mono" data-i18n="chap.dt1">The problem</dt><dd data-i18n="chap1.d1">Live sports platforms run in real time. When something breaks, it breaks during the match.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt2">What I did</dt><dd data-i18n="chap1.d2">Built backend and web applications for the FIFA World Cup and UEFA competitions, and ran live events, part-time, while finishing my studies. Then joined application support full-time as the escalation point for platforms such as the NFL’s, on microservices running on Azure and Kubernetes. From 2020, supervised the 12-person support team, across the applications and the infrastructure under them.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt3">What changed</dt><dd data-i18n="chap1.d3">I learned those platforms from both sides: building them, and answering for them live. I still design for the person who takes the call.</dd></div>
+            </dl>
+            <p class="chap-lesson" data-i18n="chap1.lesson"><span class="mono">Carried into Fonte</span>Support is where you learn what really breaks.</p>
+          </li>
+          <li class="chap">
+            <span class="chap-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M5 30h11v9H5zM5 39h11v9H5zM16 12h11v9H16zM16 21h11v9H16zM16 30h11v9H16zM16 39h11v9H16zM27 21h11v9H27zM27 30h11v9H27zM27 39h11v9H27zM38 39h11v9H38z"/><path class="q" d="M2 48h52M16 12l4-3h11l-4 3M31 9v9l-4 3M38 21l4-3v18M49 39l4-3v9l-4 3"/></svg></span>
+            <div class="chap-head"><span class="chap-k mono" data-i18n="chap2.k"><b>II</b> · Mar 2022 – Jul 2023</span><h3>MSC</h3><p class="chap-role">DevOps Engineer</p><span class="chap-place mono" data-i18n="chap2.place">Mediterranean Shipping Company · Turin</span></div>
+            <dl>
+              <div><dt class="mono" data-i18n="chap.dt1">The problem</dt><dd data-i18n="chap2.d1">Too much was configured by hand, and faults took too long to show themselves.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt2">What I did</dt><dd data-i18n="chap2.d2">Built and maintained the CI/CD pipelines on Azure DevOps, automated provisioning with Ansible, Bicep and Rundeck, stood up observability and logging with Datadog, and championed the move to serverless on Azure.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt3">What changed</dt><dd data-i18n="chap2.d3">Less manual configuration, and problems detected sooner.</dd></div>
+            </dl>
+            <p class="chap-lesson" data-i18n="chap2.lesson"><span class="mono">Carried into Fonte</span>You can’t prove what you can’t see.</p>
+          </li>
+          <li class="chap">
+            <span class="chap-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><rect x="18" y="4" width="20" height="46" rx="3"/><rect x="21" y="12" width="14" height="16" rx="2"/><path d="M26.5 12h3v2.2h-3zM20 31h16M20 50v2h4v-2M32 50v2h4v-2"/><circle cx="28" cy="8" r="1.5"/><rect class="q" x="25" y="35" width="6" height="11" rx="3" stroke-dasharray="2.4 2"/></svg></span>
+            <div class="chap-head"><span class="chap-k mono" data-i18n="chap3.k"><b>III</b> · Jul 2023 – now</span><h3>Culligan</h3><p class="chap-role" data-i18n="chap3.role">DevOps Engineer (2023–2025) · IoT Infrastructure Architect &amp; Lead DevOps Engineer (since Oct 2025)</p><span class="chap-place mono" data-i18n="chap3.place">Culligan International · Milan office, fully remote</span></div>
+            <dl>
+              <div><dt class="mono" data-i18n="chap.dt1">The problem</dt><dd data-i18n="chap3.d1">A global platform of connected water products has to scale, stay secure and stay affordable while it keeps shipping.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt2">What I did</dt><dd data-i18n="chap3.d2">I lead the IoT infrastructure architecture and its reliability, own infrastructure design and operations, run the platform’s releases, mentor the wider engineering team on the areas I own, and build Fonte.</dd></div>
+              <div><dt class="mono" data-i18n="chap.dt3">What changed</dt><dd data-i18n="chap3.d3">Every change now travels one release channel, gate by gate. How it works is in <a href="#verification">§ 02 ↑</a></dd></div>
+            </dl>
+            <p class="chap-lesson" data-i18n="chap3.lesson"><span class="mono">Carried into Fonte</span>Trust is earned release by release.</p>
+          </li>
+        </ol>
+        <p class="work-end"><span class="chap-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M28 40V13M28 13c-7 0-11 6-11 16M28 13c7 0 11 6 11 16"/><path class="q" d="M28 19c-4 0-6 4-6 10M28 19c4 0 6 4 6 10"/><path d="M8 36h40l-5 9H13zM21 50h14M28 45v5"/></svg></span><span data-i18n="work.end">All three flow into <b>Fonte</b>, the engine I build at Culligan. <a href="#fonte">§ 01 ↑</a></span></p>
+      </div>
+    </div>
+  </section>
 
-</div>
-<script src="main.js" defer></script>
+  <!-- ================= CONTACT: the mouth ================= -->
+  <section class="block depth contact" id="contact">
+    <canvas class="bgc" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-k mono" data-i18n="sec.contact"><b>§ 05</b> Contact</div></div>
+      <h2 class="big" data-i18n="contact.h">Let’s <span class="lt">talk.</span></h2>
+      <div class="about">
+        <div>
+          <p class="intro" data-i18n="contact.intro">I’m Fabrizio, IoT Infrastructure Architect &amp; Lead DevOps Engineer at Culligan, working remotely from near Turin. I look after the infrastructure and releases of its connected-water IoT platform, and I built Fonte, the engine that helps its engineers ship.</p>
+          <p class="note mono"><span data-i18n="contact.langs">Italian &amp; English</span><span class="clock" id="clock">Turin · <time></time> CET</span></p>
+          <div class="links">
+            <a class="btn solid" href="mailto:fabri.deci@gmail.com">fabri.deci@gmail.com</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/fabriziodecicco">LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/fabrideci">GitHub</a>
+            <a class="btn ghost" href="assets/Fabrizio-De-Cicco-Resume.pdf" data-i18n="cta.resume">CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mouth" id="mouth" aria-hidden="true"><span class="mono" data-i18n="contact.end">End of chart</span></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="legal" data-i18n="foot.legal">© 2026 Fabrizio De Cicco · Views my own. Fonte is an internal Culligan tool.</p>
+  </div>
+</footer>
+
+<canvas id="margin" aria-hidden="true"></canvas>
+<script src="main.js"></script>
 </body>
 </html>

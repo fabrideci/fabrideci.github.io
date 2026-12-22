@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fabrizio De Cicco">
-  <rect width="64" height="64" rx="5" fill="#f5f4ef"/>
-  <text x="18" y="47" font-family="Georgia,serif" font-size="48" font-style="italic" fill="#305a37">f</text>
-  <circle cx="44" cy="45" r="3" fill="#305a37"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "f(" monogram, drawn as strokes so it needs no font. Its own dark tile keeps it legible on light browser chrome. -->
+  <rect width="64" height="64" rx="13" fill="#0b1210"/>
+  <g fill="none" stroke-linecap="butt">
+    <path d="M39 15.5h-4.5a9 9 0 0 0-9 9V52" stroke="#e8e1d3" stroke-width="9"/>
+    <path d="M12 31h25" stroke="#e8e1d3" stroke-width="7.5"/>
+    <path d="M54.5 9.5Q41 32 54.5 54.5" stroke="#d19a45" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>
