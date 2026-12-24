@@ -254,10 +254,10 @@
           <li><button type="button" aria-pressed="false" data-i18n="fw.s2">Regression</button><p data-i18n="chan.p2">Automated checks from dashboard to device and back. A change that would break the conversation with a device stops at the gate.</p></li>
           <li><button type="button" aria-pressed="false" data-i18n="fw.s3">Shadow</button><p data-i18n="chan.p3">Each release candidate listens to real device traffic in an isolated copy, with every side effect switched off.</p></li>
           <li><button type="button" aria-pressed="false" data-i18n="fw.s4">Rings</button><p data-i18n="chan.p4">A small ring first, then a wider one, then everyone. Backends and frontends go out together, and come back together.</p></li>
-          <li class="chan-wx"><button type="button" aria-pressed="false" aria-describedby="chan-beyond" data-i18n="chan.wx1">High water</button><button type="button" aria-pressed="false" aria-describedby="chan-beyond" data-i18n="chan.wx2">Rough weather</button></li>
+          <li><button type="button" aria-pressed="false" data-i18n="chan.wx1">High water</button><p data-i18n="chan.p5">I raise the load on the simulated fleet until something gives. Better to find the breaking point there than in production.</p></li>
+          <li><button type="button" aria-pressed="false" data-i18n="chan.wx2">Rough weather</button><p data-i18n="chan.p6">Failures staged on purpose, on the simulated fleet, to see how the platform recovers. None starts without a proven way back.</p></li>
         </ol>
         <p class="chan-cap" id="chan-cap" aria-live="polite"><span class="mono" data-i18n="chan.hint">Tap or hover over a gate to open it.</span></p>
-        <p class="chan-beyond" id="chan-beyond" data-i18n="chan.beyond">Beyond the gates, I look for the breaking point on purpose and stage failures from a script, with a proven way back. On the simulated fleet, never in production.</p>
       </div>
       <p class="reach-close" id="chan-close" data-i18n="chan.close">Each gate that opens moves one more kind of change from “supervised” to “merges on proof”.</p>
     </div>
