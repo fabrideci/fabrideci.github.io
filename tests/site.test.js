@@ -25,6 +25,14 @@ test('no Italian string is left without a use', () => {
   assert.deepEqual(Object.keys(IT).filter(k => !keys.has(k) && !derived.test(k) && !rest.includes(`"${k}"`)), []);
 });
 
+test('every gate and weather mark on the channel opens a note of its own', () => {
+  const list = html.slice(html.indexOf('id="chan"')).match(/<ol[\s\S]*?<\/ol>/)[0];
+  const items = all(/<li>([\s\S]*?)<\/li>/g, list).filter(li => li.includes('<button'));
+  assert.equal(items.length, 6);
+  assert.deepEqual(items.filter(li => !/^<button[^>]*>[^<]+<\/button><p data-i18n="[^"]+">[^<]+<\/p>$/.test(li)), []);
+  assert.equal(all(/(<button)/g, list).length, items.length);
+});
+
 test('in-page links land on a section', () => {
   const ids = new Set(all(/\sid="([^"]+)"/g, html));
   const links = [...all(/href="#([^"]*)"/g, html), ...all(/href='#([^']*)'/g, script)];

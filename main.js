@@ -100,9 +100,10 @@ const IT = {
   "chan.p2": "Controlli automatici dalla dashboard al dispositivo e ritorno. Se una modifica interrompe la comunicazione con un dispositivo, si ferma al gate.",
   "chan.p3": "Ogni release candidate riceve il traffico reale dei dispositivi in una copia isolata, con tutti gli effetti collaterali disattivati.",
   "chan.p4": "Prima un ring ristretto, poi uno più ampio, poi tutti. Backend e frontend escono insieme, e insieme tornano indietro.",
+  "chan.p5": "Alzo il carico sulla flotta simulata finché qualcosa cede. Il punto di rottura preferisco trovarlo lì, non in produzione.",
+  "chan.p6": "Guasti provocati di proposito sulla flotta simulata, per vedere come la piattaforma si riprende. Si comincia solo con un rollback già collaudato.",
   "chan.wx1": "Acqua alta", "chan.wx2": "Burrasca",
   "chan.hint": "Tocca un gate o passaci sopra per aprirlo.",
-  "chan.beyond": "Oltre i gate cerco apposta il punto di rottura e provoco guasti pianificati, sempre con un rollback già collaudato. Sulla flotta simulata, mai in produzione.",
   "chan.close": "A ogni gate che si apre, un tipo di modifica in più passa da «sotto supervisione» a «merge in autonomia».",
 
   // § 03 Metodo
@@ -1662,8 +1663,7 @@ fwRender(true);
 // An item opens on hover, focus or tap and stays open; each open gate raises the water beyond it by one sounding line.
 const chEl = $("#chan"), chVis = chEl.querySelector(".chan-vis"), ccv = $("#chan-cv"), cc = ccv.getContext("2d"), chOl = chEl.querySelector("ol");
 const chCap = $("#chan-cap"), chBack = $("#chan-back"), chSec = $("#verification"), chClose = $("#chan-close");
-// the first entry only labels the source; the two marks share one line of text, kept outside the list
-const chBeyond = $("#chan-beyond");
+// the first entry only labels the source; every other one carries its own note
 const CH_IT = $$("#chan ol :is(button, .chan-lbl)").map(b => { const li = b.closest("li"), p = li.querySelector("p"); return { li, b, get name() { return b.textContent; }, get text() { return p ? p.textContent : ""; } }; });
 const CH_N = 80;
 // t: place along the channel; off: distance from its centre line; g: sprung swing; e: eased level
@@ -1678,10 +1678,8 @@ function chLayout() {
   const v = reduce || innerWidth < 861;
   if (v !== CH.vert) { CH.vert = v; chEl.classList.toggle("ch-v", v); chEl.classList.toggle("ch-h", !v); CH_IT.forEach(it => { it.b.style.left = it.b.style.top = ""; it.b.classList.remove("ctr"); }); }
   if (v) {
-    CH.ox = 12; CH.pad = 0; CH.w = 84; CH.h = chBeyond.offsetTop + chBeyond.offsetHeight - chOl.offsetTop; CH.L = CH.h; CH.A = 5; CH.B = 12; CH.c = 30; CH.fl = .35;
+    CH.ox = 12; CH.pad = 0; CH.w = 84; CH.h = chOl.offsetHeight; CH.L = CH.h; CH.A = 5; CH.B = 12; CH.c = 30; CH.fl = .35;
     CH_IT.forEach((it, i) => { CH.t[i] = (it.b.offsetTop - chOl.offsetTop + it.b.offsetHeight / 2) / CH.L; CH.off[i] = i > 4 ? 34 : 0; });
-    // both marks hang beside their shared line, one under the other
-    CH.t[6] = CH.t[5] + 54 / CH.L;
   } else {
     CH.ox = 0; CH.pad = 28; CH.w = chEl.clientWidth; CH.h = 300; CH.L = CH.w; CH.A = 27; CH.B = 21; CH.c = 165; CH.fl = 1.7;
     CH.t = [.02, .2, .4, .6, .8, .3, .63]; CH.off = [0, 0, 0, 0, 0, -92, 76];
@@ -1841,9 +1839,8 @@ function chSay(i, first) {
 function chOpen(i) {
   if (!i) return;
   if (!CH.open[i]) { CH.open[i] = true; CH_IT[i].b.setAttribute("aria-pressed", "true"); }
-  // a mark lights the shared line instead of taking the caption
-  if (i > 4) CH.pulse[i - 5] = 1; else chSay(i);
-  chBeyond.classList.toggle("on", i > 4);
+  if (i > 4) CH.pulse[i - 5] = 1; // a mark also stirs the water beside it
+  chSay(i);
   chKick();
 }
 function chHit(e) {

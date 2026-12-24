@@ -326,8 +326,7 @@ section.block { position: relative; padding: clamp(80px, 11vw, 140px) 0; border-
 .chan-lbl { display: inline-block; }
 .chan .chan-lbl { color: var(--mint); cursor: default; }
 .chan:not(.ch-h) :is(button, .chan-lbl) { padding-left: 0; }
-.chan:not(.ch-h) .chan-wx { padding-bottom: 0; }
-.chan:not(.ch-h) .chan-wx button { margin-right: 18px; }
+.chan.ch-v li:last-child { padding-bottom: 40px; }
 @media (pointer: coarse) { .chan:not(.ch-h) :is(button, .chan-lbl) { padding-top: 13px; padding-bottom: 13px; } .chan.ch-h button { padding-top: 12px; padding-bottom: 12px; } }
 .chan.ch-v .chan-cap, .chan:not(.ch-h) .chan-cap { display: none; }
 /* phones: the wide layout's hint, which the stacked layout hides, as a fixed line above the list */
@@ -341,16 +340,12 @@ section.block { position: relative; padding: clamp(80px, 11vw, 140px) 0; border-
 .chan-cap { margin: 4px 0 0; min-height: 3.2em; max-width: 70ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); transition: opacity .2s ease; }
 .chan-cap b { color: var(--mint); font-weight: 500; margin-right: 12px; }
 .chan-cap span { color: var(--muted); }
-/* load and chaos share one line: under the caption across, the last entry of the list down */
-.chan-beyond { margin: 14px 0 0; max-width: 70ch; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); transition: color .4s; }
-.chan-beyond.on { color: var(--ink); }
-.chan:not(.ch-h) .chan-beyond { max-width: 58ch; margin: 0; padding-bottom: 40px; }
 .chan-intro { display: grid; gap: 14px; }
 .chan-back { position: absolute; width: 1px; pointer-events: none; opacity: .6; background: repeating-linear-gradient(0deg, var(--mint) 0 5px, transparent 5px 13px); clip-path: inset(calc((1 - var(--b, 0)) * 100%) 0 0 0); animation: runup 1.3s linear infinite; }
 @keyframes runup { to { background-position: 0 -13px; } }
 #chan-close { transition: color .6s; }
 #chan-close.on { color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .chan :is(button, .chan-lbl), .chan-cap, .chan-beyond, #chan-close { transition: none; } .chan-back { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .chan :is(button, .chan-lbl), .chan-cap, #chan-close { transition: none; } .chan-back { animation: none; } }
 
 /* principles */
 .principles { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 48px; border-top: 1px solid var(--line); }
